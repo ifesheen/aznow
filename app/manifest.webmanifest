@@ -1,0 +1,14 @@
+{
+  "name": "از نو، شبکه‌ی نقش‌آفرینی پیشکسوتان تهران",
+  "short_name": "از نو",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F7F8FA",
+  "theme_color": "#F7F8FA",
+  "icons": [
+    { "src": "../brand/logo/aznow-app-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "../brand/logo/aznow-app-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

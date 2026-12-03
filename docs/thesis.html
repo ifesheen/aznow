@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>از نو | پایان‌نامه‌ی طراحی</title>
+<style>
+@font-face { font-family: "Vazirmatn"; font-weight: 400; src: url("../assets/fonts/Vazirmatn-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Vazirmatn"; font-weight: 500; src: url("../assets/fonts/Vazirmatn-Medium.ttf") format("truetype"); }
+@font-face { font-family: "Vazirmatn"; font-weight: 600; src: url("../assets/fonts/Vazirmatn-SemiBold.ttf") format("truetype"); }
+@font-face { font-family: "Vazirmatn"; font-weight: 700; src: url("../assets/fonts/Vazirmatn-Bold.ttf") format("truetype"); }
+@font-face { font-family: "Vazirmatn"; font-weight: 900; src: url("../assets/fonts/Vazirmatn-Black.ttf") format("truetype"); }
+
+:root {
+  --ink: #14161A; --ink-soft: #373B44; --stone: #5A606C; --line: #E4E7EC; --muted: #EFF1F5;
+  --paper: #F7F8FA; --white: #FFFFFF; --accent: #4338CA; --accent-500: #4F46E5; --accent-100: #EBEDFF;
+  --leaf: #1F6B3A; --leaf-100: #DCEFE2;
+}
+@page { size: A4; margin: 20mm 22mm 24mm 22mm;
+  @bottom-center { content: counter(page, persian); font-family: "Vazirmatn"; font-size: 8.5pt; color: #5A606C; }
+}
+@page cover { margin: 0; @bottom-center { content: none; } }
+* { box-sizing: border-box; }
+html { background: var(--paper); }
+body { margin: 0 auto; max-width: 860px; padding: 32px 28px 80px; font-family: "Vazirmatn", sans-serif;
+  font-size: 10.6pt; line-height: 1.9; color: var(--ink); background: var(--paper);
+  font-feature-settings: "ss01"; text-rendering: optimizeLegibility; letter-spacing: 0; }
+@media print { .cover { margin: 0 !important; } body { max-width: none; padding: 0; background: var(--paper); } html { background: var(--paper); }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+
+p { margin: 0 0 .8em; orphans: 2; widows: 2; }
+a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+strong { font-weight: 700; }
+em { font-style: normal; font-weight: 600; }
+bdi, .ltr { unicode-bidi: isolate; }
+.ltr { direction: ltr; display: inline-block; }
+small, .small { font-size: 8.8pt; color: var(--stone); }
+
+/* ---------- headings ---------- */
+h2 { font-size: 26pt; line-height: 1.35; font-weight: 900; margin: 0 0 18pt; break-after: avoid; }
+h3 { font-size: 14pt; line-height: 1.5; font-weight: 800; margin: 22pt 0 8pt; break-after: avoid; padding-top: 10pt; border-top: 1.5pt solid var(--ink); }
+h4 { font-size: 11.5pt; line-height: 1.6; font-weight: 700; margin: 16pt 0 4pt; break-after: avoid; }
+h5 { font-size: 10pt; font-weight: 700; margin: 10pt 0 2pt; color: var(--stone); break-after: avoid; }
+
+/* ---------- chapter opener ---------- */
+.chapter { break-before: page; }
+.chapter-head { display: grid; grid-template-columns: 1fr; gap: 0; margin-bottom: 26pt; padding-bottom: 14pt; border-bottom: 1pt solid var(--line); break-inside: avoid; }
+.chapter-no { font-size: 64pt; font-weight: 900; line-height: 1; color: var(--accent); margin-bottom: 8pt; }
+.chapter-kicker { font-size: 9pt; font-weight: 700; color: var(--stone); margin-bottom: 4pt; }
+.chapter-lede { font-size: 12pt; line-height: 1.85; color: var(--ink-soft); max-width: 36em; margin: 0; }
+
+/* ---------- cover ---------- */
+.cover { page: cover; height: 297mm; width: 210mm; position: relative; overflow: hidden; background: var(--paper); margin: -32px -28px 0; break-after: page; }
+@media screen { .cover { width: auto; height: auto; min-height: 1100px; margin: -32px -28px 40px; } }
+.cover-grid { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(8, 1fr); }
+.cover-mark { position: absolute; inset-inline-start: 22mm; top: 24mm; width: 46mm; height: 46mm; }
+.cover-word { white-space: nowrap; position: absolute; inset-inline-start: 22mm; top: 78mm; font-size: 88pt; font-weight: 900; line-height: 1; margin: 0; }
+.cover-tag { position: absolute; inset-inline-start: 22mm; top: 112mm; font-size: 17pt; font-weight: 500; margin: 0; }
+.cover-band { position: absolute; inset-inline: 0; bottom: 0; height: 118mm; background: var(--ink); color: var(--paper); padding: 16mm 22mm; }
+.cover-band .t1 { font-size: 21pt; font-weight: 800; line-height: 1.55; margin: 0 0 8pt; max-width: 150mm; }
+.cover-band .t2 { font-size: 11pt; line-height: 1.8; color: #CFCAC0; margin: 0 0 14mm; max-width: 140mm; direction: ltr; text-align: right; }
+.cover-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; border-top: 1pt solid #4A4741; padding-top: 6mm; font-size: 9pt; color: #CFCAC0; }
+.cover-meta b { display: block; color: var(--paper); font-size: 10pt; font-weight: 700; }
+.cover-rule { position: absolute; top: 0; inset-inline-end: 22mm; width: 4mm; height: 179mm; background: var(--accent-500); }
+
+/* ---------- toc ---------- */
+.toc { break-after: page; }
+.toc-title { font-size: 22pt; }
+.toc ol { list-style: none; padding: 0; margin: 0; columns: 1; }
+.toc li { break-inside: avoid; }
+.toc .toc-ch { font-weight: 800; font-size: 11.5pt; margin-top: 10pt; padding-top: 6pt; border-top: 1pt solid var(--ink); }
+.toc .toc-sec { font-size: 9.6pt; padding-inline-start: 1.2em; color: var(--ink-soft); line-height: 1.75; }
+.toc a { text-decoration: none; }
+
+/* ---------- blocks ---------- */
+.abstract { border-top: 3pt solid var(--ink); padding-top: 10pt; }
+.keywords { font-size: 9.5pt; color: var(--stone); }
+.en { direction: ltr; text-align: left; font-size: 10pt; line-height: 1.7; }
+.note { background: var(--white); border: 1pt solid var(--line); border-inline-start: 4pt solid var(--ink); padding: 9pt 12pt; margin: 12pt 0; font-size: 9.8pt; break-inside: avoid; }
+.note b:first-child { display: block; font-size: 9pt; }
+.insight { border-inline-start: 4pt solid var(--accent); padding: 4pt 12pt; margin: 12pt 0; break-inside: avoid; }
+.insight .lbl { font-size: 8.5pt; font-weight: 800; color: var(--accent); display: block; }
+.insight p { margin: 0; font-weight: 600; }
+.quote { font-size: 10pt; color: var(--ink-soft); border-inline-start: 1.5pt solid var(--line); padding-inline-start: 10pt; margin: 6pt 0; }
+.pill { display: inline-block; font-size: 8.5pt; font-weight: 700; border: 1pt solid var(--ink); padding: 0 6pt; line-height: 1.7; border-radius: 2pt; margin-inline-end: 3pt; }
+.pill.o { border-color: var(--accent); color: var(--accent); }
+ul, ol { padding-inline-start: 1.4em; margin: 0 0 .8em; }
+li { margin-bottom: 2pt; }
+ol.fa { list-style-type: persian; }
+
+table { width: 100%; border-collapse: collapse; margin: 6pt 0 14pt; font-size: 8.9pt; line-height: 1.65; break-inside: auto; }
+caption { caption-side: top; text-align: start; font-size: 9pt; font-weight: 700; padding-bottom: 5pt; }
+th { text-align: start; font-weight: 800; border-bottom: 1.5pt solid var(--ink); padding: 5pt 6pt 4pt; vertical-align: bottom; }
+td { border-bottom: .6pt solid var(--line); padding: 5pt 6pt; vertical-align: top; }
+tr { break-inside: avoid; }
+td.c, th.c { text-align: center; }
+.yes { color: var(--leaf); font-weight: 800; }
+.part { color: #8A5300; font-weight: 800; }
+.no { color: var(--stone); }
+.hl td { background: var(--accent-100); font-weight: 700; }
+
+figure { margin: 14pt 0 18pt; break-inside: avoid; }
+figure svg, figure img { display: block; width: 100%; height: auto; }
+figcaption { font-size: 8.8pt; color: var(--stone); margin-top: 6pt; padding-top: 4pt; border-top: .6pt solid var(--line); }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10pt; }
+.card { background: var(--white); border: 1pt solid var(--line); padding: 10pt 12pt; break-inside: avoid; }
+.card h4 { margin-top: 0; }
+.card p, .card li { font-size: 9.4pt; line-height: 1.75; }
+
+.persona { background: var(--white); border-top: 4pt solid var(--ink); padding: 12pt 14pt; margin: 12pt 0 16pt; break-inside: avoid; }
+.persona-head { display: grid; grid-template-columns: 52pt 1fr auto; gap: 12pt; align-items: center; margin-bottom: 8pt; }
+.avatar { width: 52pt; height: 52pt; border-radius: 50%; background: var(--muted); display: grid; place-items: center; font-weight: 900; font-size: 18pt; color: var(--ink); }
+.persona-head h4 { margin: 0; font-size: 13pt; }
+.persona-head .meta { font-size: 9pt; color: var(--stone); }
+.persona .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6pt 16pt; }
+.persona .cols h5 { margin-top: 4pt; }
+.persona .cols p, .persona .cols li { font-size: 9.2pt; line-height: 1.7; margin: 0; }
+.meter { display: grid; grid-template-columns: 80pt 1fr; gap: 6pt; align-items: center; font-size: 8.6pt; margin: 1pt 0; }
+.meter i { display: block; height: 5pt; background: var(--muted); position: relative; }
+.meter i b { position: absolute; inset-block: 0; inset-inline-start: 0; background: var(--ink); }
+
+.kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8pt; margin: 10pt 0 14pt; }
+.kpi { border-top: 2pt solid var(--ink); padding-top: 5pt; break-inside: avoid; }
+.kpi b { display: block; font-size: 20pt; font-weight: 900; line-height: 1.2; }
+.kpi span { font-size: 8.8pt; color: var(--stone); line-height: 1.5; display: block; }
+
+.swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8pt; margin: 10pt 0; }
+.swatch { break-inside: avoid; font-size: 8.5pt; line-height: 1.5; }
+.swatch i { display: block; height: 52pt; border: .6pt solid var(--line); margin-bottom: 5pt; }
+
+.shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12pt 10pt; margin: 10pt 0 16pt; }
+.shots figure { margin: 0; }
+.shots img { border: .6pt solid var(--line); background: var(--white); }
+
+.shots { display: block; font-size: 0; }
+.shots figure { display: inline-block; width: 31.6%; margin: 0 0 12pt; margin-inline-end: 2.4%; vertical-align: top; break-inside: avoid; }
+.shots figure:nth-child(3n) { margin-inline-end: 0; }
+.shots figcaption { font-size: 8.4pt; }
+figure img[src*="wireframes"] { max-height: 225mm; width: auto; max-width: 100%; margin-inline: auto; }
+.pagebreak { break-before: page; }
+.refs p { padding-inline-start: 1.6em; text-indent: -1.6em; font-size: 9.2pt; line-height: 1.7; margin-bottom: 5pt; }
+.refs .en-ref { direction: ltr; text-align: left; padding-left: 1.6em; padding-right: 0; }
+</style>
+</head>
+<body>
+<section class="cover" aria-label="جلد">
+  <div class="cover-rule"></div>
+  <svg class="cover-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 20v4a15 15 0 0 0 30 0v-4" fill="none" stroke="#14161A" stroke-width="8" stroke-linecap="round"/><circle cx="24" cy="12" r="6.5" fill="#4F46E5"/></svg>
+  <p class="cover-word">از نو</p>
+  <p class="cover-tag">فصل تازه، با تجربه‌ی شما.</p>
+  <div class="cover-band">
+    <p class="t1">طراحی اپلیکیشنی برای تسهیل مشارکت حرفه‌ای و نقش‌آفرینی اجتماعی بازنشستگان تهران، با رویکرد طراحی کاربرمحور</p>
+    <p class="t2">Az No: designing a user-centred app that turns the experience of Tehran’s retirees into active social value</p>
+    <div class="cover-meta">
+      <div><b>پروژه‌ی پایان‌نامه</b>کارشناسی ارشد طراحی، در قالب پروژه‌های طراحی دانشگاه‌های هلند</div>
+      <div><b>طراح</b><bdi>Feshi Shahrabi</bdi></div>
+      <div><b>تاریخ</b>آذر ۱۴۰۵، تهران</div>
+    </div>
+  </div>
+</section>
+
+<section class="abstract">
+  <h2 data-notoc>چکیده</h2>
+  <p>ایران با سرعتی کم‌سابقه سالمند می‌شود و بازنشستگی در آن زود اتفاق می‌افتد: میانگین سن بازنشستگی در صندوق بازنشستگی کشوری ۵۲ سال و میانگین مدت دریافت مستمری ۲۹ سال است. برای بخش بزرگی از بازنشستگان، این دوره با گسست از شبکه‌ی حرفه‌ای، کاهش حس کارآمدی و انزوا همراه است، در حالی که تجربه‌ی انباشته‌ی آنان برای جامعه ارزش دارد و بستری برای به کار گرفتنش وجود ندارد. این پروژه با هدف طراحی اپلیکیشنی انجام شد که بازنشسته را از «انزوای اجتماعی» به «مشارکت ارزش‌آفرین» برساند. فرایند طراحی بر الماس دوگانه و استاندارد ISO 9241-210 تکیه داشت و شامل پژوهش ثانویه (آمار رسمی، ادبیات سالمندی، روان‌شناسی و طراحی)، تحلیل ۱۳۱ نظر کاربران دو اپلیکیشن رسمی بازنشستگی، تحلیل ۱۰ نمونه‌ی بین‌المللی و ۱۰ نمونه‌ی داخلی، و ساخت پرسوناهای فرضی بود. یافته‌ها نشان داد که احراز هویت پیچیده، ناپایداری فنی، لحن اداری و نبود جایی برای «دیده شدن» از موانع اصلی‌اند و برای این گروه، پایداری و احترام یک معنا دارند. خروجی پروژه سامانه‌ای به نام «از نو» است: هویت بصری کامل، دیزاین سیستمی مدرن و نرم بر شبکه‌ی سوئیسی با استانداردهای دسترس‌پذیری، و نمونه‌ی کارای اپلیکیشن با پنج بخش «امروز»، «فرصت‌ها»، «حلقه‌ها»، «ایده‌ها» و «من». مفهوم محوری «نردبان نقش‌آفرینی» است که از حضور در یک حلقه‌ی محلی شروع می‌شود و تا مشاوره‌ی حرفه‌ای و هم‌آفرینی ایده‌های محله ادامه می‌یابد. ارزیابی خودکار دسترس‌پذیری انجام شد و برنامه‌ی آزمون کاربردپذیری با بازنشستگان تهرانی برای مرحله‌ی بعد تدوین شده است.</p>
+  <p class="keywords"><b>واژگان کلیدی:</b> سالمندی فعال؛ طراحی کاربرمحور؛ نوآوری اجتماعی؛ هم‌آفرینی ارزش؛ دسترس‌پذیری؛ تهران</p>
+
+  <h3 data-notoc>Abstract</h3>
+  <p class="en">Iran is ageing faster than almost any other country, and its people retire early: the average retirement age in the Civil Servants Pension Fund is 52 and pensions are paid for 29 years on average. For many retirees this long third age begins with a break from professional networks, a loss of perceived usefulness and growing isolation, while their accumulated experience remains valuable and unused. This project designed an app that moves Tehran’s retirees from social isolation to value-creating participation. Following the Double Diamond and ISO 9241-210, the work combined desk research, a coded analysis of 131 user reviews of two official pension apps, a benchmark of ten international and ten Iranian services, and proto-personas. Complex authentication, unreliable software, bureaucratic tone and the absence of a place to be seen emerged as the main barriers; for this group, reliability reads as respect. The result is Az No: a full brand identity, a soft modern design system on a Swiss grid, tuned to the accessibility needs of people over fifty, and a working prototype built around a “contribution ladder” that starts with a neighbourhood circle and grows into mentoring, paid advice and co-created local initiatives. An automated accessibility audit was run, and a usability study with Tehran retirees is planned as the next step.</p>
+  <p class="en keywords"><b>Keywords:</b> active ageing; user-centred design; social innovation; value co-creation; accessibility; Tehran</p>
+</section>
+
+<section class="note pagebreak" style="break-before: page">
+  <b>یادداشت روش‌شناختی: این پروژه چه چیزی را ادعا می‌کند و چه چیزی را نه</b>
+  <p>همه‌ی آمار و نقل‌قول‌های این پایان‌نامه از منابع عمومی و قابل‌بررسی آمده‌اند و فهرست کامل آن‌ها در «دفتر پژوهش» و فصل منابع ثبت شده است. در این مرحله با بازنشستگان مصاحبه‌ی رودررو انجام نشده است. به همین دلیل، پرسوناها «پرسونای فرضی» (Proto-persona) هستند: از داده‌های ثانویه و تحلیل نظرهای واقعی کاربران ساخته شده‌اند و نقل‌قول‌های داخل آن‌ها ساختگی و نماینده‌اند، نه گفته‌ی افراد واقعی. هر جا یافته‌ای نیازمند تأیید میدانی است، با برچسب «فرضیه» مشخص شده است. ابزارهای پژوهش میدانی (فرم غربالگری، راهنمای مصاحبه، رضایت‌نامه، پرسش‌نامه و سناریوی آزمون کاربردپذیری) در پیوست آماده‌اند تا مرحله‌ی بعد بی‌درنگ آغاز شود. محتوای نمونه‌ی داخل اپلیکیشن (نام سازمان‌ها، فرصت‌ها و افراد) نیز برای نمایش ساخته شده است.</p>
+</section>
+
+<nav class="toc" aria-label="فهرست مطالب"><h2 data-notoc class="toc-title">فهرست مطالب</h2><ol>
+<li class="toc-ch"><a href="#h3">مقدمه: فصل سوم زندگی، بی‌نقش</a></li>
+<li class="toc-sec"><a href="#h4">۱-۱ بیان مسئله</a></li>
+<li class="toc-sec"><a href="#h5">۱-۲ هدف‌های پروژه</a></li>
+<li class="toc-sec"><a href="#h6">۱-۳ پرسش‌های پروژه</a></li>
+<li class="toc-sec"><a href="#h7">۱-۴ دامنه و مخاطب</a></li>
+<li class="toc-sec"><a href="#h8">۱-۵ رویکرد و روش</a></li>
+<li class="toc-sec"><a href="#h9">۱-۶ تعریف‌ها</a></li>
+<li class="toc-sec"><a href="#h10">۱-۷ ساختار پایان‌نامه</a></li>
+<li class="toc-ch"><a href="#h11">مبانی نظری: از نگاه نقصان به نگاه توان</a></li>
+<li class="toc-sec"><a href="#h12">۲-۱ سالمندی: از کناره‌گیری تا سالمندی مولد</a></li>
+<li class="toc-sec"><a href="#h13">۲-۲ گذار بازنشستگی به‌منزله‌ی یک سفر</a></li>
+<li class="toc-sec"><a href="#h14">۲-۳ انگیزه: چرا یک بازنشسته مشارکت می‌کند؟</a></li>
+<li class="toc-sec"><a href="#h15">۲-۴ از سرمایه‌ی انسانی نهفته به سرمایه‌ی اجتماعی فعال</a></li>
+<li class="toc-sec"><a href="#h16">۲-۵ هم‌آفرینی ارزش و نوآوری اجتماعی</a></li>
+<li class="toc-sec"><a href="#h17">۲-۶ پذیرش فناوری در سالمندان</a></li>
+<li class="toc-sec"><a href="#h18">۲-۷ تغییرات وابسته به سن و پیامدهای رابط کاربری</a></li>
+<li class="toc-sec"><a href="#h19">۲-۸ طراحی برای بهزیستی</a></li>
+<li class="toc-sec"><a href="#h20">۲-۹ جمع‌بندی: از نظریه به تصمیم</a></li>
+<li class="toc-ch"><a href="#h21">زمینه: بازنشستگی در تهران</a></li>
+<li class="toc-sec"><a href="#h22">۳-۱ چه کسانی بازنشسته‌اند؟</a></li>
+<li class="toc-sec"><a href="#h23">۳-۲ اقتصاد، کار و قانون</a></li>
+<li class="toc-sec"><a href="#h24">۳-۳ شهر: زیرساخت‌هایی که از قبل وجود دارند</a></li>
+<li class="toc-sec"><a href="#h25">۳-۴ بستر دیجیتال</a></li>
+<li class="toc-sec"><a href="#h26">۳-۵ فرهنگ، احترام و خانواده</a></li>
+<li class="toc-sec"><a href="#h27">۳-۶ جمع‌بندی: قیدها و فرصت‌های زمینه</a></li>
+<li class="toc-ch"><a href="#h28">تحلیل رقبا و بنچ‌مارک</a></li>
+<li class="toc-sec"><a href="#h29">۴-۱ روش</a></li>
+<li class="toc-sec"><a href="#h30">۴-۲ الگوهای بین‌المللی</a></li>
+<li class="toc-sec"><a href="#h31">۴-۳ رقبا و بدیل‌های داخلی</a></li>
+<li class="toc-sec"><a href="#h32">۴-۴ ماتریس قابلیت‌ها</a></li>
+<li class="toc-sec"><a href="#h33">۴-۵ نقشه‌ی جایگاه</a></li>
+<li class="toc-sec"><a href="#h34">۴-۶ بنچ‌مارک الگوهای تجربه</a></li>
+<li class="toc-sec"><a href="#h35">۴-۷ جای خالی</a></li>
+<li class="toc-ch"><a href="#h36">پژوهش کاربر</a></li>
+<li class="toc-sec"><a href="#h37">۵-۱ طرح پژوهش</a></li>
+<li class="toc-sec"><a href="#h38">۵-۲ تحلیل نظرهای کاربران (Review Mining)</a></li>
+<li class="toc-sec"><a href="#h39">۵-۳ نقشه‌ی ذی‌نفعان</a></li>
+<li class="toc-sec"><a href="#h40">۵-۴ پرسوناهای فرضی</a></li>
+<li class="toc-sec"><a href="#h41">۵-۵ نقشه‌ی همدلی</a></li>
+<li class="toc-sec"><a href="#h42">۵-۶ نقشه‌ی سفر کنونی</a></li>
+<li class="toc-sec"><a href="#h43">۵-۷ فرضیه‌ها برای سنجش میدانی</a></li>
+<li class="toc-ch"><a href="#h44">تعریف: از یافته تا اصل طراحی</a></li>
+<li class="toc-sec"><a href="#h45">۶-۱ بینش‌ها</a></li>
+<li class="toc-sec"><a href="#h46">۶-۲ پرسش‌های «چگونه می‌توانیم»</a></li>
+<li class="toc-sec"><a href="#h47">۶-۳ اصول طراحی</a></li>
+<li class="toc-sec"><a href="#h48">۶-۴ الزامات (MoSCoW)</a></li>
+<li class="toc-sec"><a href="#h49">۶-۵ شاخص‌های موفقیت</a></li>
+<li class="toc-ch"><a href="#h50">ایده‌پردازی و مفهوم</a></li>
+<li class="toc-sec"><a href="#h51">۷-۱ ایده‌پردازی</a></li>
+<li class="toc-sec"><a href="#h52">۷-۲ سه مفهوم</a></li>
+<li class="toc-sec"><a href="#h53">۷-۳ ارزیابی با پروفایل هریس</a></li>
+<li class="toc-sec"><a href="#h54">۷-۴ مفهوم نهایی: نردبان نقش‌آفرینی</a></li>
+<li class="toc-sec"><a href="#h55">۷-۵ گزاره‌ی ارزش</a></li>
+<li class="toc-sec"><a href="#h56">۷-۶ نقشه‌ی خدمت</a></li>
+<li class="toc-sec"><a href="#h57">۷-۷ مدل کسب‌وکار</a></li>
+<li class="toc-sec"><a href="#h58">۷-۸ معماری اطلاعات</a></li>
+<li class="toc-ch"><a href="#h59">هویت بصری و کلامی: «از نو»</a></li>
+<li class="toc-sec"><a href="#h60">۸-۱ تکرار طراحی</a></li>
+<li class="toc-sec"><a href="#h61">۸-۲ نام</a></li>
+<li class="toc-sec"><a href="#h62">۸-۳ کلام و لحن</a></li>
+<li class="toc-sec"><a href="#h63">۸-۴ نشانه</a></li>
+<li class="toc-sec"><a href="#h64">۸-۵ رنگ</a></li>
+<li class="toc-sec"><a href="#h65">۸-۶ تایپوگرافی، تصویر و آیکن</a></li>
+<li class="toc-sec"><a href="#h66">۸-۷ کاربردها</a></li>
+<li class="toc-ch"><a href="#h67">دیزاین سیستم</a></li>
+<li class="toc-sec"><a href="#h68">۹-۱ معماری توکن</a></li>
+<li class="toc-sec"><a href="#h69">۹-۲ کامپوننت‌ها</a></li>
+<li class="toc-sec"><a href="#h70">۹-۳ مشخصات نمونه: دکمه</a></li>
+<li class="toc-sec"><a href="#h71">۹-۴ کنتراست اندازه‌گیری‌شده</a></li>
+<li class="toc-sec"><a href="#h72">۹-۵ حرکت و میکرواینتراکشن</a></li>
+<li class="toc-sec"><a href="#h73">۹-۶ دیزاین سیستم در فیگما</a></li>
+<li class="toc-ch"><a href="#h74">طراحی اپلیکیشن</a></li>
+<li class="toc-sec"><a href="#h75">۱۰-۱ از وایرفریم تا رابط نهایی</a></li>
+<li class="toc-sec"><a href="#h76">۱۰-۲ جریان ورود و آشنایی</a></li>
+<li class="toc-sec"><a href="#h77">۱۰-۳ امروز: داشبورد</a></li>
+<li class="toc-sec"><a href="#h78">۱۰-۴ فرصت‌ها و تعهد</a></li>
+<li class="toc-sec"><a href="#h79">۱۰-۵ حلقه‌ها و ایده‌ها</a></li>
+<li class="toc-sec"><a href="#h80">۱۰-۶ من، صدا و همراه</a></li>
+<li class="toc-sec"><a href="#h81">۱۰-۷ اعتماد، خطا و قطعی</a></li>
+<li class="toc-sec"><a href="#h82">۱۰-۸ پیاده‌سازی</a></li>
+<li class="toc-ch"><a href="#h83">ارزیابی</a></li>
+<li class="toc-sec"><a href="#h84">۱۱-۱ آزمون‌های خودکار انجام‌شده</a></li>
+<li class="toc-sec"><a href="#h85">۱۱-۲ ارزیابی اکتشافی</a></li>
+<li class="toc-sec"><a href="#h86">۱۱-۳ برنامه‌ی آزمون کاربردپذیری</a></li>
+<li class="toc-sec"><a href="#h87">۱۱-۴ پایلوت سه‌ماهه</a></li>
+<li class="toc-ch"><a href="#h88">جمع‌بندی و گام‌های بعدی</a></li>
+<li class="toc-sec"><a href="#h89">۱۲-۱ پاسخ به پرسش‌ها</a></li>
+<li class="toc-sec"><a href="#h90">۱۲-۲ سهم پروژه</a></li>
+<li class="toc-sec"><a href="#h91">۱۲-۳ محدودیت‌ها</a></li>
+<li class="toc-sec"><a href="#h92">۱۲-۴ گام‌های بعدی</a></li>
+<li class="toc-ch"><a href="#h93">منابع</a></li>
+<li class="toc-sec"><a href="#h94">منابع فارسی و داده‌های ایرانی</a></li>
+<li class="toc-sec"><a href="#h95">Latin sources</a></li>
+<li class="toc-ch"><a href="#h96">پیوست: ابزارهای پژوهش میدانی</a></li>
+<li class="toc-sec"><a href="#h97">پیوست الف: فرم غربالگری</a></li>
+<li class="toc-sec"><a href="#h98">پیوست ب: رضایت‌نامه‌ی آگاهانه</a></li>
+<li class="toc-sec"><a href="#h99">پیوست پ: راهنمای مصاحبه‌ی نیمه‌ساختاریافته</a></li>
+<li class="toc-sec"><a href="#h100">پیوست ت: کتابچه‌ی حساس‌سازی هفت‌روزه</a></li>
+<li class="toc-sec"><a href="#h101">پیوست ث: پرسش‌نامه‌ی کمّی (خلاصه)</a></li>
+<li class="toc-sec"><a href="#h102">پیوست ج: مقیاس SUS فارسی</a></li>
+<li class="toc-sec"><a href="#h103">پیوست چ: فهرست فایل‌های پروژه</a></li>
+</ol></nav>
+
+<section class="chapter">
+<div class="chapter-head">
+  <span class="chapter-kicker">فصل اول</span>
+  <span class="chapter-no">۱</span>
+  <h2 id="h3">مقدمه: فصل سوم زندگی، بی‌نقش</h2>
+  <p class="chapter-lede">این فصل مسئله را تعریف می‌کند، هدف‌ها و پرسش‌های پروژه را می‌گوید و نشان می‌دهد طراحی در چه مراحلی و با چه روش‌هایی پیش رفت.</p>
+</div>
+
+<h3 id="h4">۱-۱ بیان مسئله</h3>
+<p>جمعیت ایران در سه دهه‌ی گذشته با افت تند باروری و افزایش امید به زندگی روبه‌رو بوده است. Mehri و همکاران (2020) نشان داده‌اند که ایران از نظر افزایش سهم جمعیت ۶۰ سال به بالا میان ۲۰۱۵ تا ۲۰۵۰، پس از کره‌ی جنوبی دومین کشور جهان است. پیش‌بینی‌ها برای سهم این گروه در سال ۲۰۵۰ میان ۲۷٫۹ درصد (UNFPA) و ۳۱ درصد (Mehri et al., 2020) قرار دارد. در شهر تهران، به گفته‌ی مدیرکل سلامت شهرداری و با استناد به سرشماری، ۱۰٫۳ درصد جمعیت سالمندند؛ گزارش‌های خبری شمار آنان را حدود یک میلیون و ۱۰۲ هزار نفر برآورد کرده‌اند.</p>
+<p>اما «سالمندی» و «بازنشستگی» در ایران هم‌زمان نیستند. میانگین سن بازنشستگی در صندوق بازنشستگی کشوری ۵۲ سال است و میانگین مدت پرداخت مستمری به ۲۹ سال می‌رسد (فصلنامه‌ی آماری صندوق، تابستان ۱۴۰۴). یعنی بسیاری از بازنشستگان در اوج توان حرفه‌ای از کار کنار می‌روند و تقریباً به اندازه‌ی کل دوران خدمتشان، در وضعیتی زندگی می‌کنند که ساختاری برای ادامه‌ی نقش‌آفرینی ندارد. برای همین، مخاطب این پروژه «سالمند» به معنای رایج نیست؛ گروهی ناهمگون از حدود ۵۰ تا بیش از ۸۰ سال است.</p>
+<p>بازنشستگی برای بسیاری از این افراد گسستی ناگهانی است: شبکه‌ی همکاران، برنامه‌ی روزانه، عنوان حرفه‌ای و احساس «به کار آمدن» یکجا از دست می‌رود. پیامدهای انزوای اجتماعی شناخته‌شده‌اند؛ فراتحلیل Holt-Lunstad و همکاران (2015) انزوا و تنهایی را با افزایش خطر مرگ‌ومیر مرتبط دانسته است. در ایران نیز پژوهش‌های محلی احساس تنهایی را با مؤلفه‌های سلامت اجتماعی، از جمله مشارکت، مرتبط یافته‌اند، هرچند آماری ملی با ابزاری استاندارد در دسترس نیست (فصل ۳).</p>
+<p>در سوی دیگر، جامعه به همین تجربه نیاز دارد. مدرسه‌ها، کسب‌وکارهای کوچک، استارتاپ‌ها، خیریه‌ها و نهادهای محله‌ای در شرایط اقتصادی دشوار به دانش و مهارتی دسترسی ندارند که هزینه‌اش را بتوانند بپردازند. بستری که این دو سو را به هم برساند وجود ندارد. اپلیکیشن‌های رسمی صندوق‌ها خدمات اداری می‌دهند (فیش حقوقی، حکم، وام) و هیچ‌کدام برای مشارکت یا تعامل اجتماعی طراحی نشده‌اند. بازارهای کار و فریلنس هم با فرض کاربر جوان، رقابت قیمتی و فرم‌های پیچیده ساخته شده‌اند. نتیجه این است که ارتباط بازنشستگان امروز بیشتر در گروه‌های بی‌ساختار پیام‌رسان‌ها می‌گذرد.</p>
+<div class="insight"><span class="lbl">صورت‌بندی مسئله</span><p>بازنشستگان تهرانی سال‌ها توان و تجربه دارند، اما بستری امن، ساده و محترمانه برای تبدیل زمان آزادشان به نقش اجتماعی ندارند؛ و نیازمندانِ این تجربه نیز راهی برای یافتنشان ندارند.</p></div>
+
+<h3 id="h5">۱-۲ هدف‌های پروژه</h3>
+<p>هدف اصلی، طراحی اپلیکیشنی است که با کاستن از موانع شناختی، حرکتی و اعتمادی، بازنشسته را از مرحله‌ی انزوای اجتماعی به مرحله‌ی مشارکت ارزش‌آفرین برساند. هدف‌های فرعی:</p>
+<ol class="fa">
+  <li>شناخت نیازها، انگیزه‌ها و موانع بازنشستگان تهرانی در استفاده از فناوری و مشارکت اجتماعی.</li>
+  <li>تحلیل نمونه‌های داخلی و بین‌المللی و استخراج الگوهای قابل‌انتقال به بستر تهران.</li>
+  <li>تدوین اصول طراحی برای محصولات دیجیتال ویژه‌ی بازنشستگان ایرانی.</li>
+  <li>طراحی هویت بصری و نام تجاری که به‌جای «ازکارافتادگی»، «پیشکسوتی» را بازنمایی کند.</li>
+  <li>ساخت دیزاین سیستمی دسترس‌پذیر با سبک مدرن و مینیمال و نمونه‌ی کارای اپلیکیشن.</li>
+  <li>تدوین برنامه‌ی ارزیابی و شاخص‌های سنجش اثر.</li>
+</ol>
+
+<h3 id="h6">۱-۳ پرسش‌های پروژه</h3>
+<ol class="fa">
+  <li>چه عواملی مانع می‌شوند که بازنشستگان تهرانی پس از بازنشستگی نقش اجتماعی و حرفه‌ای تازه‌ای پیدا کنند؟</li>
+  <li>طراحی تعامل و رابط کاربری چگونه می‌تواند بار شناختی و حرکتی را برای این گروه کاهش دهد، بی‌آنکه حس تحقیر یا کودک‌انگاری ایجاد کند؟</li>
+  <li>چه سازوکاری می‌تواند میان «نیاز جامعه» و «توانمندی فرد» پیوندی امن، منعطف و کم‌هزینه برقرار کند؟</li>
+  <li>اعتماد، که در نظرهای کاربران اپلیکیشن‌های موجود آشکارا آسیب دیده، چگونه در محصول دیده و ساخته می‌شود؟</li>
+</ol>
+
+<h3 id="h7">۱-۴ دامنه و مخاطب</h3>
+<p>کاربر اصلی، بازنشسته‌ی ساکن شهر تهران است، از همه‌ی صندوق‌ها (کشوری، تأمین اجتماعی، لشکری و صندوق‌های خاص) و در بازه‌ی سنی تقریبی ۵۰ تا ۸۰ سال. کاربران ثانویه دو گروه‌اند: «نیازمندان تجربه» (مدرسه، خیریه، سرای محله، کسب‌وکار کوچک، دانشجو و کارآفرین جوان) و «همراهان» (فرزندان و خویشاوندانی که در نصب و استفاده کمک می‌کنند). خدمات مراقبتی، پایش سلامت و امور مالی صندوق‌ها بیرون از دامنه‌اند. نمونه‌ی ساخته‌شده بر تجربه‌ی بازنشسته متمرکز است و سمت سازمان‌ها در حد مفهوم و نقشه‌ی خدمت طراحی شده است.</p>
+
+<h3 id="h8">۱-۵ رویکرد و روش</h3>
+<p>پروژه بر چارچوب «الماس دوگانه» (Design Council, 2005) و اصول طراحی انسان‌محور در استاندارد ISO 9241-210 تکیه دارد و ابزارهای آن از «راهنمای طراحی دلفت» (van Boeijen et al., 2020) انتخاب شده‌اند؛ رویکردی که در دانشکده‌های طراحی هلند رایج است. در فاز «کشف»، پژوهش ثانویه، تحلیل نظرهای کاربران، نقشه‌ی ذی‌نفعان و تحلیل رقبا انجام شد. در فاز «تعریف»، یافته‌ها به بینش، پرسش‌های «چگونه می‌توانیم» و اصول طراحی تبدیل شد. در فاز «توسعه»، سه مفهوم ساخته و با پروفایل هریس ارزیابی شد و هویت بصری و دیزاین سیستم شکل گرفت. در فاز «تحویل»، نمونه‌ی کارا ساخته و با ابزارهای خودکار ارزیابی شد و برنامه‌ی آزمون با کاربر تدوین شد.</p>
+
+<figure>
+<svg viewBox="0 0 760 250" role="img" aria-label="الماس دوگانه و فصل‌های پایان‌نامه" font-family="Vazirmatn">
+  <g fill="none" stroke="#14161A" stroke-width="2">
+    <path d="M740 125 L560 30 L380 125 L560 220 Z"/>
+    <path d="M380 125 L200 30 L20 125 L200 220 Z"/>
+  </g>
+  <path d="M740 125 L560 30 L560 220 Z" fill="#EBEDFF"/>
+  <path d="M380 125 L200 30 L200 220 Z" fill="#EBEDFF"/>
+  <g font-size="17" font-weight="800" text-anchor="middle" fill="#14161A">
+    <text x="625" y="118">کشف</text><text x="495" y="118">تعریف</text>
+    <text x="265" y="118">توسعه</text><text x="135" y="118">تحویل</text>
+  </g>
+  <g font-size="11.5" text-anchor="middle" fill="#5A606C">
+    <text x="625" y="140">فصل‌های ۲ تا ۵</text><text x="495" y="140">فصل ۶</text>
+    <text x="265" y="140">فصل‌های ۷ تا ۹</text><text x="135" y="140">فصل‌های ۱۰ و ۱۱</text>
+  </g>
+  <circle cx="740" cy="125" r="7" fill="#4F46E5"/><circle cx="380" cy="125" r="7" fill="#4F46E5"/><circle cx="20" cy="125" r="7" fill="#14161A"/>
+  <g font-size="11" fill="#14161A" text-anchor="middle">
+    <text x="740" y="152">مسئله</text><text x="380" y="152">صورت‌بندی</text><text x="20" y="152">راه‌حل</text>
+  </g>
+  <g font-size="10.5" fill="#5A606C" text-anchor="middle">
+    <text x="560" y="245">واگرایی ← همگرایی</text><text x="200" y="245">واگرایی ← همگرایی</text>
+  </g>
+</svg>
+<figcaption>شکل ۱: فرایند پروژه بر پایه‌ی الماس دوگانه و جایگاه هر فصل در آن. نیمه‌ی رنگی هر الماس، مرحله‌ی واگرا را نشان می‌دهد.</figcaption>
+</figure>
+
+<h3 id="h9">۱-۶ تعریف‌ها</h3>
+<p><b>بازنشسته:</b> فردی که از یکی از صندوق‌های بازنشستگی مستمری می‌گیرد، صرف‌نظر از سن.</p>
+<p><b>پیشکسوت:</b> واژه‌ای که این پروژه به‌جای «سالمند» و «ازکارافتاده» در رابط کاربری به کار می‌برد؛ در فرهنگ فارسی بار احترام و مهارت دارد و در ورزش، هنر و صنف‌ها برای کسی به کار می‌رود که راه را پیش از دیگران رفته است.</p>
+<p><b>نقش‌آفرینی اجتماعی:</b> فعالیتی داوطلبانه، نیمه‌حرفه‌ای یا حرفه‌ای که فرد در آن برای دیگران ارزش می‌سازد و از این راه دیده می‌شود.</p>
+<p><b>هم‌آفرینی ارزش (Value Co-creation):</b> ارزشی که در تعامل میان دو یا چند طرف ساخته می‌شود و هیچ‌کدام به‌تنهایی نمی‌توانستند آن را بسازند (Vargo &amp; Lusch, 2004).</p>
+<p><b>نوآوری اجتماعی:</b> راه‌حل‌های تازه برای نیازهای اجتماعی که با بازترکیب منابع و توان‌های موجود، به‌ویژه توان خود مردم، ساخته می‌شوند (Manzini, 2015).</p>
+<p><b>نردبان نقش‌آفرینی:</b> مفهوم محوری این پروژه؛ مسیری چندپله‌ای از حضور در یک حلقه‌ی محلی تا مشاوره، کار پروژه‌ای و رهبری یک ایده‌ی محله (فصل ۷).</p>
+
+<h3 id="h10">۱-۷ ساختار پایان‌نامه</h3>
+<p>فصل ۲ مبانی نظری سالمندی، انگیزش، هم‌آفرینی و طراحی برای سالمندان را مرور می‌کند. فصل ۳ زمینه‌ی تهران را از نظر جمعیت، قانون، زیرساخت شهری و بستر دیجیتال می‌کاود. فصل ۴ رقبا و الگوهای داخلی و بین‌المللی را تحلیل می‌کند و فصل ۵ به کاربر می‌پردازد: تحلیل نظرها، ذی‌نفعان، پرسوناها و نقشه‌ی سفر. فصل ۶ یافته‌ها را به بینش، اصول و الزامات تبدیل می‌کند. فصل ۷ مفهوم‌ها و انتخاب نهایی را شرح می‌دهد، فصل ۸ هویت بصری و فصل ۹ دیزاین سیستم را. فصل ۱۰ اپلیکیشن را صفحه به صفحه با دلیل‌های طراحی توضیح می‌دهد و فصل ۱۱ ارزیابی را. فصل ۱۲ جمع‌بندی، محدودیت‌ها و گام‌های بعدی است.</p>
+</section>
+
+<section class="chapter">
+<div class="chapter-head">
+  <span class="chapter-kicker">فصل دوم</span>
+  <span class="chapter-no">۲</span>
+  <h2 id="h11">مبانی نظری: از نگاه نقصان به نگاه توان</h2>
+  <p class="chapter-lede">این فصل پنج رشته‌ی فکری را کنار هم می‌گذارد: نظریه‌های سالمندی و بازنشستگی، انگیزش، سرمایه‌ی اجتماعی و هم‌آفرینی، پذیرش فناوری، و تغییرات ادراکی و حرکتی وابسته به سن. خروجی فصل جدولی است که هر نظریه را به یک تصمیم طراحی می‌رساند.</p>
+</div>
+
+<h3 id="h12">۲-۱ سالمندی: از کناره‌گیری تا سالمندی مولد</h3>
+<p>نخستین نظریه‌های جامعه‌شناختی سالمندی دو تصویر متضاد ساختند. نظریه‌ی «کناره‌گیری» (Cumming &amp; Henry, 1961) کنار رفتن تدریجی فرد از نقش‌های اجتماعی را فرایندی طبیعی و دوسویه می‌دانست. «نظریه‌ی فعالیت» (Havighurst, 1961) درست در برابر آن ایستاد: رضایت در سالمندی به حفظ فعالیت و یافتن نقش‌های جایگزین بستگی دارد. Atchley (1989) با «نظریه‌ی تداوم» این دو را دقیق‌تر کرد: افراد در گذار به سالمندی می‌کوشند ساختارهای درونی (هویت، ارزش‌ها) و بیرونی (روابط، فعالیت‌ها) را حفظ کنند و تغییر را با همان الگوهای پیشین مدیریت کنند. پیامد این نگاه برای طراحی روشن است: نقش تازه وقتی پذیرفتنی است که با هویت حرفه‌ای پیشین پیوند داشته باشد، نه اینکه از صفر ساخته شود.</p>
+<p>از دهه‌ی ۱۹۸۰ به بعد مفهوم‌هایی چون «سالمندی موفق» (Rowe &amp; Kahn, 1997) و «سالمندی مولد» (Butler &amp; Gleason, 1985؛ Morrow-Howell et al., 2001) توجه را از بیماری و ناتوانی به توان، مشارکت و تولید ارزش برگرداندند. سازمان جهانی بهداشت نیز با چارچوب «سالمندی فعال» (WHO, 2002) و گزارش جهانی سالمندی و سلامت (WHO, 2015) مشارکت اجتماعی را از ستون‌های سلامت در سالمندی معرفی کرد. راهنمای «شهرهای دوستدار سالمند» (WHO, 2007) هم مشارکت مدنی و اشتغال را یکی از هشت حوزه‌ی شهر دوستدار سالمند می‌داند.</p>
+<p>در پژوهش‌های تعامل انسان و رایانه، این چرخش دیرتر رخ داد. Vines و همکاران (2015) نشان دادند که بخش بزرگی از پژوهش‌های این حوزه سالمندی را با زبان «نقصان» توصیف می‌کنند و فناوری را جبران‌کننده‌ی کمبودها می‌بینند. Durick و همکاران (2013) نیز چند باور رایج درباره‌ی سالمندان و فناوری را به چالش کشیدند، از جمله اینکه سالمندان نمی‌خواهند یا نمی‌توانند فناوری یاد بگیرند. این پروژه موضع خود را از همین نقطه می‌گیرد: کاربر «پیشکسوت» است، نه «بیمار» یا «ناتوان»؛ طراحی باید موانع را بردارد، بدون آنکه کاربر را کوچک کند.</p>
+
+<h3 id="h13">۲-۲ گذار بازنشستگی به‌منزله‌ی یک سفر</h3>
+<p>Atchley (1976) بازنشستگی را رویدادی یک‌باره نمی‌دید، بلکه فرایندی با مرحله‌های پیش‌بازنشستگی، «ماه‌عسل»، سرخوردگی، بازجهت‌یابی، ثبات و پایان. این مرحله‌ها برای همه یکسان رخ نمی‌دهند، اما چارچوب خوبی برای فهم لحظه‌های حساس‌اند. مرحله‌ی سرخوردگی، وقتی آزادی اولیه به خلأ تبدیل می‌شود، همان لحظه‌ای است که یک محصول می‌تواند بیشترین اثر را داشته باشد. نقشه‌ی سفر فصل ۵ بر همین مرحله‌ها بنا شده است.</p>
+
+<h3 id="h14">۲-۳ انگیزه: چرا یک بازنشسته مشارکت می‌کند؟</h3>
+<p>Erikson (1963) آخرین مرحله‌های رشد روانی را با دو کشمکش توصیف می‌کند: «زایندگی در برابر رکود» و «یکپارچگی در برابر ناامیدی». زایندگی، یعنی میل به پرورش و راهنمایی نسل بعد، یکی از قوی‌ترین انگیزه‌های مشارکت در میانسالی و سالمندی است. «نظریه‌ی گزینش‌گری عاطفی‌اجتماعی» (Carstensen, 1992) زاویه‌ی دیگری می‌افزاید: وقتی افق زمانی کوتاه‌تر احساس می‌شود، افراد هدف‌های عاطفی و معنادار را بر هدف‌های اطلاعاتی و گسترش شبکه ترجیح می‌دهند و روابط کمتر اما عمیق‌تر را برمی‌گزینند. پیامد طراحی این است که تعداد ارتباط‌ها معیار موفقیت نیست؛ گروه‌های کوچک، تکرارشونده و معنادار مهم‌ترند.</p>
+<p>«نظریه‌ی خودتعیین‌گری» (Deci &amp; Ryan, 2000) سه نیاز روانی پایه را برمی‌شمارد: خودمختاری، شایستگی و پیوستگی. هر سه پس از بازنشستگی تهدید می‌شوند: برنامه‌ی روزانه از بیرون تعیین نمی‌شود اما هدفی هم ندارد، مهارت دیگر به کار گرفته نمی‌شود، و پیوندهای کاری قطع می‌شود. پژوهش‌های داوطلبی نیز نشان داده‌اند که انگیزه‌ها چندگانه‌اند. Clary و همکاران (1998) شش کارکرد را برای داوطلبی شناسایی کردند: ابراز ارزش‌ها، یادگیری و فهم، پیوند اجتماعی، پیشرفت شغلی، محافظت از خود در برابر احساس‌های منفی، و تقویت عزت‌نفس. یک بستر واحد باید بتواند به چند انگیزه پاسخ دهد؛ بازنشسته‌ای که برای درآمد می‌آید و بازنشسته‌ای که برای فرار از تنهایی می‌آید، دو مسیر متفاوت لازم دارند.</p>
+
+<h3 id="h15">۲-۴ از سرمایه‌ی انسانی نهفته به سرمایه‌ی اجتماعی فعال</h3>
+<p>Coleman (1988) سرمایه‌ی اجتماعی را منبعی می‌داند که در ساختار روابط میان افراد وجود دارد و ساختن سرمایه‌ی انسانی را ممکن می‌کند. Putnam (2000) میان سرمایه‌ی اجتماعی «پیونددهنده» (درون گروه‌های همسان) و «پل‌زننده» (میان گروه‌های ناهمسان) تمایز می‌گذارد. بازنشستگی معمولاً هر دو را کاهش می‌دهد، اما سرمایه‌ی پل‌زننده آسیب بیشتری می‌بیند، چون پل اصلی، یعنی محیط کار، از میان می‌رود. ارتباط بین‌نسلی دقیقاً همان سرمایه‌ی پل‌زننده است و تجربه‌ی بازنشسته وقتی به «سرمایه‌ی اجتماعی فعال» تبدیل می‌شود که از درون گروه همسالان بیرون بیاید و به نیاز نسل‌های دیگر برسد.</p>
+
+<h3 id="h16">۲-۵ هم‌آفرینی ارزش و نوآوری اجتماعی</h3>
+<p>منطق خدمت‌محور (Vargo &amp; Lusch, 2004) ارزش را چیزی نمی‌داند که تولیدکننده بسازد و تحویل دهد، بلکه چیزی می‌داند که در استفاده و تعامل ساخته می‌شود. Prahalad و Ramaswamy (2004) همین ایده را به «تجربه‌های هم‌آفرینی» رساندند. در این قاب، بازنشسته مصرف‌کننده‌ی یک خدمت نیست؛ یکی از سازندگان ارزش است. Manzini (2015) در «طراحی، وقتی همه طراحی می‌کنند» نشان می‌دهد که بسیاری از نوآوری‌های اجتماعی از «اجتماع‌های خلاق» شکل می‌گیرند، یعنی شهروندانی که منابع موجود را به شکل تازه‌ای ترکیب می‌کنند، و نقش طراح حرفه‌ای فراهم کردن بسترهایی است که این ترکیب را آسان کند. Repair Café در آمستردام و u3a در بریتانیا (فصل ۴) نمونه‌های روشن چنین «خدمت‌های مشارکتی»‌اند. Sanders و Stappers (2008) نیز هم‌طراحی را حضور کاربران به‌عنوان «متخصصان تجربه‌ی خود» در فرایند طراحی تعریف می‌کنند؛ رویکردی که ابزارهای پیوست این پایان‌نامه بر آن بنا شده‌اند.</p>
+
+<h3 id="h17">۲-۶ پذیرش فناوری در سالمندان</h3>
+<p>مدل پذیرش فناوری (Davis, 1989) دو عامل را تعیین‌کننده می‌داند: سودمندی درک‌شده و سهولت استفاده‌ی درک‌شده. Chen و Chan (2014) در «مدل پذیرش فناوری سالمندان» (STAM) نشان دادند که برای سالمندان عوامل دیگری نیز اثر دارند: خودکارآمدی در فناوری، اضطراب از فناوری، شرایط تسهیل‌کننده (مثل کمک دیگران) و ویژگی‌های فردی و سلامت. دو پیامد عملی دارد: نخست، تجربه‌ی موفق زودهنگام خودکارآمدی می‌سازد، پس نخستین دقیقه‌های استفاده باید بی‌خطا باشد؛ دوم، کمک انسانی (خانواده، همتا، پشتیبان) جزئی از محصول است، نه چیزی بیرون از آن.</p>
+
+<h3 id="h18">۲-۷ تغییرات وابسته به سن و پیامدهای رابط کاربری</h3>
+<p>Czaja و همکاران (2019) تغییرات طبیعی سن را در چهار حوزه خلاصه می‌کنند. در <b>بینایی</b>، پیرچشمی، کاهش حساسیت به کنتراست، نیاز به نور بیشتر و زردشدن عدسی چشم رخ می‌دهد؛ تشخیص رنگ‌های آبی و بنفش و تفاوت‌های کم‌رنگ دشوارتر می‌شود. در <b>شنوایی</b>، فرکانس‌های بالا زودتر آسیب می‌بینند. در <b>حرکت</b>، دقت حرکت‌های ظریف و ثبات دست کاهش می‌یابد و حرکت‌های پیچیده مثل کشیدن و نگه‌داشتن دشوار می‌شوند. در <b>شناخت</b>، سرعت پردازش و حافظه‌ی کاری کاهش می‌یابد، اما دانش انباشته و واژگان ثابت می‌ماند یا رشد می‌کند. این نکته‌ی آخر کلیدی است: کاربر سالمند کم‌دانش نیست؛ کندتر و کم‌حوصله‌تر در برابر ابهام است.</p>
+<p>یافته‌های کاربردپذیری با این تصویر هم‌خوان‌اند. در مطالعه‌ی Nielsen Norman Group، کاربران ۶۵ سال به بالا ۴۳ درصد کندتر از کاربران ۲۱ تا ۵۵ سال از وب‌سایت‌ها استفاده کردند (Nielsen, 2013). در پژوهش ۲۰۱۹ همین گروه، که آزمون ۱۲ وب‌سایت و ۶ اپلیکیشن با ۱۸ سالمند را دربر داشت، متن رابط اپلیکیشن‌های موبایل اغلب برای خواندن راحت بیش از حد کوچک و کم‌رنگ بود (Kane, 2019). W3C در گزارش «کاربران مسن و دسترس‌پذیری وب» نشان داده است که نیازهای سالمندان تا حد زیادی با معیارهای WCAG هم‌پوشانی دارد. در WCAG 2.2 (W3C, 2023) چند معیار تازه مستقیماً به این گروه مربوط است: اندازه‌ی هدف لمس (۲٫۵٫۸)، احراز هویت دسترس‌پذیر بدون آزمون حافظه (۳٫۳٫۸)، پرهیز از ورود دوباره‌ی اطلاعات (۳٫۳٫۷) و کمک در جای ثابت (۳٫۲٫۶).</p>
+
+<h3 id="h19">۲-۸ طراحی برای بهزیستی</h3>
+<p>Desmet و Pohlmeyer (2013) در چارچوب «طراحی مثبت» سه منبع بهزیستی را برمی‌شمارند: لذت، معنای شخصی و فضیلت. بیشتر محصولات دیجیتال فقط بر لذت (سرگرمی) یا کارایی تمرکز می‌کنند. برای بازنشسته، «معنای شخصی» (پیشرفت به سوی هدف‌های ارزشمند) و «فضیلت» (کار درست برای دیگران) مهم‌ترند. این چارچوب توضیح می‌دهد چرا «از نو» به‌جای امتیاز و نشان‌های بازی‌گونه، «دفتر اثر» و «نامه‌ی تشکر» دارد: آنچه دیده می‌شود، اثر واقعی بر یک انسان دیگر است.</p>
+
+<h3 id="h20">۲-۹ جمع‌بندی: از نظریه به تصمیم</h3>
+<p>هیچ‌یک از پژوهش‌هایی که در این مرور یافت شد، این رشته‌ها را برای طراحی یک بستر دیجیتال در بستر شهری ایران کنار هم نگذاشته است. جدول ۱ پیوند هر نظریه با تصمیم‌های طراحی را نشان می‌دهد.</p>
+<table>
+<caption>جدول ۱: از نظریه تا تصمیم طراحی</caption>
+<thead><tr><th>نظریه</th><th>گزاره‌ی کلیدی</th><th>پیامد برای «از نو»</th></tr></thead>
+<tbody>
+<tr><td>تداوم (Atchley, 1989)</td><td>هویت پیشین حفظ می‌شود</td><td>پروفایل با عنوان و حرفه‌ی پیشین؛ پیشنهاد فرصت بر پایه‌ی سابقه</td></tr>
+<tr><td>فعالیت (Havighurst, 1961)</td><td>رضایت با نقش جایگزین</td><td>نردبان نقش‌آفرینی با پله‌های متنوع</td></tr>
+<tr><td>گذار بازنشستگی (Atchley, 1976)</td><td>مرحله‌ی سرخوردگی لحظه‌ی حساس است</td><td>نقطه‌های ورود از راه صندوق، کانون و سرای محله در ماه‌های نخست</td></tr>
+<tr><td>زایندگی (Erikson, 1963)</td><td>میل به راهنمایی نسل بعد</td><td>فرصت‌های مشاوره و همراهی با جوانان</td></tr>
+<tr><td>گزینش‌گری عاطفی‌اجتماعی (Carstensen, 1992)</td><td>روابط کمتر و عمیق‌تر</td><td>حلقه‌های کوچک محلی و تکرارشونده به‌جای شبکه‌ی گسترده</td></tr>
+<tr><td>خودتعیین‌گری (Deci &amp; Ryan, 2000)</td><td>خودمختاری، شایستگی، پیوستگی</td><td>انتخاب آزاد زمان و نوع مشارکت؛ کارت توانمندی؛ حلقه‌ها</td></tr>
+<tr><td>کارکردهای داوطلبی (Clary et al., 1998)</td><td>انگیزه‌های چندگانه</td><td>پرسش «چه می‌خواهید؟» در آغاز و مسیر شخصی‌سازی‌شده</td></tr>
+<tr><td>سرمایه‌ی اجتماعی (Putnam, 2000)</td><td>پیوند پل‌زننده کاهش می‌یابد</td><td>اتصال بین‌نسلی و میان‌محله‌ای</td></tr>
+<tr><td>هم‌آفرینی و نوآوری اجتماعی (Vargo &amp; Lusch, 2004؛ Manzini, 2015)</td><td>ارزش در تعامل ساخته می‌شود</td><td>بخش «ایده‌ها» برای پیشنهاد و هم‌سازی طرح‌های محله</td></tr>
+<tr><td>پذیرش فناوری سالمندان (Chen &amp; Chan, 2014)</td><td>خودکارآمدی و کمک بیرونی</td><td>موفقیت در دقیقه‌ی نخست؛ «همراه مورد اعتماد»؛ دکمه‌ی کمک همیشگی</td></tr>
+<tr><td>تغییرات وابسته به سن (Czaja et al., 2019)</td><td>بینایی، حرکت، حافظه‌ی کاری</td><td>متن پایه‌ی ۱۷ پیکسل و قابل بزرگ‌شدن، دکمه‌ی ۴۸ پیکسل، یک کار در هر صفحه، بدون حرکت‌های پیچیده</td></tr>
+<tr><td>طراحی مثبت (Desmet &amp; Pohlmeyer, 2013)</td><td>معنا و فضیلت</td><td>دفتر اثر و نامه‌ی تشکر به‌جای امتیازبازی</td></tr>
+</tbody>
+</table>
+</section>
+
+<section class="chapter">
+<div class="chapter-head">
+  <span class="chapter-kicker">فصل سوم</span>
+  <span class="chapter-no">۳</span>
+  <h2 id="h21">زمینه: بازنشستگی در تهران</h2>
+  <p class="chapter-lede">طراحی برای «بازنشسته» بدون شناخت شهری که او در آن زندگی می‌کند، طراحی برای هیچ‌کس است. این فصل داده‌های جمعیتی، اقتصادی، قانونی، شهری و دیجیتال تهران را کنار هم می‌گذارد و از هرکدام یک قید یا فرصت طراحی بیرون می‌کشد.</p>
+</div>
+
+<h3 id="h22">۳-۱ چه کسانی بازنشسته‌اند؟</h3>
+<p>آمار رسمی و تفکیکی همه‌ی بازنشستگان شهر تهران در دسترس نیست و این خود یکی از شکاف‌هایی است که پژوهش میدانی باید پر کند. داده‌های صندوق بازنشستگی کشوری تصویر روشن‌تری از یکی از بزرگ‌ترین گروه‌ها می‌دهد.</p>
+<div class="kpis">
+  <div class="kpi"><b>۵۲ سال</b><span>میانگین سن بازنشستگی در صندوق کشوری (خرداد ۱۴۰۴)</span></div>
+  <div class="kpi"><b>۲۹ سال</b><span>میانگین مدت دریافت مستمری در همان صندوق</span></div>
+  <div class="kpi"><b>۳۳۹٬۰۸۶</b><span>حقوق‌بگیر صندوق کشوری در استان تهران، بیشترین سهم میان استان‌ها</span></div>
+  <div class="kpi"><b>۶۴٫۱۷٪</b><span>سهم بازنشستگان آموزش‌وپرورش از حقوق‌بگیران صندوق کشوری</span></div>
+  <div class="kpi"><b>۳۵٪</b><span>سهم زنان از حقوق‌بگیران صندوق کشوری</span></div>
+  <div class="kpi"><b>۱۰٫۳٪</b><span>سهم سالمندان از جمعیت شهر تهران به گفته‌ی مدیرکل سلامت شهرداری</span></div>
+</div>
+<p>دو عدد از این مجموعه طراحی را مستقیم شکل می‌دهند. نخست، سهم بالای معلمان بازنشسته: نزدیک به دو سوم حقوق‌بگیران صندوق کشوری از آموزش‌وپرورش آمده‌اند و آموزش، همراهی تحصیلی و کتاب‌خوانی برای آنان ادامه‌ی طبیعی هویت حرفه‌ای است. دوم، فاصله‌ی ۱۳ ساله میان میانگین سن بازنشستگی (۵۲) و میانگین سن فعلی حقوق‌بگیران (۶۵): کاربران این محصول از نظر سن، سلامت و سواد دیجیتال طیف گسترده‌ای دارند و یک رابط باید برای هر دو سر این طیف کار کند.</p>
+
+<h3 id="h23">۳-۲ اقتصاد، کار و قانون</h3>
+<p>تورم بالای سال‌های اخیر قدرت خرید مستمری را کاهش داده است. نشانه‌ی آن را در نظرهای کاربران اپلیکیشن «صبا» می‌توان دید: از ۷۰ نظر بررسی‌شده، ۸ نظر به وام ضروری، اجاره‌بها یا هزینه‌ی بیمارستان مربوط بود (فصل ۵). بخشی از بازنشستگان برای درآمد سراغ رانندگی در تاکسی‌های اینترنتی رفته‌اند، اما گزارش‌های آبان ۱۴۰۴ از طرح بیمه‌ی اجباری رانندگان پلتفرمی خبر می‌دهند که می‌تواند به قطع مستمری بازنشستگان شاغل در این پلتفرم‌ها بینجامد.</p>
+<p>قانون ممنوعیت به‌کارگیری بازنشستگان (مصوب ۱۳۹۵ و اصلاحیه‌ی ۱۳۹۷) به‌کارگیری بازنشستگان در دستگاه‌های عمومی را جز در استثناهای مشخص منع می‌کند، اما در همان متن اجازه می‌دهد دستگاه‌ها از خدمات بازنشستگان متخصص با مدرک کارشناسی و بالاتر «به‌صورت پاره‌وقت و ساعتی» استفاده کنند. این بند برای طراحی اهمیت دارد: الگوی مشارکت در «از نو» باید ساعتی، پروژه‌ای و بدون رابطه‌ی استخدامی باشد. فرصت‌ها با یکی از سه برچسب «داوطلبانه»، «با حق‌الزحمه» یا «هزینه‌ی رفت‌وآمد» نمایش داده می‌شوند و پیش از هر فرصت با حق‌الزحمه، راهنمای کوتاهی درباره‌ی اثر احتمالی بر مستمری نشان داده می‌شود. پیش از اجرای واقعی، این راهنما باید با مشاور حقوقی و صندوق‌ها بازبینی شود.</p>
+
+<h3 id="h24">۳-۳ شهر: زیرساخت‌هایی که از قبل وجود دارند</h3>
+<p>تهران برای سالمندان زیرساخت فیزیکی کم ندارد؛ آنچه کم است، لایه‌ی اطلاع‌رسانی و اتصال است. شهرداری در هر محله «سرای محله» دارد و فرهنگسراها در مناطق ۲۲گانه فعال‌اند. «سرای زندگی» نخستین بار در منطقه‌ی ۲۱ افتتاح شد و هدف اعلام‌شده‌ی آن، به گفته‌ی مدیرکل سلامت شهرداری، فعال‌تر کردن حضور اجتماعی سالمندان است. «سرای تجربه» نیز به‌صورت آزمایشی در محله‌ی ارامنه‌ی منطقه‌ی ۷ راه‌اندازی شده است؛ محله‌ای که به گفته‌ی معاون منطقه حدود ۴٬۱۹۱ نفر جمعیت ۶۰ تا ۶۵ ساله دارد. تهرانی‌های ۶۵ سال به بالا هم با «کارت منزلت» شهرداری می‌توانند بلیت رایگان مترو بگیرند.</p>
+<p>در برابر، ترافیک، فاصله‌ها و روزهای آلودگی هوا حرکت در شهر را برای سالمندان دشوار می‌کند. نتیجه‌ی طراحی دوگانه است: «از نو» باید محله‌محور باشد و نزدیک‌ترین ایستگاه مترو را برای هر رویداد نشان دهد، و هم‌زمان برای هر فعالیت در صورت امکان گزینه‌ی تلفنی یا آنلاین داشته باشد. سراهای محله نیز می‌توانند محل امن و آشنای دیدارها باشند؛ این همکاری هم مسئله‌ی اعتماد را حل می‌کند و هم هزینه‌ی مکان را.</p>
+
+<h3 id="h25">۳-۴ بستر دیجیتال</h3>
+<p>ضریب نفوذ اینترنت ایران در آغاز ۲۰۲۵ حدود ۷۹٫۶ درصد (۷۳٫۲ میلیون کاربر) بوده است (DataReportal, 2025). واتس‌اپ و گوگل‌پلی در ۴ دی ۱۴۰۳ با رأی شورای عالی فضای مجازی از فیلتر خارج شدند، اما تلگرام، یوتیوب و بیشتر شبکه‌های اجتماعی خارجی همچنان مسدودند. قطع گسترده‌ی اینترنت در خرداد ۱۴۰۴ نیز گزارش شده است (Freedom House, 2025). برای محصولی که بخشی از کاربرانش با ابزارهای عبور از فیلتر آشنا نیستند، این وضعیت چهار پیامد دارد: میزبانی داخلی، توزیع از راه کافه‌بازار و نسخه‌ی وب، تحمل قطعی (نمایش آخرین داده‌ها و صف کردن اقدام‌ها) و پیامک به‌عنوان مسیر جایگزین برای یادآوری‌ها.</p>
+<p>اپلیکیشن‌های رسمی صندوق‌ها شاخص خوبی از وضعیت تجربه‌ی دیجیتال این گروه‌اند. «تأمین من» در کافه‌بازار ۷٫۴ میلیون نصب و امتیاز ۳٫۵ دارد و «صبا»ی صندوق کشوری ۱٫۱ میلیون نصب و امتیاز ۳٫۲. یعنی بازنشستگان اپلیکیشن نصب می‌کنند و استفاده می‌کنند، اما تجربه‌ی رضایت‌بخشی ندارند. تحلیل نظرهای این دو اپلیکیشن در فصل ۵ آمده است.</p>
+
+<h3 id="h26">۳-۵ فرهنگ، احترام و خانواده</h3>
+<p>عنوان حرفه‌ای در فرهنگ اداری و اجتماعی ایران جای ویژه‌ای دارد. «آقای مهندس»، «خانم دکتر» و «استاد» فقط لقب نیستند؛ بخشی از هویت اجتماعی‌اند که با بازنشستگی کم‌رنگ می‌شود. لحن نظرهای کاربران در کافه‌بازار هم مؤدبانه و رسمی است: بسیاری با «سلام علیکم» یا «با تشکر از شما» شروع یا تمام می‌شوند. این دو نشانه می‌گویند که رابط باید فرد را با عنوانی که خودش انتخاب می‌کند خطاب کند و لحنی گرم اما رسمی داشته باشد.</p>
+<p>خانواده نقش دوگانه دارد: هم دروازه‌بان است (بسیاری از اپلیکیشن‌ها را فرزندان نصب و تنظیم می‌کنند) و هم منبع کمک. در نظرهای «تأمین من»، درخواست‌هایی برای «اضافه کردن نفر» و دیدن نسخه‌ی همسر دیده می‌شود. این پروژه همچنین فرض می‌کند که مهاجرت فرزندان، تنهایی بخشی از بازنشستگان تهرانی را بیشتر کرده و تماس تصویری با فرزندان دور، مهم‌ترین انگیزه‌ی یادگیری گوشی هوشمند برای آنان بوده است؛ این فرضیه منبع آماری ندارد و باید در مصاحبه‌ها سنجیده شود. یک پژوهش ایرانی نیز نشان داده است که زنان سالمند احساس تنهایی بیشتری گزارش کرده‌اند.</p>
+
+<h3 id="h27">۳-۶ جمع‌بندی: قیدها و فرصت‌های زمینه</h3>
+<table>
+<caption>جدول ۲: از زمینه تا پاسخ طراحی</caption>
+<thead><tr><th>واقعیت زمینه</th><th>نوع</th><th>پاسخ طراحی</th></tr></thead>
+<tbody>
+<tr><td>بازنشستگی زودهنگام و طیف سنی گسترده</td><td>قید</td><td>رابطی که با تنظیم اندازه‌ی متن و حالت ساده برای هر دو سر طیف کار کند</td></tr>
+<tr><td>سهم بالای معلمان بازنشسته</td><td>فرصت</td><td>دسته‌ی «آموزش و همراهی تحصیلی» در صدر فرصت‌ها</td></tr>
+<tr><td>فشار اقتصادی</td><td>قید و انگیزه</td><td>فرصت‌های با حق‌الزحمه در کنار داوطلبانه، با برچسب روشن</td></tr>
+<tr><td>قانون ممنوعیت به‌کارگیری و خطر قطع مستمری</td><td>قید</td><td>الگوی ساعتی و پروژه‌ای؛ راهنمای حقوقی پیش از پذیرش فرصت</td></tr>
+<tr><td>سراهای محله، سرای زندگی، سرای تجربه</td><td>فرصت</td><td>محل امن و آشنای دیدارها؛ شریک اجرایی</td></tr>
+<tr><td>کارت منزلت و مترو</td><td>فرصت</td><td>نمایش ایستگاه مترو نزدیک برای هر رویداد</td></tr>
+<tr><td>ترافیک و آلودگی هوا</td><td>قید</td><td>گزینه‌ی تلفنی و آنلاین؛ فیلتر «فقط محله‌ی من»</td></tr>
+<tr><td>فیلترینگ و قطعی اینترنت</td><td>قید</td><td>میزبانی داخلی، تحمل قطعی، پیامک جایگزین</td></tr>
+<tr><td>اهمیت عنوان و احترام</td><td>فرصت</td><td>انتخاب شیوه‌ی خطاب؛ زبان «پیشکسوت»</td></tr>
+<tr><td>نقش خانواده</td><td>فرصت</td><td>«همراه مورد اعتماد» با دسترسی محدود و قابل لغو</td></tr>
+</tbody>
+</table>
+</section>
+
+<section class="chapter">
+<div class="chapter-head">
+  <span class="chapter-kicker">فصل چهارم</span>
+  <span class="chapter-no">۴</span>
+  <h2 id="h28">تحلیل رقبا و بنچ‌مارک</h2>
+  <p class="chapter-lede">بازنشسته‌ی تهرانی امروز برای پر کردن زمانش «چیزی» را انتخاب می‌کند، حتی اگر آن چیز یک گروه واتس‌اپ یا رانندگی در اسنپ باشد. این فصل رقبای مستقیم و غیرمستقیم داخلی و الگوهای بین‌المللی را بررسی می‌کند تا روشن شود چه چیزی باید آموخت و چه جایی خالی است.</p>
+</div>
+
+<h3 id="h29">۴-۱ روش</h3>
+<p>نمونه‌ها در سه گروه انتخاب شدند: <b>رقبای مستقیم داخلی</b>، یعنی خدماتی که بازنشستگان تهرانی امروز برای ارتباط، کار یا خدمات رسمی استفاده می‌کنند؛ <b>بدیل‌های غیرمستقیم</b>، یعنی بسترهای عمومی کار و ارتباط که برای این گروه ساخته نشده‌اند؛ و <b>الگوهای بین‌المللی</b>، یعنی خدماتی که در کشورهای سالمندتر مسئله‌ی مشابهی را حل کرده‌اند. انتخاب الگوهای بین‌المللی بر دو معیار تکیه داشت: پیوند مستقیم با یکی از پله‌های نردبان نقش‌آفرینی، و وجود اطلاعات عمومی و قابل‌بررسی. سهم نمونه‌های هلندی بیشتر است، چون هلند هم‌زمان در داوطلبی سازمان‌یافته، نوآوری اجتماعی (Repair Café) و مشارکت تخصصی بازنشستگان (PUM) پیشینه دارد. داده‌ها از وب‌سایت‌ها، گزارش‌ها و صفحه‌ی اپلیکیشن‌ها در آذر ۱۴۰۵ گردآوری شد و به داده‌ی داخلی سازمان‌ها دسترسی نبود.</p>
+
+<h3 id="h30">۴-۲ الگوهای بین‌المللی</h3>
+<div class="grid2">
+<div class="card"><h4>PUM Netherlands senior experts <span class="pill">هلند</span></h4><p>متخصصان باتجربه‌ی هلندی، عمدتاً بازنشسته، به‌صورت داوطلب به کسب‌وکارهای کوچک در کشورهای در حال توسعه مشاوره می‌دهند. آمار منابع متفاوت است: Devex از ۳٬۲۰۰ داوطلب و ۲٬۰۰۰ کارآفرین در سال می‌گوید و آگهی‌های PUM از «بیش از ۱٬۲۰۰ داوطلب در ۳۰ کشور». <b>آموختنی:</b> تخصص قدیمی به‌صورت «مأموریت کوتاه و تعریف‌شده» عرضه می‌شود؛ پروفایل تخصصی دقیق و گزارش اثر پس از هر مأموریت. <b>محدودیت:</b> مأموریت‌ها سفر طولانی دارند و برای همه‌ی سطوح مهارت نیست.</p></div>
+<div class="card"><h4>Silver Human Resource Centers <span class="pill">ژاپن</span></h4><p>شبکه‌ای از حدود ۱٬۳۰۰ مرکز محلی که کارهای سبک و کوتاه، با سقف حدود ۲۰ ساعت در هفته، به اعضای سالمند می‌سپارند. عضویت در پایان سال مالی ۲۰۲۰ حدود ۶۹۸ هزار نفر بود و از اوج بیش از ۷۹۰ هزار نفر در ۲۰۰۹ کاهش یافته است؛ میانگین سن اعضا از ۷۰ گذشته است. <b>آموختنی:</b> مرکز محلی به‌عنوان واسطه‌ی امن و آشنا؛ کار کوتاه با سقف ساعت. <b>محدودیت:</b> کارها اغلب کم‌مهارت و کم‌درآمدند و تجربه‌ی تخصصی کمتر به کار می‌آید.</p></div>
+<div class="card"><h4>u3a <span class="pill">بریتانیا</span></h4><p>«دانشگاه سن سوم»: بیش از ۴۳۵ هزار عضو در بیش از ۱٬۰۰۰ شعبه‌ی خودگردان. هر عضو می‌تواند گروهی برای آموزش یا تمرین موضوعی که می‌داند راه بیندازد؛ اعضا هم معلم‌اند هم شاگرد. <b>آموختنی:</b> یادگیری همتا به همتا و گروه‌های کوچک با رهبری خود اعضا. <b>محدودیت:</b> تمرکز بر یادگیری و سرگرمی است و به نیاز جامعه یا درآمد پاسخ نمی‌دهد.</p></div>
+<div class="card"><h4>CoGenerate (Encore.org پیشین) <span class="pill">آمریکا</span></h4><p>سازمانی که از ۱۲ اکتبر ۲۰۲۲ نام Encore.org را به CoGenerate تغییر داد تا همکاری بین‌نسلی را محور کار کند. برنامه‌ی Encore Fellowships متخصصان باتجربه را برای دوره‌ای مشخص به سازمان‌های غیرانتفاعی می‌برد. <b>آموختنی:</b> قاب «هم‌نسلی» به‌جای «کمک به سالمند»؛ پیوند تجربه با مأموریت اجتماعی. <b>محدودیت:</b> برنامه‌محور است، نه بستر روزمره.</p></div>
+<div class="card"><h4>AARP Foundation Experience Corps <span class="pill">آمریکا</span></h4><p>داوطلبان ۵۰ سال به بالا به کودکان دبستانی در خواندن کمک می‌کنند. <b>آموختنی:</b> نقش مشخص، آموزش کوتاه پیش از شروع و تعهد منظم هفتگی؛ تطبیق مستقیم با مهارت معلمان بازنشسته‌ی ایرانی. <b>محدودیت:</b> تک‌موضوعی است.</p></div>
+<div class="card"><h4>SeniorWeb <span class="pill">هلند</span></h4><p>انجمنی با ۱۵۱ هزار عضو و ۲٬۸۰۰ داوطلب (مه ۲۰۲۵) که در ۲۰۲۳ به ۶۴٬۲۰۱ درخواست کمک دیجیتال پاسخ داد؛ داوطلبانش اغلب خود سالمندند. <b>آموختنی:</b> سالمند به سالمند کمک دیجیتال می‌دهد؛ این همان رفتاری است که در نظرهای کافه‌بازار خودبه‌خود دیده می‌شود. <b>محدودیت:</b> تک‌حوزه‌ای است.</p></div>
+<div class="card"><h4>NLvoorelkaar <span class="pill">هلند</span></h4><p>به گفته‌ی خودش بزرگ‌ترین بستر داوطلبی هلند که درخواست‌های سازمان‌ها و افراد را با داوطلبان تطبیق می‌دهد؛ در کرونا ثبت‌نام داوطلب نُه برابر شد. <b>آموختنی:</b> ساختار «درخواست، پاسخ، هماهنگی» و صفحه‌ی ایمنی و اعتماد. <b>محدودیت:</b> برای همه‌ی سنین است و ملاحظه‌ی ویژه‌ی سالمندان ندارد.</p></div>
+<div class="card"><h4>Repair Café <span class="pill">هلند</span></h4><p>از ۲۰۰۹ در آمستردام آغاز شد و در اکتبر ۲۰۲۵ بیش از ۳٬۸۱۸ کافه در جهان داشت (بنیاد خودش رقم محافظه‌کارانه‌ی «بیش از ۲٬۵۰۰» را اعلام می‌کند). داوطلبان، که بسیاری‌شان مهارت فنی قدیمی دارند، وسایل خراب مردم را رایگان تعمیر می‌کنند. <b>آموختنی:</b> نوآوری اجتماعی از دل مهارت دست؛ قالب ساده و قابل‌تکثیر که هر محله می‌تواند راه بیندازد. <b>محدودیت:</b> رویدادمحور است و بستر دیجیتال محوری ندارد.</p></div>
+<div class="card"><h4>GrandPad <span class="pill">آمریکا</span></h4><p>تبلتی ساده‌شده برای سالمندان که خانواده آن را از راه دور مدیریت می‌کند. <b>آموختنی:</b> صفحه‌ی اصلی با کاشی‌های بزرگ و ثابت؛ نقش خانواده در راه‌اندازی. <b>محدودیت:</b> سخت‌افزار ویژه و نگاه حمایتی، نه مشارکتی.</p></div>
+<div class="card"><h4>Meetup <span class="pill">جهانی</span></h4><p>بستر گروه‌ها و رویدادهای علاقه‌محور. <b>آموختنی:</b> رویداد تکرارشونده، تأیید حضور با یک لمس، و یادآوری. <b>محدودیت:</b> پیچیدگی رابط و نبود ملاحظه‌ی سنی.</p></div>
+</div>
+
+<h3 id="h31">۴-۳ رقبا و بدیل‌های داخلی</h3>
+<p><b>«صبا» و «تأمین من».</b> اپلیکیشن‌های رسمی صندوق کشوری و تأمین اجتماعی بیشترین نفوذ را میان بازنشستگان دارند (۱٫۱ و ۷٫۴ میلیون نصب در کافه‌بازار). کارکردشان اداری است: فیش، حکم، وام، اخبار. «صبا» حتی رادیو، پادکست و «تألیفات بازنشستگان فرهیخته» دارد، اما هیچ‌کدام به بازنشسته نقشی فعال نمی‌دهند. امتیاز ۳٫۲ و ۳٫۵ و محتوای نظرها (فصل ۵) نشان می‌دهد که این گروه حاضر است اپلیکیشن نصب کند ولی تجربه‌ی بد را به حساب بی‌احترامی می‌گذارد.</p>
+<p><b>«هلال من» و کانون بازنشستگان هلال احمر.</b> جمعیت هلال احمر درگاه «هلال من» را برای خدمات داوطلبی دارد و کانون بازنشستگان آن از ۱۳۷۹ فعال است و ۶٬۰۳۲ عضو دارد. طبق گزارش‌ها ۲۳ تخصص برای به‌کارگیری بازنشستگان شناسایی شده است. این نشان می‌دهد نهادها به تجربه‌ی بازنشستگان علاقه دارند، اما سازوکار تطبیق درون‌سازمانی و بسته است.</p>
+<p><b>کانون‌های بازنشستگان و گروه‌های پیام‌رسان.</b> بستر واقعی ارتباط بازنشستگان امروز همین‌جاست. مزیتشان آشنایی و صدا (پیام صوتی) است و ضعفشان نبود ساختار، جست‌وجو، احراز هویت و امنیت. هر فرصت یا رویدادی در جریان پیام‌ها گم می‌شود.</p>
+<p><b>سراهای محله، سرای زندگی و سرای تجربه.</b> زیرساخت فیزیکی ارزشمندی‌اند، اما اطلاع‌رسانی برنامه‌ها پراکنده است و ثبت‌نام بیشتر حضوری انجام می‌شود. «از نو» آن‌ها را رقیب نمی‌داند، بلکه شریک و محل برگزاری.</p>
+<p><b>دیوار، پونیشا، کارلنسر، جاب‌ویژن و جابینجا.</b> بسترهای عمومی آگهی و کار. «دیوار» بخش خدمات دارد ولی اعتبار تخصص را نمی‌سنجد. بازارهای فریلنس بر رقابت قیمتی و پیشنهاددهی سریع بنا شده‌اند و آگهی‌های استخدامی، تمام‌وقت و جوان‌محورند. هیچ‌کدام زبان یا ریتم بازنشسته را ندارند.</p>
+<p><b>اسنپ.</b> رقیب غیرمنتظره اما واقعی برای «زمان» و «درآمد» بازنشسته. درآمد مستقیم می‌دهد ولی تجربه‌ی حرفه‌ای را به کار نمی‌گیرد و با طرح بیمه‌ی اجباری، خطر قطع مستمری دارد. در عین حال، آشنایی بازنشستگان با الگوهای تعاملی اسنپ (ورود با شماره‌ی همراه، نقشه، تأیید یک‌لمسی) سرمایه‌ای است که «از نو» از آن استفاده می‌کند.</p>
+
+<h3 id="h32">۴-۴ ماتریس قابلیت‌ها</h3>
+<table>
+<caption>جدول ۳: مقایسه‌ی قابلیت‌ها (بله: کامل، نیمه: جزئی، خط تیره: ندارد)</caption>
+<thead><tr><th>نمونه</th><th class="c">ویژه‌ی پیشکسوت</th><th class="c">تخصص و مشاوره</th><th class="c">داوطلبی</th><th class="c">حلقه و سرگرمی</th><th class="c">درآمد</th><th class="c">محله‌محور</th><th class="c">دسترس‌پذیری سنی</th><th class="c">اعتبارسنجی</th><th class="c">بین‌نسلی</th><th class="c">هم‌آفرینی ایده</th></tr></thead>
+<tbody>
+<tr><td>PUM</td><td class="c yes">بله</td><td class="c yes">بله</td><td class="c yes">بله</td><td class="c no">—</td><td class="c no">—</td><td class="c no">—</td><td class="c part">نیمه</td><td class="c yes">بله</td><td class="c part">نیمه</td><td class="c no">—</td></tr>
+<tr><td>SHRC ژاپن</td><td class="c yes">بله</td><td class="c part">نیمه</td><td class="c no">—</td><td class="c part">نیمه</td><td class="c yes">بله</td><td class="c yes">بله</td><td class="c part">نیمه</td><td class="c yes">بله</td><td class="c no">—</td><td class="c no">—</td></tr>
+<tr><td>u3a</td><td class="c yes">بله</td><td class="c part">نیمه</td><td class="c part">نیمه</td><td class="c yes">بله</td><td class="c no">—</td><td class="c yes">بله</td><td class="c part">نیمه</td><td class="c no">—</td><td class="c no">—</td><td class="c part">نیمه</td></tr>
+<tr><td>CoGenerate</td><td class="c part">نیمه</td><td class="c yes">بله</td><td class="c yes">بله</td><td class="c no">—</td><td class="c part">نیمه</td><td class="c no">—</td><td class="c no">—</td><td class="c part">نیمه</td><td class="c yes">بله</td><td class="c part">نیمه</td></tr>
+<tr><td>SeniorWeb</td><td class="c yes">بله</td><td class="c no">—</td><td class="c yes">بله</td><td class="c part">نیمه</td><td class="c no">—</td><td class="c yes">بله</td><td class="c yes">بله</td><td class="c part">نیمه</td><td class="c no">—</td><td class="c no">—</td></tr>
+<tr><td>Repair Café</td><td class="c no">—</td><td class="c part">نیمه</td><td class="c yes">بله</td><td class="c yes">بله</td><td class="c no">—</td><td class="c yes">بله</td><td class="c no">—</td><td class="c no">—</td><td class="c yes">بله</td><td class="c yes">بله</td></tr>
+<tr><td>Meetup</td><td class="c no">—</td><td class="c no">—</td><td class="c no">—</td><td class="c yes">بله</td><td class="c no">—</td><td class="c yes">بله</td><td class="c no">—</td><td class="c no">—</td><td class="c part">نیمه</td><td class="c no">—</td></tr>
+<tr><td>صبا / تأمین من</td><td class="c yes">بله</td><td class="c no">—</td><td class="c no">—</td><td class="c no">—</td><td class="c no">—</td><td class="c no">—</td><td class="c no">—</td><td class="c yes">بله</td><td class="c no">—</td><td class="c no">—</td></tr>
+<tr><td>هلال من</td><td class="c no">—</td><td class="c part">نیمه</td><td class="c yes">بله</td><td class="c no">—</td><td class="c no">—</td><td class="c part">نیمه</td><td class="c no">—</td><td class="c yes">بله</td><td class="c no">—</td><td class="c no">—</td></tr>
+<tr><td>گروه‌های پیام‌رسان</td><td class="c part">نیمه</td><td class="c part">نیمه</td><td class="c part">نیمه</td><td class="c yes">بله</td><td class="c no">—</td><td class="c part">نیمه</td><td class="c part">نیمه</td><td class="c no">—</td><td class="c no">—</td><td class="c part">نیمه</td></tr>
+<tr><td>سراهای شهرداری</td><td class="c yes">بله</td><td class="c no">—</td><td class="c part">نیمه</td><td class="c yes">بله</td><td class="c no">—</td><td class="c yes">بله</td><td class="c no">—</td><td class="c yes">بله</td><td class="c no">—</td><td class="c no">—</td></tr>
+<tr><td>دیوار / پونیشا</td><td class="c no">—</td><td class="c part">نیمه</td><td class="c no">—</td><td class="c no">—</td><td class="c yes">بله</td><td class="c part">نیمه</td><td class="c no">—</td><td class="c no">—</td><td class="c no">—</td><td class="c no">—</td></tr>
+<tr><td>اسنپ (راننده)</td><td class="c no">—</td><td class="c no">—</td><td class="c no">—</td><td class="c no">—</td><td class="c yes">بله</td><td class="c part">نیمه</td><td class="c no">—</td><td class="c yes">بله</td><td class="c no">—</td><td class="c no">—</td></tr>
+<tr class="hl"><td>«از نو» (هدف)</td><td class="c">بله</td><td class="c">بله</td><td class="c">بله</td><td class="c">بله</td><td class="c">بله</td><td class="c">بله</td><td class="c">بله</td><td class="c">بله</td><td class="c">بله</td><td class="c">بله</td></tr>
+</tbody>
+</table>
+<p class="small">ارزیابی‌ها بر پایه‌ی اطلاعات عمومی و قضاوت نگارنده است و برای مقایسه‌ی کیفی به کار می‌رود، نه سنجش دقیق.</p>
+
+<h3 id="h33">۴-۵ نقشه‌ی جایگاه</h3>
+<figure>
+<svg viewBox="0 0 760 470" role="img" aria-label="نقشه‌ی جایگاه رقبا" font-family="Vazirmatn">
+  <rect x="40" y="20" width="680" height="400" fill="#FFFFFF" stroke="#E4E7EC"/>
+  <line x1="380" y1="20" x2="380" y2="420" stroke="#14161A" stroke-width="1.2"/>
+  <line x1="40" y1="220" x2="720" y2="220" stroke="#14161A" stroke-width="1.2"/>
+  <g font-size="12" font-weight="700" fill="#14161A">
+    <text x="712" y="440" text-anchor="end">اجتماعی و سرگرمی</text>
+    <text x="48" y="440" text-anchor="start">حرفه‌ای و درآمد</text>
+    <text x="380" y="14" text-anchor="middle">ویژه‌ی پیشکسوتان</text>
+    <text x="380" y="462" text-anchor="middle">عمومی</text>
+  </g>
+  <rect x="92" y="44" width="560" height="44" fill="#EBEDFF" stroke="#4F46E5" stroke-width="1.5"/>
+  <text x="372" y="72" text-anchor="middle" font-size="15" font-weight="900" fill="#4338CA">«از نو»: کل نردبان، از حلقه تا مشاوره</text>
+  <g font-size="11.5" fill="#14161A">
+    <circle cx="612" cy="128" r="6"/><text x="600" y="132" text-anchor="end">u3a</text>
+    <circle cx="560" cy="160" r="6"/><text x="548" y="164" text-anchor="end">سراهای شهرداری</text>
+    <circle cx="500" cy="112" r="6"/><text x="488" y="116" text-anchor="end">SeniorWeb</text>
+    <circle cx="640" cy="196" r="6"/><text x="628" y="200" text-anchor="end">گروه‌های پیام‌رسان</text>
+    <circle cx="150" cy="120" r="6"/><text x="162" y="124">PUM</text>
+    <circle cx="110" cy="166" r="6"/><text x="122" y="170">SHRC ژاپن</text>
+    <circle cx="250" cy="150" r="6"/><text x="262" y="154">Experience Corps</text>
+    <circle cx="300" cy="248" r="6"/><text x="312" y="252">CoGenerate</text>
+    <circle cx="470" cy="300" r="6"/><text x="458" y="304" text-anchor="end">Repair Café</text>
+    <circle cx="350" cy="196" r="6"/><text x="338" y="200" text-anchor="end">هلال من</text>
+    <circle cx="640" cy="372" r="6"/><text x="628" y="376" text-anchor="end">Meetup</text>
+    <circle cx="180" cy="330" r="6"/><text x="192" y="334">دیوار</text>
+    <circle cx="96" cy="300" r="6"/><text x="108" y="304">پونیشا و کارلنسر</text>
+    <circle cx="130" cy="392" r="6"/><text x="142" y="396">جاب‌ویژن و جابینجا</text>
+    <circle cx="70" cy="356" r="6"/><text x="82" y="360">اسنپ</text>
+  </g>
+  <g font-size="11" fill="#5A606C"><rect x="330" y="104" width="100" height="22" fill="#EFF1F5"/><text x="380" y="119" text-anchor="middle">صبا و تأمین من: اداری</text></g>
+</svg>
+<figcaption>شکل ۲: نقشه‌ی جایگاه. محور افقی نوع ارزش (اجتماعی تا حرفه‌ای) و محور عمودی میزان تمرکز بر پیشکسوتان را نشان می‌دهد. اپلیکیشن‌های رسمی صندوق‌ها بر هیچ‌یک از دو سوی محور افقی نیستند، چون کارکردشان اداری است.</figcaption>
+</figure>
+<p>نقشه نشان می‌دهد که خدمات ویژه‌ی پیشکسوتان یا در سوی اجتماعی‌اند (u3a، سراها) یا در سوی حرفه‌ای (PUM، SHRC) و هیچ‌کدام کل طیف را پوشش نمی‌دهند. در بستر ایران، سوی حرفه‌ای ویژه‌ی پیشکسوتان عملاً خالی است و بازنشسته‌ای که درآمد می‌خواهد به بسترهای عمومی (اسنپ، دیوار) رانده می‌شود.</p>
+
+<h3 id="h34">۴-۶ بنچ‌مارک الگوهای تجربه</h3>
+<table>
+<caption>جدول ۴: الگوهایی که «از نو» از نمونه‌ها می‌گیرد</caption>
+<thead><tr><th>الگو</th><th>منبع</th><th>چرا</th><th>شکل آن در «از نو»</th></tr></thead>
+<tbody>
+<tr><td>مأموریت کوتاه و تعریف‌شده</td><td>PUM</td><td>تعهد روشن ترس از درگیری بلندمدت را کم می‌کند</td><td>هر فرصت: مدت، تعداد جلسه، محل و نتیجه‌ی مورد انتظار</td></tr>
+<tr><td>مرکز محلی به‌عنوان واسطه</td><td>SHRC</td><td>اعتماد از مکان آشنا می‌آید</td><td>سرای محله به‌عنوان محل پیش‌فرض دیدار</td></tr>
+<tr><td>گروه به رهبری خود اعضا</td><td>u3a</td><td>هر عضو هم یاد می‌دهد هم یاد می‌گیرد</td><td>«حلقه‌ها»؛ هر کس می‌تواند حلقه بسازد</td></tr>
+<tr><td>کمک همتا به همتا</td><td>SeniorWeb</td><td>آموزش از همسال، اضطراب را کم می‌کند</td><td>حلقه‌ی «همیار دیجیتال»</td></tr>
+<tr><td>قالب قابل‌تکثیر نوآوری اجتماعی</td><td>Repair Café</td><td>ایده‌ی ساده که هر محله می‌سازد</td><td>«ایده‌ها» با قالب پیشنهاد و دکمه‌ی «من هم هستم»</td></tr>
+<tr><td>کاشی‌های بزرگ و ثابت</td><td>GrandPad</td><td>یادگیری مکانی؛ هیچ چیز جابه‌جا نمی‌شود</td><td>نوار پایین ثابت با پنج بخش و برچسب همیشگی</td></tr>
+<tr><td>تأیید حضور یک‌لمسی و یادآوری</td><td>Meetup</td><td>کمترین گام تا تعهد</td><td>دکمه‌ی «من هستم» و یادآوری پیامکی</td></tr>
+<tr><td>ورود با شماره‌ی همراه</td><td>اسنپ</td><td>الگوی آشنا برای کاربر ایرانی</td><td>ورود با کد یکبارمصرف، بدون رمز عبور</td></tr>
+<tr><td>پیام صوتی</td><td>واتس‌اپ</td><td>رایج‌ترین شیوه‌ی ارتباط این گروه</td><td>ثبت تجربه و پاسخ با صدا</td></tr>
+</tbody>
+</table>
+
+<h3 id="h35">۴-۷ جای خالی</h3>
+<div class="insight"><span class="lbl">شکاف</span><p>در تهران هیچ بستری وجود ندارد که هم‌زمان ویژه‌ی پیشکسوتان باشد، از سرگرمی تا مشارکت حرفه‌ای را پوشش دهد، محله‌محور باشد و اعتماد را به شکلی دیدنی بسازد. «از نو» برای همین جای خالی طراحی شد.</p></div>
+</section>
+
+<section class="chapter">
+<div class="chapter-head">
+  <span class="chapter-kicker">فصل پنجم</span>
+  <span class="chapter-no">۵</span>
+  <h2 id="h36">پژوهش کاربر</h2>
+  <p class="chapter-lede">این فصل چهار لایه دارد: صدای واقعی کاربران در نظرهای اپلیکیشن‌های رسمی، نقشه‌ی ذی‌نفعان، پرسوناهای فرضی همراه با نقشه‌ی همدلی و نقشه‌ی سفر، و طرح پژوهش میدانی برای سنجش فرضیه‌ها.</p>
+</div>
+
+<h3 id="h37">۵-۱ طرح پژوهش</h3>
+<p>پژوهش کاربر در دو موج طراحی شد. موج نخست، که در این پایان‌نامه انجام شده، «پژوهش ثانویه و غیرمداخله‌ای» است: تحلیل محتوای نظرهای عمومی، مرور پژوهش‌های ایرانی، و ترکیب داده‌های رسمی. موج دوم، «پژوهش میدانی»، شامل ۱۲ مصاحبه‌ی نیمه‌ساختاریافته، یک کارگاه نقشه‌برداری زمینه (Contextmapping؛ Sleeswijk Visser et al., 2005) با کتابچه‌ی حساس‌سازی هفت‌روزه، پرسش‌نامه‌ای با حدود ۱۵۰ پاسخ‌دهنده در سراهای محله‌ی سه منطقه، و مشاهده‌ی میدانی است. ابزارهای موج دوم در پیوست آمده‌اند. چون موج دوم هنوز انجام نشده، یافته‌های این فصل یا مستند به داده‌ی ثانویه‌اند یا صریحاً «فرضیه» نامیده شده‌اند.</p>
+<table>
+<caption>جدول ۵: نمونه‌گیری پیشنهادی برای مصاحبه‌ها (۱۲ نفر)</caption>
+<thead><tr><th>بعد</th><th>سهمیه</th></tr></thead>
+<tbody>
+<tr><td>سن</td><td>۴ نفر ۵۰ تا ۵۹، ۵ نفر ۶۰ تا ۶۹، ۳ نفر ۷۰ سال به بالا</td></tr>
+<tr><td>جنسیت</td><td>۶ زن، ۶ مرد</td></tr>
+<tr><td>صندوق</td><td>۵ کشوری (دست‌کم ۳ معلم)، ۵ تأمین اجتماعی، ۲ صندوق‌های دیگر</td></tr>
+<tr><td>سواد دیجیتال</td><td>۴ کم، ۵ متوسط، ۳ زیاد (بر پایه‌ی فرم غربالگری)</td></tr>
+<tr><td>منطقه</td><td>شمال، مرکز و جنوب تهران، دست‌کم ۵ منطقه‌ی شهرداری</td></tr>
+<tr><td>وضعیت زندگی</td><td>دست‌کم ۳ نفر تنها‌زندگی و ۳ نفر با فرزند مهاجر</td></tr>
+</tbody>
+</table>
+
+<h3 id="h38">۵-۲ تحلیل نظرهای کاربران (Review Mining)</h3>
+<p>در ۸ آذر ۱۴۰۵، ۷۰ نظر اخیر اپلیکیشن «صبا» و ۶۱ نظر اپلیکیشن «تأمین من» در کافه‌بازار خوانده و با کدگذاری باز دسته‌بندی شد. نام کاربران ثبت نشد. این نمونه تصادفی نیست و سن نویسندگان قابل‌تأیید نیست، بنابراین نتیجه‌ها «نشانه» محسوب می‌شوند، نه آمار. با این حال، این‌ها جمله‌های واقعی کاربرانی‌اند که برای حل یک مسئله‌ی واقعی به اپلیکیشن مراجعه کرده‌اند.</p>
+<figure>
+<svg viewBox="0 0 760 330" role="img" aria-label="کدهای نظرهای صبا" font-family="Vazirmatn">
+  <g font-size="12.5" fill="#14161A">
+    <text x="752" y="34" text-anchor="end">قطعی، باز نشدن، به‌روزرسانی و نصب</text><rect x="240" y="20" width="187" height="20" fill="#14161A"/><text x="232" y="35" text-anchor="end">۱۸ (۲۶٪)</text>
+    <text x="752" y="70" text-anchor="end">ستایش کوتاه («عالی»، «خوبه»)</text><rect x="240" y="56" width="198" height="20" fill="#E4E7EC"/><text x="232" y="71" text-anchor="end">۱۹ (۲۷٪)</text>
+    <text x="752" y="106" text-anchor="end">ورود و احراز هویت</text><rect x="281" y="92" width="146" height="20" fill="#4F46E5"/><text x="273" y="107" text-anchor="end">۱۴ (۲۰٪)</text>
+    <text x="752" y="142" text-anchor="end">نیاز مالی (وام، اجاره، درمان)</text><rect x="344" y="128" width="83" height="20" fill="#14161A"/><text x="336" y="143" text-anchor="end">۸ (۱۱٪)</text>
+    <text x="752" y="178" text-anchor="end">داده‌ی ناقص یا قدیمی</text><rect x="375" y="164" width="52" height="20" fill="#14161A"/><text x="367" y="179" text-anchor="end">۵ (۷٪)</text>
+    <text x="752" y="214" text-anchor="end">چیدمان و خوانایی</text><rect x="406" y="200" width="21" height="20" fill="#14161A"/><text x="398" y="215" text-anchor="end">۲ (۳٪)</text>
+    <text x="752" y="250" text-anchor="end">ابهام در فهم</text><rect x="406" y="236" width="21" height="20" fill="#14161A"/><text x="398" y="251" text-anchor="end">۲ (۳٪)</text>
+    <text x="752" y="286" text-anchor="end">دسترسی به سایت و خنثی</text><rect x="406" y="272" width="21" height="20" fill="#14161A"/><text x="398" y="287" text-anchor="end">۲ (۳٪)</text>
+  </g>
+  <line x1="427" y1="12" x2="427" y2="300" stroke="#14161A"/>
+  <text x="752" y="322" text-anchor="end" font-size="10.5" fill="#5A606C">طول نوارها با تعداد نظرها متناسب است. نوار رنگی، کدی است که مستقیم به یک معیار WCAG 2.2 مربوط می‌شود.</text>
+</svg>
+<figcaption>شکل ۳: کدگذاری ۷۰ نظر اپلیکیشن «صبا» (کافه‌بازار، ۸ آذر ۱۴۰۵).</figcaption>
+</figure>
+<p>در «تأمین من» تصویر یکدست‌تر بود: حدود دو سوم از ۶۱ نظر به از کار افتادن اپلیکیشن پس از یک به‌روزرسانی مربوط بود و حدود ۱۰ نظر ستایش کوتاه. چهار نظر راه‌حل را به دیگران یاد می‌داد («نسخه‌ی قبلی را حذف کنید و دوباره نصب کنید») و چهار نظر خرابی را صراحتاً بی‌احترامی تعبیر کرده بود. نقل‌های زیر از متن نظرهاست و فقط نشانه‌گذاری آن‌ها یکدست شده است:</p>
+<p class="quote">«هر بار برای ورود باید شماره حساب و کد ملی و دفتر کل بزنم.» (صبا)</p>
+<p class="quote">«کد فعالسازی اصلاً نمیاد… خسته شدم از بس منتظر کد فعالسازی شدم.» (صبا)</p>
+<p class="quote">«صفحه‌ی اپلیکیشن صبا خیلی بزرگه، بدرد تبلت می‌خوره نه گوشی.» (صبا)</p>
+<p class="quote">«لطفاً به مردم احترام بگذارید. مسخره نیستیم که برنامه‌ای دانلود کنیم که باز نمیشه.» (تأمین من)</p>
+<p class="quote">«هیچ‌کدوم گزینه‌ها باز نمیشه، یه متن انگلیسی میاد روی صفحه.» (تأمین من)</p>
+<p>هفت برداشت از این تحلیل بیرون آمد. ۱) پایداری برای این گروه شکلی از احترام است و خرابی، شخصی تجربه می‌شود. ۲) احراز هویت تکراری و کد پیامکی که نمی‌رسد، بزرگ‌ترین مانع ورود است؛ این همان چیزی است که معیار ۳٫۳٫۸ WCAG 2.2 می‌خواهد حذف کند. ۳) پیام خطای فنی و انگلیسی، کاربر را بی‌راه رها می‌کند. ۴) دسترسی خانوادگی یا نماینده، نیازی واقعی است. ۵) کاربران راه‌حل را به هم یاد می‌دهند و کمک همتا خودبه‌خود شکل می‌گیرد. ۶) نیاز مالی آشکار است. ۷) لحن نوشتن مؤدبانه و رسمی است.</p>
+
+<h3 id="h39">۵-۳ نقشه‌ی ذی‌نفعان</h3>
+<figure>
+<svg viewBox="0 0 760 420" role="img" aria-label="نقشه‌ی ذی‌نفعان" font-family="Vazirmatn">
+  <circle cx="380" cy="210" r="196" fill="#FFFFFF" stroke="#E4E7EC"/>
+  <circle cx="380" cy="210" r="136" fill="#F7F8FA" stroke="#E4E7EC"/>
+  <circle cx="380" cy="210" r="72" fill="#EBEDFF" stroke="#4F46E5" stroke-width="1.5"/>
+  <g text-anchor="middle" fill="#14161A">
+    <text x="380" y="204" font-size="15" font-weight="900">پیشکسوت</text>
+    <text x="380" y="224" font-size="11">کاربر اصلی</text>
+    <text x="380" y="248" font-size="11">همراه مورد اعتماد</text>
+  </g>
+  <g font-size="11.5" text-anchor="middle" fill="#14161A">
+    <text x="380" y="98" font-weight="700">نیازمندان تجربه</text>
+    <text x="268" y="140">مدرسه‌ها</text><text x="492" y="140">کسب‌وکار کوچک</text>
+    <text x="262" y="292">خیریه‌ها و سمن‌ها</text><text x="498" y="292">دانشجو و کارآفرین جوان</text>
+    <text x="380" y="330">سراهای محله</text>
+  </g>
+  <g font-size="11" text-anchor="middle" fill="#5A606C">
+    <text x="380" y="36" font-weight="700" fill="#14161A">توانمندسازها و قانون‌گذاران</text>
+    <text x="196" y="84">شهرداری تهران</text><text x="566" y="84">صندوق کشوری</text>
+    <text x="604" y="214">تأمین اجتماعی</text><text x="156" y="214">کانون‌های بازنشستگان</text>
+    <text x="206" y="350">بهزیستی</text><text x="556" y="350">دانشگاه‌ها</text>
+    <text x="380" y="396">وزارت کار و تعاون</text>
+  </g>
+</svg>
+<figcaption>شکل ۴: نقشه‌ی ذی‌نفعان در سه حلقه. حلقه‌ی درونی کاربران، حلقه‌ی میانی طرف تقاضا و حلقه‌ی بیرونی نهادهایی که می‌توانند بستر را تقویت یا محدود کنند.</figcaption>
+</figure>
+<p>منافع ذی‌نفعان همسو اما یکسان نیست. شهرداری به شاخص‌های شهر دوستدار سالمند و پر شدن ظرفیت سراها علاقه دارد؛ صندوق‌ها به رضایت و سلامت روان حقوق‌بگیران؛ سازمان‌های طرف تقاضا به نیروی باتجربه و کم‌هزینه؛ و خانواده‌ها به امنیت و شادابی والدینشان. خطر اصلی این است که یکی از طرف‌ها، مثلاً کارفرمایی که دنبال نیروی ارزان است، از تجربه‌ی بازنشسته بهره‌کشی کند. بخش اعتماد و ایمنی (فصل ۱۰) برای این خطر طراحی شده است.</p>
+
+<h3 id="h40">۵-۴ پرسوناهای فرضی</h3>
+<p>چهار پرسونای زیر از ترکیب داده‌های فصل ۳، برداشت‌های نظرکاوی و ادبیات فصل ۲ ساخته شده‌اند. نام‌ها، جزئیات و نقل‌قول‌ها ساختگی و نماینده‌اند. هر پرسونا یک «بخش» از کاربران را نمایندگی می‌کند و نه یک فرد را.</p>
+
+<div class="persona">
+  <div class="persona-head"><div class="avatar">پ</div><div><h4>پروین صالحی: «معلم همیشه معلم است»</h4><div class="meta">۵۸ ساله، معلم ادبیات بازنشسته‌ی آموزش‌وپرورش، ۲۹ سال خدمت، منطقه‌ی ۸ (نارمک)، با همسرش زندگی می‌کند، دخترش در کاناداست</div></div><span class="pill o">بخش: اجتماعیِ فعال</span></div>
+  <div class="cols">
+    <div><h5>هدف‌ها</h5><p>دوباره با بچه‌ها کار کند؛ کتاب‌خوانی گروهی راه بیندازد؛ روزهایش برنامه داشته باشد.</p></div>
+    <div><h5>دردها</h5><p>بعد از شش ماه «ماه‌عسل» احساس می‌کند روزها شبیه هم شده‌اند. نمی‌داند کدام مدرسه یا سرای محله به کمک او نیاز دارد.</p></div>
+    <div><h5>فناوری</h5><p>هر روز با دخترش تماس تصویری واتس‌اپ دارد؛ تایپ فارسی را بلد است؛ از فرم‌های طولانی بیزار است.</p></div>
+    <div><h5>نقل نماینده</h5><p>«سی سال صبح‌ها زنگ مدرسه بیدارم می‌کرد. حالا هیچ زنگی نیست.»</p></div>
+  </div>
+  <div class="meter">سواد دیجیتال<i><b style="width:70%"></b></i></div><div class="meter">نیاز به درآمد<i><b style="width:30%"></b></i></div><div class="meter">احساس تنهایی<i><b style="width:55%"></b></i></div>
+</div>
+
+<div class="persona">
+  <div class="persona-head"><div class="avatar">ب</div><div><h4>مهندس بهرام کاظمی: «هنوز می‌توانم»</h4><div class="meta">۶۳ ساله، مهندس عمران بازنشسته‌ی شهرداری، ۳۱ سال سابقه، منطقه‌ی ۵ (پونک)، با همسر و پسرش زندگی می‌کند</div></div><span class="pill o">بخش: متخصص در جست‌وجوی نقش</span></div>
+  <div class="cols">
+    <div><h5>هدف‌ها</h5><p>مشاوره‌ی پاره‌وقت با حق‌الزحمه؛ دیده شدن تجربه‌اش؛ راهنمایی مهندسان جوان.</p></div>
+    <div><h5>دردها</h5><p>مستمری با تورم کم آورده است. آگهی‌های کار جوان‌محورند و قانون استخدام را محدود کرده. «مهندس» صدایش نمی‌کنند.</p></div>
+    <div><h5>فناوری</h5><p>با اسنپ و بانک همراه کار می‌کند؛ پسرش اپلیکیشن‌ها را نصب می‌کند؛ عینک مطالعه دارد.</p></div>
+    <div><h5>نقل نماینده</h5><p>«سی سال پل ساختم. حالا جوان‌ها اشتباه‌هایی را تکرار می‌کنند که من سال‌ها پیش کردم.»</p></div>
+  </div>
+  <div class="meter">سواد دیجیتال<i><b style="width:55%"></b></i></div><div class="meter">نیاز به درآمد<i><b style="width:80%"></b></i></div><div class="meter">احساس تنهایی<i><b style="width:35%"></b></i></div>
+</div>
+
+<div class="persona">
+  <div class="persona-head"><div class="avatar">ح</div><div><h4>حسن نوروزی: «دستم هنوز کار می‌کند»</h4><div class="meta">۷۱ ساله، استادکار تأسیسات بازنشسته‌ی تأمین اجتماعی، منطقه‌ی ۱۵ (افسریه)، با همسرش زندگی می‌کند</div></div><span class="pill o">بخش: مهارت دست، کم‌دیجیتال</span></div>
+  <div class="cols">
+    <div><h5>هدف‌ها</h5><p>کمی درآمد؛ یاد دادن فوت‌وفن کار به جوان‌های محل؛ رفیق‌های قهوه‌خانه‌ای.</p></div>
+    <div><h5>دردها</h5><p>متن ریز را نمی‌خواند؛ تایپ برایش سخت است؛ از کلاهبرداری تلفنی می‌ترسد؛ برای هر کار اداری از نوه کمک می‌گیرد.</p></div>
+    <div><h5>فناوری</h5><p>گوشی اندرویدی ساده؛ فقط پیام صوتی واتس‌اپ و تماس؛ رمز و کد پیامکی را نمی‌فهمد.</p></div>
+    <div><h5>نقل نماینده</h5><p>«اگر بشود حرف زد و نوشتن نخواهد، من هستم.»</p></div>
+  </div>
+  <div class="meter">سواد دیجیتال<i><b style="width:20%"></b></i></div><div class="meter">نیاز به درآمد<i><b style="width:70%"></b></i></div><div class="meter">احساس تنهایی<i><b style="width:40%"></b></i></div>
+</div>
+
+<div class="persona">
+  <div class="persona-head"><div class="avatar">م</div><div><h4>دکتر مهین فرهادی: «تنها، اما نه بی‌کار»</h4><div class="meta">۶۸ ساله، متخصص اطفال بازنشسته، منطقه‌ی ۳، همسرش را سه سال پیش از دست داده و تنها زندگی می‌کند</div></div><span class="pill o">بخش: تنهای پرتوان</span></div>
+  <div class="cols">
+    <div><h5>هدف‌ها</h5><p>کاری معنادار و داوطلبانه در آموزش سلامت؛ ارتباط با نسل جوان؛ کمتر تنها بودن بدون اینکه «برنامه‌ی سالمندان» به نظر برسد.</p></div>
+    <div><h5>دردها</h5><p>نگران سوءاستفاده از نام و اعتبارش است؛ به بسترهای ناشناس اعتماد ندارد؛ از لحن ترحم‌آمیز «سالمند عزیز» بیزار است.</p></div>
+    <div><h5>فناوری</h5><p>آیپد دارد؛ ایمیل و واتس‌اپ؛ تنظیم اندازه‌ی متن را بلد است.</p></div>
+    <div><h5>نقل نماینده</h5><p>«دلم نمی‌خواهد کسی دلش برایم بسوزد. می‌خواهم کسی به من احتیاج داشته باشد.»</p></div>
+  </div>
+  <div class="meter">سواد دیجیتال<i><b style="width:75%"></b></i></div><div class="meter">نیاز به درآمد<i><b style="width:10%"></b></i></div><div class="meter">احساس تنهایی<i><b style="width:85%"></b></i></div>
+</div>
+
+<h4>پرسوناهای ثانویه</h4>
+<div class="grid2">
+<div class="card"><h4>سارا، ۲۹ ساله، مؤسس یک استارتاپ پنج‌نفره‌ی پوشاک</h4><p>به مشاور مالی و مالیاتی نیاز دارد اما هزینه‌ی مشاور حرفه‌ای را ندارد. می‌خواهد درخواستش را ساده ثبت کند و مطمئن باشد طرف مقابل واقعاً متخصص است.</p></div>
+<div class="card"><h4>مینا، ۳۶ ساله، دختر آقای نوروزی</h4><p>اپلیکیشن را برای پدرش نصب می‌کند. می‌خواهد بداند پدرش کجا می‌رود و با چه کسی قرار دارد، بی‌آنکه حریم او را بشکند. «همراه مورد اعتماد» برای او طراحی شده است.</p></div>
+</div>
+
+<h3 id="h41">۵-۵ نقشه‌ی همدلی</h3>
+<table>
+<caption>جدول ۶: نقشه‌ی همدلی تجمیعی بخش «متخصص در جست‌وجوی نقش» (فرضیه)</caption>
+<thead><tr><th>می‌گوید</th><th>فکر می‌کند</th><th>انجام می‌دهد</th><th>احساس می‌کند</th></tr></thead>
+<tbody><tr>
+<td>«هنوز می‌توانم.» «کسی سراغ ما را نمی‌گیرد.» «این اپ‌ها برای جوان‌هاست.»</td>
+<td>تجربه‌اش هدر می‌رود؛ شاید دیگر به‌روز نیست؛ اگر ثبت‌نام کند، شاید کلاهبرداری باشد.</td>
+<td>در گروه‌های واتس‌اپ همکاران قدیمی خبرها را دنبال می‌کند؛ گاهی رانندگی می‌کند؛ کارهای خانه را انجام می‌دهد.</td>
+<td>غرور زخمی، نگرانی مالی، دلتنگی برای احترام محیط کار، تردید نسبت به فناوری.</td>
+</tr></tbody>
+</table>
+
+<h3 id="h42">۵-۶ نقشه‌ی سفر کنونی</h3>
+<p>نقشه‌ی سفر زیر مرحله‌های Atchley (1976) را برای بخش «متخصص در جست‌وجوی نقش» در وضعیت کنونی، یعنی بدون «از نو»، دنبال می‌کند. منحنی احساس فرضی است و باید با مصاحبه‌ها سنجیده شود.</p>
+<figure>
+<svg viewBox="0 0 760 330" role="img" aria-label="نقشه‌ی سفر کنونی" font-family="Vazirmatn">
+  <g font-size="12" font-weight="800" text-anchor="middle" fill="#14161A">
+    <text x="684" y="22">آخرین روز کار</text><text x="558" y="22">ماه‌عسل</text><text x="432" y="22">خلأ و سرخوردگی</text><text x="306" y="22">جست‌وجو</text><text x="180" y="22">تلاش ناکام</text><text x="66" y="22">کناره‌گیری</text>
+  </g>
+  <g stroke="#E4E7EC"><line x1="621" y1="32" x2="621" y2="300"/><line x1="495" y1="32" x2="495" y2="300"/><line x1="369" y1="32" x2="369" y2="300"/><line x1="243" y1="32" x2="243" y2="300"/><line x1="117" y1="32" x2="117" y2="300"/></g>
+  <line x1="10" y1="120" x2="750" y2="120" stroke="#14161A" stroke-dasharray="3 4"/>
+  <path d="M684 96 C620 60, 590 60, 558 66 S470 160, 432 190 S340 140, 306 132 S220 200, 180 210 S100 236, 66 246" fill="none" stroke="#4F46E5" stroke-width="3"/>
+  <g fill="#14161A"><circle cx="684" cy="96" r="5"/><circle cx="558" cy="66" r="5"/><circle cx="432" cy="190" r="5"/><circle cx="306" cy="132" r="5"/><circle cx="180" cy="210" r="5"/><circle cx="66" cy="246" r="5"/></g>
+  <g font-size="10.5" text-anchor="middle" fill="#373B44">
+    <text x="684" y="270">بدرود همکاران؛</text><text x="684" y="286">حس افتخار و نگرانی</text>
+    <text x="558" y="270">استراحت، سفر،</text><text x="558" y="286">کارهای عقب‌افتاده</text>
+    <text x="432" y="270">روزهای بی‌شکل؛</text><text x="432" y="286">«به چه درد می‌خورم؟»</text>
+    <text x="306" y="270">پرس‌وجو از دوستان،</text><text x="306" y="286">دیوار، کانون، اسنپ</text>
+    <text x="180" y="270">آگهی‌های جوان‌محور،</text><text x="180" y="286">فرم پیچیده، بی‌پاسخی</text>
+    <text x="66" y="270">ماندن در خانه؛</text><text x="66" y="286">انزوا</text>
+  </g>
+  <text x="750" y="114" text-anchor="end" font-size="10" fill="#5A606C">خط میانی احساس</text>
+</svg>
+<figcaption>شکل ۵: نقشه‌ی سفر کنونی بازنشسته‌ی متخصص. بزرگ‌ترین افت در «خلأ و سرخوردگی» و «تلاش ناکام» رخ می‌دهد؛ این دو لحظه، فرصت‌های اصلی مداخله‌اند.</figcaption>
+</figure>
+
+<h3 id="h43">۵-۷ فرضیه‌ها برای سنجش میدانی</h3>
+<p>نقشه‌ی فرضیه‌ها (Assumption Map) فرض‌هایی را که بیشترین اثر و کمترین شاهد را دارند، در اولویت سنجش قرار می‌دهد:</p>
+<table>
+<caption>جدول ۷: فرضیه‌های اولویت‌دار</caption>
+<thead><tr><th>#</th><th>فرضیه</th><th>شاهد فعلی</th><th>روش سنجش</th></tr></thead>
+<tbody>
+<tr><td>ف۱</td><td>بازنشستگان پیشنهاد مشارکت را از طرف نهاد آشنا (سرای محله، کانون، صندوق) بیشتر می‌پذیرند تا از یک اپلیکیشن ناشناس.</td><td>ادبیات اعتماد؛ الگوی SHRC</td><td>مصاحبه؛ آزمون A/B در کانال جذب</td></tr>
+<tr><td>ف۲</td><td>ورود بدون رمز و با تماس صوتی جایگزین، نرخ تکمیل ثبت‌نام را بالا می‌برد.</td><td>نظرکاوی (۲۰٪ نظرهای صبا)</td><td>آزمون کاربردپذیری</td></tr>
+<tr><td>ف۳</td><td>«پیشکسوت» از «سالمند» و «بازنشسته» خوشایندتر است.</td><td>فرهنگی؛ بدون داده</td><td>آزمون ترجیح واژه با ۳۰ نفر</td></tr>
+<tr><td>ف۴</td><td>نخستین مشارکت باید کمتر از ۲ ساعت و یک‌باره باشد.</td><td>الگوی SHRC و PUM</td><td>پرسش‌نامه؛ داده‌ی پایلوت</td></tr>
+<tr><td>ف۵</td><td>دیده شدن (نامه‌ی تشکر) انگیزه‌ی ادامه را بیشتر از امتیاز و نشان افزایش می‌دهد.</td><td>طراحی مثبت؛ SDT</td><td>مقایسه‌ی دو نسخه در پایلوت</td></tr>
+<tr><td>ف۶</td><td>فرزندان مهاجر مهم‌ترین انگیزه‌ی یادگیری گوشی هوشمندند.</td><td>بدون داده</td><td>مصاحبه و پرسش‌نامه</td></tr>
+</tbody>
+</table>
+</section>
+
+<section class="chapter">
+<div class="chapter-head">
+  <span class="chapter-kicker">فصل ششم</span>
+  <span class="chapter-no">۶</span>
+  <h2 id="h44">تعریف: از یافته تا اصل طراحی</h2>
+  <p class="chapter-lede">در این فصل داده‌های فصل‌های ۳ تا ۵ با روش نقشه‌ی هم‌گرایی (Affinity Mapping) به ده بینش تبدیل شد. بینش‌ها پرسش‌های «چگونه می‌توانیم» را ساختند و این پرسش‌ها به هفت اصل طراحی، الزامات اولویت‌بندی‌شده و شاخص‌های موفقیت رسیدند.</p>
+</div>
+
+<h3 id="h45">۶-۱ بینش‌ها</h3>
+<table>
+<caption>جدول ۸: ده بینش و شاهد هرکدام</caption>
+<thead><tr><th>#</th><th>بینش</th><th>شاهد</th><th>وضعیت</th></tr></thead>
+<tbody>
+<tr><td>ب۱</td><td>بازنشسته‌ی ایرانی «جوان» است و طیف سنی کاربران ۳۰ سال پهنا دارد.</td><td>میانگین سن بازنشستگی ۵۲ و سن فعلی ۶۵ سال (صندوق کشوری)</td><td>مستند</td></tr>
+<tr><td>ب۲</td><td>با بازنشستگی، عنوان و هویت حرفه‌ای کم‌رنگ می‌شود و فرد می‌خواهد دوباره با آن دیده شود.</td><td>نظریه‌ی تداوم؛ فرهنگ عنوان در ایران</td><td>فرضیه</td></tr>
+<tr><td>ب۳</td><td>فشار اقتصادی واقعی است، اما راه درآمد با قانون و خطر قطع مستمری محدود شده است.</td><td>نظرهای صبا؛ قانون ۱۳۹۵؛ طرح بیمه‌ی رانندگان</td><td>مستند</td></tr>
+<tr><td>ب۴</td><td>برای این گروه پایداری فنی معادل احترام است.</td><td>نظرهای تأمین من و صبا</td><td>نشانه</td></tr>
+<tr><td>ب۵</td><td>ورود و احراز هویت بزرگ‌ترین مانع آغاز است.</td><td>۲۰٪ نظرهای صبا</td><td>نشانه</td></tr>
+<tr><td>ب۶</td><td>اعتماد از نهاد و مکان آشنا می‌آید، نه از اپلیکیشن.</td><td>الگوی SHRC؛ ترس از کلاهبرداری</td><td>فرضیه</td></tr>
+<tr><td>ب۷</td><td>خانواده و همسالان شبکه‌ی پشتیبانی فناوری‌اند.</td><td>نظرهای کمک همتا؛ درخواست افزودن نفر؛ SeniorWeb</td><td>نشانه</td></tr>
+<tr><td>ب۸</td><td>صدا راحت‌تر از تایپ است.</td><td>رواج پیام صوتی؛ تغییرات حرکتی</td><td>فرضیه</td></tr>
+<tr><td>ب۹</td><td>زندگی روزمره در مقیاس محله می‌گذرد و جابه‌جایی در تهران پرهزینه است.</td><td>ترافیک؛ کارت منزلت؛ سراهای محله</td><td>مستند</td></tr>
+<tr><td>ب۱۰</td><td>ترس از تعهد بلندمدت، شروع را دشوار می‌کند؛ سلامت و برنامه‌ی خانواده پیش‌بینی‌پذیر نیست.</td><td>Carstensen؛ الگوی مأموریت کوتاه PUM</td><td>فرضیه</td></tr>
+</tbody>
+</table>
+
+<h3 id="h46">۶-۲ پرسش‌های «چگونه می‌توانیم»</h3>
+<ol class="fa">
+  <li>چگونه می‌توانیم تجربه‌ی پیشین را در دقیقه‌ی نخست به نقشی تازه وصل کنیم؟</li>
+  <li>چگونه می‌توانیم ورود را بدون رمز، بدون ورود دوباره‌ی کد ملی و با یک راه جایگزین صوتی ممکن کنیم؟</li>
+  <li>چگونه می‌توانیم اعتماد را دیدنی کنیم، پیش از آنکه کاربر بپرسد؟</li>
+  <li>چگونه می‌توانیم نخستین مشارکت را آن‌قدر کوچک کنیم که «نه» گفتن به آن سخت باشد؟</li>
+  <li>چگونه می‌توانیم کمک خانواده را بدون گرفتن اختیار از کاربر وارد محصول کنیم؟</li>
+  <li>چگونه می‌توانیم اثر مشارکت را محترمانه نشان دهیم، بی‌آنکه آن را به بازی تبدیل کنیم؟</li>
+  <li>چگونه می‌توانیم بازنشسته را از مصرف‌کننده‌ی برنامه به سازنده‌ی ایده‌ی محله برسانیم؟</li>
+</ol>
+
+<h3 id="h47">۶-۳ اصول طراحی</h3>
+<div class="grid2">
+<div class="card"><h4>۱. یک صفحه، یک کار</h4><p>هر صفحه یک هدف و یک دکمه‌ی اصلی دارد. فرم‌های بلند به گام‌های یک‌پرسشی شکسته می‌شوند و پیشرفت همیشه دیده می‌شود. پاسخ به ب۱ و حافظه‌ی کاری.</p></div>
+<div class="card"><h4>۲. احترام پیش از هر چیز</h4><p>زبان «پیشکسوت» است، نه «سالمند». خطاب با عنوان انتخابی کاربر است، لحن رسمی و گرم است و هیچ تصویر یا واژه‌ای ترحم برنمی‌انگیزد. پاسخ به ب۲.</p></div>
+<div class="card"><h4>۳. صدا هم‌وزن متن</h4><p>هر جا تایپ لازم است، ضبط صدا هم هست؛ هر جا متن بلند است، «بخوان برایم» هست. پاسخ به ب۸.</p></div>
+<div class="card"><h4>۴. اعتماد، دیدنی</h4><p>نشان «تأییدشده» برای سازمان‌ها، محل دیدار در مکان عمومی و آشنا، نبود هیچ پرداخت درون‌برنامه‌ای و دکمه‌ی گزارش در هر صفحه. پاسخ به ب۴ و ب۶.</p></div>
+<div class="card"><h4>۵. محله اول</h4><p>پیش‌فرض همه‌ی فهرست‌ها محله و منطقه‌ی کاربر است، با نزدیک‌ترین ایستگاه مترو و گزینه‌ی تلفنی. پاسخ به ب۹.</p></div>
+<div class="card"><h4>۶. تعهد سبک، اثر واقعی</h4><p>نخستین فرصت‌ها کوتاه و یک‌باره‌اند؛ انصراف با یک لمس و بدون شرمندگی ممکن است؛ اثر با نامه‌ی تشکر دیده می‌شود. پاسخ به ب۱۰ و ب۳.</p></div>
+<div class="card"><h4>۷. هرگز تنها نیستید</h4><p>دکمه‌ی «کمک» در همه‌ی صفحه‌ها در یک جای ثابت است: تماس با پشتیبان انسانی، راهنمای همان صفحه و پیام به همراه مورد اعتماد. پاسخ به ب۵ و ب۷ و معیار ۳٫۲٫۶ WCAG.</p></div>
+<div class="card"><h4>محدودیت‌های فنی پیش‌فرض</h4><p>متن پایه ۱۷ پیکسل و قابل بزرگ‌شدن تا ۲۵ درصد؛ هدف لمس دست‌کم ۴۰ و دکمه‌ی اصلی ۴۸ پیکسل؛ کنتراست متن دست‌کم ۴٫۵ به ۱؛ بدون حرکت‌های کشیدنی ضروری؛ بدون محدودیت زمانی.</p></div>
+</div>
+
+<h3 id="h48">۶-۴ الزامات (MoSCoW)</h3>
+<table>
+<caption>جدول ۹: الزامات محصول</caption>
+<thead><tr><th>اولویت</th><th>الزام</th><th>اصل</th></tr></thead>
+<tbody>
+<tr><td><b>باید</b></td><td>ورود با شماره‌ی همراه و کد یکبارمصرف، با گزینه‌ی دریافت کد از راه تماس صوتی؛ نشست ماندگار</td><td>۷</td></tr>
+<tr><td><b>باید</b></td><td>آشنایی گام‌به‌گام: اندازه‌ی متن، نام و شیوه‌ی خطاب، حرفه و سابقه، علاقه‌ها، زمان آزاد، محدوده‌ی جابه‌جایی</td><td>۱، ۲</td></tr>
+<tr><td><b>باید</b></td><td>فهرست فرصت‌ها با فیلتر نوع (داوطلبانه، با حق‌الزحمه)، محدوده و زمان؛ صفحه‌ی جزئیات؛ تعهد با «من هستم» و صفحه‌ی تأیید</td><td>۱، ۴، ۵، ۶</td></tr>
+<tr><td><b>باید</b></td><td>حلقه‌های محلی با رویدادهای تکرارشونده و عضویت یک‌لمسی</td><td>۵</td></tr>
+<tr><td><b>باید</b></td><td>دکمه‌ی کمک ثابت، تنظیم اندازه‌ی متن و کنتراست بالا</td><td>۷</td></tr>
+<tr><td><b>باید</b></td><td>برنامه‌ی من (تقویم شمسی) و یادآوری پیامکی</td><td>۶</td></tr>
+<tr><td><b>بهتر است</b></td><td>ثبت توانمندی با صدا و ساخت «کارت توانمندی»</td><td>۳</td></tr>
+<tr><td><b>بهتر است</b></td><td>بخش «ایده‌ها» برای پیشنهاد و هم‌سازی طرح‌های محله</td><td>—</td></tr>
+<tr><td><b>بهتر است</b></td><td>دفتر اثر و نامه‌های تشکر</td><td>۶</td></tr>
+<tr><td><b>بهتر است</b></td><td>همراه مورد اعتماد با دسترسی محدود و قابل لغو</td><td>۷</td></tr>
+<tr><td><b>می‌تواند</b></td><td>خواندن متن با صدا؛ پاسخ صوتی به سازمان‌ها</td><td>۳</td></tr>
+<tr><td><b>می‌تواند</b></td><td>پنل سازمان‌ها برای ثبت نیاز (وب)</td><td>—</td></tr>
+<tr><td><b>نه در این نسخه</b></td><td>پرداخت درون‌برنامه‌ای، چت آزاد با غریبه‌ها، شبکه‌ی اجتماعی عمومی و فید بی‌پایان</td><td>۴</td></tr>
+</tbody>
+</table>
+
+<h3 id="h49">۶-۵ شاخص‌های موفقیت</h3>
+<div class="kpis">
+  <div class="kpi"><b>۹۰٪</b><span>نرخ موفقیت کارهای اصلی در آزمون کاربردپذیری با شرکت‌کنندگان ۶۰ سال به بالا</span></div>
+  <div class="kpi"><b>۷۵+</b><span>امتیاز SUS (مقیاس کاربردپذیری سیستم)</span></div>
+  <div class="kpi"><b>۴ دقیقه</b><span>حداکثر زمان تکمیل آشنایی و ورود</span></div>
+  <div class="kpi"><b>۷ روز</b><span>میانه‌ی زمان از ثبت‌نام تا نخستین مشارکت در پایلوت</span></div>
+  <div class="kpi"><b>۴۰٪</b><span>کاربرانی که پس از ۹۰ روز دست‌کم ماهی یک بار مشارکت دارند</span></div>
+  <div class="kpi"><b>کاهش</b><span>نمره‌ی تنهایی (UCLA سه‌گویه‌ای) میان آغاز و پایان پایلوت سه‌ماهه</span></div>
+</div>
+<p class="small">این عددها هدف‌گذاری طراحی‌اند و پس از پایلوت بازبینی می‌شوند؛ نتیجه‌ی اندازه‌گیری نیستند.</p>
+</section>
+
+<section class="chapter">
+<div class="chapter-head">
+  <span class="chapter-kicker">فصل هفتم</span>
+  <span class="chapter-no">۷</span>
+  <h2 id="h50">ایده‌پردازی و مفهوم</h2>
+  <p class="chapter-lede">سه مفهوم متفاوت ساخته شد، با پروفایل هریس سنجیده شد و مفهوم نهایی از ترکیب نقاط قوت آن‌ها شکل گرفت: «نردبان نقش‌آفرینی». این فصل همچنین معماری اطلاعات، نقشه‌ی خدمت و مدل کسب‌وکار را تعریف می‌کند.</p>
+</div>
+
+<h3 id="h51">۷-۱ ایده‌پردازی</h3>
+<p>ایده‌پردازی با جدول ریخت‌شناختی (Morphological Chart) انجام شد. برای پنج کارکرد اصلی، یعنی «کشف فرصت»، «تطبیق»، «تعهد»، «دیدار» و «دیده شدن»، هرکدام چهار تا شش راه‌حل نوشته شد و از ترکیب آن‌ها سه مفهوم ساخته شد.</p>
+<table>
+<caption>جدول ۱۰: جدول ریخت‌شناختی (گزینه‌های برگزیده‌ی مفهوم نهایی پررنگ‌اند)</caption>
+<thead><tr><th>کارکرد</th><th>گزینه‌ها</th></tr></thead>
+<tbody>
+<tr><td>کشف فرصت</td><td>فید آزاد · جست‌وجو · <b>پیشنهاد روزانه‌ی یکتا</b> · <b>فهرست فیلترشده‌ی محله</b> · معرفی از سرای محله</td></tr>
+<tr><td>تطبیق</td><td>انتخاب دستی · <b>تطبیق با حرفه و علاقه و زمان</b> · مصاحبه‌ی تلفنی با هماهنگ‌کننده · آزمون مهارت</td></tr>
+<tr><td>تعهد</td><td>درخواست و انتظار · <b>«من هستم» یک‌لمسی با صفحه‌ی تأیید</b> · قرارداد · پیش‌پرداخت</td></tr>
+<tr><td>دیدار</td><td>خانه‌ی طرف مقابل · <b>سرای محله و مکان عمومی</b> · <b>تلفن</b> · تماس تصویری</td></tr>
+<tr><td>دیده شدن</td><td>امتیاز و نشان · رتبه‌بندی · <b>نامه‌ی تشکر</b> · <b>دفتر اثر</b> · گواهی رسمی</td></tr>
+</tbody>
+</table>
+
+<h3 id="h52">۷-۲ سه مفهوم</h3>
+<div class="grid3">
+<div class="card"><h4>الف: بازارچه‌ی تجربه</h4><p>بستری شبیه بازار فریلنس اما برای پیشکسوتان: سازمان‌ها نیاز ثبت می‌کنند و پیشکسوتان پیشنهاد می‌دهند. قوت: درآمد و استفاده‌ی مستقیم از تخصص. ضعف: رقابت، اضطراب رد شدن و خطر بهره‌کشی.</p></div>
+<div class="card"><h4>ب: حلقه‌ی محله</h4><p>بستری اجتماعی برای حلقه‌های علاقه در سراهای محله، شبیه u3a. قوت: کاهش تنهایی و اعتماد بالا. ضعف: تجربه‌ی حرفه‌ای به کار گرفته نمی‌شود و به نیاز جامعه پاسخ نمی‌دهد.</p></div>
+<div class="card"><h4>پ: پل نسل‌ها</h4><p>برنامه‌ی منتورینگ ساختاریافته میان پیشکسوت و جوان، شبیه Encore. قوت: زایندگی و اثر روشن. ضعف: تعهد بلندمدت و ورود سخت برای کسی که تازه شروع می‌کند.</p></div>
+</div>
+
+<h3 id="h53">۷-۳ ارزیابی با پروفایل هریس</h3>
+<figure>
+<svg viewBox="0 0 760 300" role="img" aria-label="پروفایل هریس سه مفهوم" font-family="Vazirmatn">
+  <g font-size="12" fill="#14161A" text-anchor="end">
+    <text x="752" y="62">مطلوبیت برای پیشکسوت</text><text x="752" y="96">کاهش انزوا</text><text x="752" y="130">به کارگیری تخصص</text>
+    <text x="752" y="164">اعتماد و ایمنی</text><text x="752" y="198">سادگی ورود</text><text x="752" y="232">امکان‌پذیری در تهران</text><text x="752" y="266">پایداری مالی</text>
+  </g>
+  <g font-size="12.5" font-weight="800" text-anchor="middle" fill="#14161A"><text x="510" y="24">الف: بازارچه</text><text x="330" y="24">ب: حلقه</text><text x="150" y="24">پ: پل نسل‌ها</text></g>
+  <g font-size="9.5" fill="#5A606C" text-anchor="middle"><text x="450" y="40">--</text><text x="490" y="40">-</text><text x="530" y="40">+</text><text x="570" y="40">++</text>
+  <text x="270" y="40">--</text><text x="310" y="40">-</text><text x="350" y="40">+</text><text x="390" y="40">++</text>
+  <text x="90" y="40">--</text><text x="130" y="40">-</text><text x="170" y="40">+</text><text x="210" y="40">++</text></g>
+  <g stroke="#E4E7EC"><line x1="510" y1="46" x2="510" y2="276"/><line x1="330" y1="46" x2="330" y2="276"/><line x1="150" y1="46" x2="150" y2="276"/></g>
+  <g fill="#14161A">
+    <rect x="510" y="50" width="20" height="18"/><rect x="490" y="84" width="20" height="18" fill="#4F46E5"/><rect x="510" y="118" width="60" height="18"/><rect x="470" y="152" width="40" height="18" fill="#4F46E5"/><rect x="490" y="186" width="20" height="18" fill="#4F46E5"/><rect x="510" y="220" width="20" height="18"/><rect x="510" y="254" width="60" height="18"/>
+    <rect x="330" y="50" width="40" height="18"/><rect x="330" y="84" width="60" height="18"/><rect x="290" y="118" width="40" height="18" fill="#4F46E5"/><rect x="330" y="152" width="60" height="18"/><rect x="330" y="186" width="60" height="18"/><rect x="330" y="220" width="60" height="18"/><rect x="310" y="254" width="20" height="18" fill="#4F46E5"/>
+    <rect x="150" y="50" width="40" height="18"/><rect x="150" y="84" width="20" height="18"/><rect x="150" y="118" width="40" height="18"/><rect x="150" y="152" width="20" height="18"/><rect x="110" y="186" width="40" height="18" fill="#4F46E5"/><rect x="150" y="220" width="20" height="18"/><rect x="130" y="254" width="20" height="18" fill="#4F46E5"/>
+  </g>
+</svg>
+<figcaption>شکل ۶: پروفایل هریس سه مفهوم در هفت معیار برگرفته از اصول طراحی و الزامات. نوار سیاه امتیاز مثبت و نوار رنگی امتیاز منفی است.</figcaption>
+</figure>
+<p>هیچ مفهومی در همه‌ی معیارها مثبت نبود. «حلقه» در اعتماد، سادگی و امکان‌پذیری بهترین بود اما تخصص را به کار نمی‌گرفت؛ «بازارچه» تخصص و پایداری مالی را داشت اما اعتماد و سادگی را نه؛ «پل نسل‌ها» در زایندگی قوی و در ورود ضعیف بود. نتیجه، ترکیبی بود که حلقه را درِ ورود، و بازارچه و پل نسل‌ها را پله‌های بعدی قرار می‌دهد.</p>
+
+<h3 id="h54">۷-۴ مفهوم نهایی: نردبان نقش‌آفرینی</h3>
+<figure>
+<svg viewBox="0 0 760 270" role="img" aria-label="نردبان نقش‌آفرینی" font-family="Vazirmatn">
+  <g font-family="Vazirmatn">
+    <rect x="600" y="196" width="150" height="56" fill="#EFF1F5"/><text x="675" y="222" text-anchor="middle" font-size="14" font-weight="900">۱. حلقه</text><text x="675" y="242" text-anchor="middle" font-size="10.5" fill="#373B44">حضور در یک دورهمی محلی</text>
+    <rect x="450" y="150" width="150" height="102" fill="#C9CCF8"/><text x="525" y="176" text-anchor="middle" font-size="14" font-weight="900">۲. همیاری</text><text x="525" y="196" text-anchor="middle" font-size="10.5" fill="#373B44">داوطلبی کوتاه و یک‌باره</text>
+    <rect x="300" y="104" width="150" height="148" fill="#4F46E5"/><text x="375" y="130" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">۳. همراهی</text><text x="375" y="150" text-anchor="middle" font-size="10.5" fill="#fff">مشاوره و منتورینگ منظم</text>
+    <rect x="150" y="58" width="150" height="194" fill="#3730A3"/><text x="225" y="84" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">۴. کار پروژه‌ای</text><text x="225" y="104" text-anchor="middle" font-size="10.5" fill="#fff">ساعتی، با حق‌الزحمه</text>
+    <rect x="0" y="12" width="150" height="240" fill="#14161A"/><text x="75" y="38" text-anchor="middle" font-size="14" font-weight="900" fill="#F7F8FA">۵. آفرینش</text><text x="75" y="58" text-anchor="middle" font-size="10.5" fill="#F7F8FA">رهبری یک ایده‌ی محله</text>
+  </g>
+  <text x="750" y="20" text-anchor="end" font-size="11" fill="#5A606C">کاربر از هر پله می‌تواند شروع کند و هر وقت بخواهد پایین یا بالا برود.</text>
+</svg>
+<figcaption>شکل ۷: نردبان نقش‌آفرینی. ارتفاع هر پله میزان تعهد و دامنه‌ی اثر را نشان می‌دهد.</figcaption>
+</figure>
+<p>نردبان پاسخ مستقیم به ب۱۰ است: هیچ‌کس مجبور نیست از پله‌ی پنجم شروع کند. پروین از پله‌ی ۱ (حلقه‌ی کتاب‌خوانی) شروع می‌کند و پس از چند هفته به پله‌ی ۳ (همراهی تحصیلی) می‌رسد. مهندس کاظمی مستقیم از پله‌ی ۴ وارد می‌شود. آقای نوروزی از پله‌ی ۲ (یک روز تعمیر در «کافه‌ی تعمیر» محله) شروع می‌کند و شاید روزی پله‌ی ۵ را خودش بسازد. نام‌گذاری پله‌ها در رابط کاربری دیده نمی‌شود؛ کاربر فقط انتخاب‌هایی می‌بیند که به اندازه‌ی امروزش است.</p>
+
+<h3 id="h55">۷-۵ گزاره‌ی ارزش</h3>
+<table>
+<caption>جدول ۱۱: گزاره‌ی ارزش برای هر طرف</caption>
+<thead><tr><th>طرف</th><th>کار اصلی</th><th>درد کاسته‌شده</th><th>سود افزوده</th></tr></thead>
+<tbody>
+<tr><td>پیشکسوت</td><td>پیدا کردن نقشی به اندازه‌ی زمان و توانش</td><td>انزوا، بی‌اعتمادی، فرم‌های پیچیده</td><td>دیده شدن، پیوند تازه، درآمد تکمیلی</td></tr>
+<tr><td>سازمان و جوان</td><td>دسترسی به تجربه‌ی واقعی با هزینه‌ی کم</td><td>هزینه‌ی مشاور، نیافتن فرد مطمئن</td><td>همراه بلندمدت، انتقال دانش ضمنی</td></tr>
+<tr><td>شهرداری و صندوق‌ها</td><td>فعال‌سازی ظرفیت سراها و بهزیستی بازنشستگان</td><td>برنامه‌های کم‌مخاطب</td><td>داده‌ی اثر برای سیاست‌گذاری</td></tr>
+<tr><td>خانواده</td><td>آرامش خاطر درباره‌ی پدر و مادر</td><td>نگرانی از تنهایی و کلاهبرداری</td><td>آگاهی بدون کنترل</td></tr>
+</tbody>
+</table>
+
+<h3 id="h56">۷-۶ نقشه‌ی خدمت</h3>
+<table>
+<caption>جدول ۱۲: نقشه‌ی خدمت سفر «نخستین مشارکت»</caption>
+<thead><tr><th>لایه</th><th>آشنایی</th><th>ثبت‌نام</th><th>انتخاب فرصت</th><th>تعهد</th><th>دیدار</th><th>پس از آن</th></tr></thead>
+<tbody>
+<tr><td><b>کنش کاربر</b></td><td>بروشور در سرای محله یا پیامک صندوق</td><td>نصب، شماره، کد، شش گام آشنایی</td><td>دیدن پیشنهاد امروز</td><td>«من هستم»</td><td>رفتن به سرای محله</td><td>خواندن نامه‌ی تشکر</td></tr>
+<tr><td><b>صحنه (اپ)</b></td><td>کد QR، صفحه‌ی خوشامد</td><td>انتخاب اندازه‌ی متن، تماس صوتی جایگزین</td><td>کارت فرصت با نشان تأیید</td><td>صفحه‌ی تأیید و افزودن به برنامه</td><td>یادآوری، مسیر مترو</td><td>دفتر اثر</td></tr>
+<tr><td><b>پشت صحنه</b></td><td>هماهنگ‌کننده‌ی محله</td><td>پشتیبان تلفنی</td><td>تأیید سازمان و فرصت توسط تیم</td><td>اطلاع به سازمان</td><td>حضور مسئول سرا</td><td>درخواست بازخورد از سازمان</td></tr>
+<tr><td><b>سامانه‌ها</b></td><td>پیوند کمپین</td><td>سرویس پیامک داخلی</td><td>موتور تطبیق</td><td>تقویم و صف پیامک</td><td>—</td><td>ثبت اثر</td></tr>
+</tbody>
+</table>
+
+<h3 id="h57">۷-۷ مدل کسب‌وکار</h3>
+<p>استفاده برای پیشکسوتان همیشه رایگان است. هزینه‌ها از سه منبع تأمین می‌شود: ۱) قرارداد همکاری با شهرداری تهران (اداره‌ی کل سلامت و سراهای محله) و صندوق‌های بازنشستگی به‌عنوان خدمت رفاهی؛ ۲) اشتراک سالانه‌ی پلکانی برای سازمان‌هایی که فرصت با حق‌الزحمه ثبت می‌کنند (خیریه‌ها و مدرسه‌های دولتی رایگان)؛ ۳) حمایت مسئولیت اجتماعی بانک‌ها و شرکت‌ها. «از نو» از حق‌الزحمه‌ی پیشکسوت کمیسیون برنمی‌دارد و هیچ پولی را درون اپلیکیشن جابه‌جا نمی‌کند؛ پرداخت مستقیم میان سازمان و فرد انجام می‌شود. این انتخاب هم ریسک اعتماد را کم می‌کند و هم پیچیدگی قانونی را.</p>
+
+<h3 id="h58">۷-۸ معماری اطلاعات</h3>
+<figure>
+<svg viewBox="0 0 760 330" role="img" aria-label="نقشه‌ی سایت" font-family="Vazirmatn">
+  <rect x="310" y="10" width="140" height="44" fill="#14161A"/><text x="380" y="38" text-anchor="middle" fill="#F7F8FA" font-size="14" font-weight="900">«از نو»</text>
+  <g stroke="#14161A" stroke-width="1.4"><line x1="380" y1="54" x2="380" y2="80"/><line x1="76" y1="80" x2="684" y2="80"/>
+  <line x1="684" y1="80" x2="684" y2="98"/><line x1="532" y1="80" x2="532" y2="98"/><line x1="380" y1="80" x2="380" y2="98"/><line x1="228" y1="80" x2="228" y2="98"/><line x1="76" y1="80" x2="76" y2="98"/></g>
+  <g font-size="13" font-weight="900" text-anchor="middle">
+    <rect x="624" y="98" width="120" height="40" fill="#4F46E5"/><text x="684" y="124" fill="#fff">امروز</text>
+    <rect x="472" y="98" width="120" height="40" fill="#4F46E5"/><text x="532" y="124" fill="#fff">فرصت‌ها</text>
+    <rect x="320" y="98" width="120" height="40" fill="#4F46E5"/><text x="380" y="124" fill="#fff">حلقه‌ها</text>
+    <rect x="168" y="98" width="120" height="40" fill="#4F46E5"/><text x="228" y="124" fill="#fff">ایده‌ها</text>
+    <rect x="16" y="98" width="120" height="40" fill="#4F46E5"/><text x="76" y="124" fill="#fff">من</text>
+  </g>
+  <g font-size="11" text-anchor="middle" fill="#14161A">
+    <g><rect x="624" y="150" width="120" height="30" fill="#fff" stroke="#E4E7EC"/><text x="684" y="170">پیشنهاد امروز</text><rect x="624" y="186" width="120" height="30" fill="#fff" stroke="#E4E7EC"/><text x="684" y="206">برنامه‌ی این هفته</text><rect x="624" y="222" width="120" height="30" fill="#fff" stroke="#E4E7EC"/><text x="684" y="242">اثر من</text><rect x="624" y="258" width="120" height="30" fill="#fff" stroke="#E4E7EC"/><text x="684" y="278">اعلان‌ها</text></g>
+    <g><rect x="472" y="150" width="120" height="30" fill="#fff" stroke="#E4E7EC"/><text x="532" y="170">فیلتر و فهرست</text><rect x="472" y="186" width="120" height="30" fill="#fff" stroke="#E4E7EC"/><text x="532" y="206">جزئیات فرصت</text><rect x="472" y="222" width="120" height="30" fill="#fff" stroke="#E4E7EC"/><text x="532" y="242">تأیید «من هستم»</text><rect x="472" y="258" width="120" height="30" fill="#fff" stroke="#E4E7EC"/><text x="532" y="278">راهنمای حق‌الزحمه</text></g>
+    <g><rect x="320" y="150" width="120" height="30" fill="#fff" stroke="#E4E7EC"/><text x="380" y="170">حلقه‌های من</text><rect x="320" y="186" width="120" height="30" fill="#fff" stroke="#E4E7EC"/><text x="380" y="206">حلقه‌های محله</text><rect x="320" y="222" width="120" height="30" fill="#fff" stroke="#E4E7EC"/><text x="380" y="242">صفحه‌ی حلقه</text><rect x="320" y="258" width="120" height="30" fill="#fff" stroke="#E4E7EC"/><text x="380" y="278">ساختن حلقه</text></g>
+    <g><rect x="168" y="150" width="120" height="30" fill="#fff" stroke="#E4E7EC"/><text x="228" y="170">ایده‌های محله</text><rect x="168" y="186" width="120" height="30" fill="#fff" stroke="#E4E7EC"/><text x="228" y="206">صفحه‌ی ایده</text><rect x="168" y="222" width="120" height="30" fill="#fff" stroke="#E4E7EC"/><text x="228" y="242">پیشنهاد ایده</text></g>
+    <g><rect x="16" y="150" width="120" height="30" fill="#fff" stroke="#E4E7EC"/><text x="76" y="170">پرونده و کارت توانمندی</text><rect x="16" y="186" width="120" height="30" fill="#fff" stroke="#E4E7EC"/><text x="76" y="206">ثبت توانمندی با صدا</text><rect x="16" y="222" width="120" height="30" fill="#fff" stroke="#E4E7EC"/><text x="76" y="242">برنامه‌ی من</text><rect x="16" y="258" width="120" height="30" fill="#fff" stroke="#E4E7EC"/><text x="76" y="278">نامه‌های تشکر</text><rect x="16" y="294" width="120" height="30" fill="#fff" stroke="#E4E7EC"/><text x="76" y="314">تنظیمات و همراه</text></g>
+  </g>
+  <g><rect x="472" y="300" width="272" height="26" fill="#EFF1F5"/><text x="608" y="318" text-anchor="middle" font-size="10.5">همه‌جا: دکمه‌ی کمک · بازگشت · اندازه‌ی متن</text></g>
+</svg>
+<figcaption>شکل ۸: معماری اطلاعات. پنج بخش اصلی در نوار پایین ثابت‌اند و عمق هیچ مسیری از سه سطح بیشتر نیست.</figcaption>
+</figure>
+</section>
+
+<section class="chapter">
+<div class="chapter-head">
+  <span class="chapter-kicker">فصل هشتم</span>
+  <span class="chapter-no">۸</span>
+  <h2 id="h59">هویت بصری و کلامی: «از نو»</h2>
+  <p class="chapter-lede">این فصل مسیر رسیدن به هویت را هم نشان می‌دهد: دو دور بازخورد کارفرمای طراحی، سه پیشنهاد، شش لوگو و انتخاب نهایی. پس از آن راهبرد، کلام، نشانه، رنگ، تایپوگرافی، تصویر و کاربردها می‌آیند.</p>
+</div>
+
+<figure><img src="../brand/aznow-brand-board.png" alt="برندبورد از نو در نُه پنل"><figcaption>شکل ۹: برندبورد «از نو»: نشانه و نام، ساختار هندسی، اپلیکیشن، شعار، رنگ، تایپوگرافی، کارت حضور، جهت تصویر و اجزای سیستم.</figcaption></figure>
+
+<h3 id="h60">۸-۱ تکرار طراحی</h3>
+<p>نخستین هویت پروژه با رویکرد «درشت و سوئیسی» ساخته شد: زمینه‌ی کرم، تأکید نارنجی، دکمه‌های مربعی بزرگ و نامی برگرفته از طبیعت. بازخورد کارفرمای طراحی روشن بود. رابط برای مخاطب بالای پنجاه سال «خشن و بزرگ» دیده می‌شد، انگار برای افراد بسیار سالخورده طراحی شده است؛ زمینه‌ی زرد آزاردهنده بود؛ بازخورد حرکتی کافی نبود؛ و نام و نشانه پذیرفته نشدند. این بازخورد با بینش ب۱ (فصل ۶) هم‌خوان است: کاربران طیف سنی گسترده‌ای دارند و بخش بزرگی از آنان در دهه‌ی ششم زندگی‌اند. طراحی نباید کل این طیف را مانند مسن‌ترین عضو آن ببیند.</p>
+<table>
+<caption>جدول ۱۳: تغییرها پس از بازخورد</caption>
+<thead><tr><th>موضوع</th><th>دور نخست</th><th>نسخه‌ی نهایی</th></tr></thead>
+<tbody>
+<tr><td>متن پایه</td><td>۱۸ پیکسل</td><td>۱۷ پیکسل، قابل بزرگ‌شدن تا ۱۲۵٪</td></tr>
+<tr><td>دکمه‌ی اصلی</td><td>۵۶ پیکسل، گوشه‌ی ۴</td><td>۴۸ پیکسل، کپسولی</td></tr>
+<tr><td>زمینه</td><td>کرم گرم</td><td>خاکستری خنک بسیار روشن با کارت سفید</td></tr>
+<tr><td>تأکید</td><td>نارنجی</td><td>بنفش‌آبی</td></tr>
+<tr><td>حرکت</td><td>حداقلی</td><td>میکرواینتراکشن‌ها با امکان خاموشی خودکار</td></tr>
+<tr><td>ورود</td><td>صفحه‌ی خوشامد و ثبت‌نام</td><td>ورود مستقیم با پرونده‌ی نمونه</td></tr>
+</tbody>
+</table>
+
+<h3 id="h61">۸-۲ نام</h3>
+<p>در دور دوم سه پیشنهاد نام، نشانه و رنگ کنار هم و درون اپ زنده نمایش داده شدند.</p>
+<table>
+<caption>جدول ۱۴: سه پیشنهاد دور دوم</caption>
+<thead><tr><th>نام</th><th>شعار</th><th>قوت</th><th>ضعف</th></tr></thead>
+<tbody>
+<tr class="hl"><td>از نو</td><td>فصل تازه، با تجربه‌ی شما.</td><td>آغاز دوباره بدون بار سنی</td><td>ترکیب دو واژه‌ی عمومی</td></tr>
+<tr><td>پاتوق</td><td>جای آدم‌های کاربلد محله.</td><td>محله‌محور و صمیمی</td><td>کمتر حرفه‌ای</td></tr>
+<tr><td>پیوند</td><td>تجربه‌ی شما به نیاز محله می‌رسد.</td><td>بیان مستقیم اتصال</td><td>پرکاربرد در نام‌ها</td></tr>
+</tbody>
+</table>
+<p>«از نو» انتخاب شد. این عبارت بازنشستگی را شروع یک دور تازه می‌خواند، نه پایان؛ همان تغییر نگاهی که بیان مسئله دنبال می‌کند. چون «از نو» در جمله‌ی فارسی قید هم هست، در متن همیشه داخل گیومه می‌آید. پیش از استفاده‌ی واقعی، جست‌وجوی نشان تجاری در اداره‌ی مالکیت صنعتی لازم است.</p>
+
+<h3 id="h62">۸-۳ کلام و لحن</h3>
+<table>
+<caption>جدول ۱۵: نظام کلامی</caption>
+<tbody>
+<tr><td><b>نام</b></td><td>از نو</td></tr>
+<tr><td><b>معرف</b></td><td>شبکه‌ی نقش‌آفرینی پیشکسوتان تهران</td></tr>
+<tr><td><b>شعار</b></td><td>فصل تازه، با تجربه‌ی شما.</td></tr>
+<tr><td><b>وعده‌ی برند</b></td><td>برای هر تجربه، جایی در شهر منتظر است.</td></tr>
+<tr><td><b>دکمه‌ی امضایی</b></td><td>«من هستم»</td></tr>
+<tr><td><b>خط‌های کمپین</b></td><td>«بازنشسته شدید، کنار نرفتید.» · «یک ساعت از تجربه‌تان، یک قدم برای یک جوان.» · «هر تجربه، یک شروع تازه.»</td></tr>
+</tbody>
+</table>
+<p>لحن برند محترم، روشن، گرم و باوقار است: خطاب با «شما» و عنوان انتخابی، جمله‌ی کوتاه، بدون اصطلاح فنی و بدون ترحم.</p>
+<table>
+<caption>جدول ۱۶: واژه‌نامه‌ی لحن</caption>
+<thead><tr><th>به‌جای</th><th>بنویسید</th><th>دلیل</th></tr></thead>
+<tbody>
+<tr><td>سالمند عزیز</td><td>خانم صالحی / آقای مهندس کاظمی</td><td>احترام و هویت فردی</td></tr>
+<tr><td>ثبت درخواست همکاری</td><td>من هستم</td><td>تعهد شخصی و ساده</td></tr>
+<tr><td>خطا! عملیات ناموفق</td><td>این کار انجام نشد. اینترنت را بررسی کنید یا دوباره امتحان کنید.</td><td>بدون سرزنش، با گام بعدی</td></tr>
+<tr><td>امتیاز شما: ۴۵۰</td><td>۱۲ ساعت، ۵ نفر، ۳ نامه‌ی تشکر</td><td>اثر واقعی</td></tr>
+<tr><td>لغو</td><td>نمی‌توانم بیایم</td><td>انسانی و بی‌شرمندگی</td></tr>
+</tbody>
+</table>
+
+<h3 id="h63">۸-۴ نشانه</h3>
+<p>برای نام انتخابی شش لوگو طراحی شد (نقطه‌ی نو، جوانه، ورق تازه، هم‌پوشانی، دور تازه و نوشتاری) و گزینه‌ی نخست، «نقطه‌ی نو»، انتخاب شد.</p>
+<figure><img src="../brand/v2/logo-round2.png" alt="شش پیشنهاد لوگو"><figcaption>شکل ۹-۱: شش پیشنهاد لوگو در اندازه‌ها و زمینه‌های گوناگون. گزینه‌ی ۱ انتخاب شد.</figcaption></figure>
+<p><b>مفهوم.</b> نشانه از خود حرف «ن» در «نو» آمده است: کاسه‌ی حرف به رنگ جوهر و نقطه به رنگ برند. نقطه‌ی رنگی «چیز تازه» است و کاسه، تجربه‌ای که آن را در بر گرفته. شکل را می‌توان آدمی با دست‌های باز هم دید؛ این خوانش دوم با موضوع مشارکت سازگار است، اما باید در آزمون با کاربران سنجیده شود.</p>
+<p><b>ساختار.</b> شبکه‌ی ۴۸ در ۴۸ واحد؛ کاسه با شعاع ۱۵ و ضخامت ۸ و سرهای گرد؛ نقطه دایره‌ای به شعاع ۶٫۵ در محور مرکزی.</p>
+<p><b>نسخه‌ها و قواعد.</b> شانزده فایل برداری بی‌نیاز از فونت ساخته شد: نشانه، آیکن اپ، واژه‌نشان، ترکیب‌های افقی و عمودی و نسخه‌های معکوس. حریم خالی دست‌کم برابر قطر نقطه است و کمینه‌ی اندازه ۱۶ پیکسل. چرخاندن، کشیدن، گرادیان و جدا کردن نقطه از کاسه ممنوع است. نشانه همیشه در آغاز خواندن، یعنی سمت راست نام، می‌نشیند.</p>
+
+<h3 id="h64">۸-۵ رنگ</h3>
+<div class="swatches">
+<div class="swatch"><i style="background:#4338CA"></i><b>کنش</b><br><span class="ltr">#4338CA</span><br>دکمه‌ی اصلی و پیوند؛ سفید روی آن ۷٫۹:۱</div>
+<div class="swatch"><i style="background:#4F46E5"></i><b>برند</b><br><span class="ltr">#4F46E5</span><br>نقطه‌ی نشانه و تأکیدها</div>
+<div class="swatch"><i style="background:#14161A"></i><b>جوهر</b><br><span class="ltr">#14161A</span><br>متن؛ ۱۷٫۰:۱ روی زمینه</div>
+<div class="swatch"><i style="background:#F7F8FA"></i><b>زمینه</b><br><span class="ltr">#F7F8FA</span><br>خاکستری خنک بسیار روشن</div>
+<div class="swatch"><i style="background:#5A606C"></i><b>سنگ</b><br><span class="ltr">#5A606C</span><br>متن ثانویه؛ ۵٫۹:۱</div>
+<div class="swatch"><i style="background:#1F6B3A"></i><b>برگ</b><br><span class="ltr">#1F6B3A</span><br>موفقیت و «تأییدشده»</div>
+<div class="swatch"><i style="background:#B42318"></i><b>هشدار</b><br><span class="ltr">#B42318</span><br>خطا، همراه آیکن و متن</div>
+<div class="swatch"><i style="background:#EBEDFF"></i><b>مه</b><br><span class="ltr">#EBEDFF</span><br>حالت انتخاب‌شده و برچسب</div>
+</div>
+<p>با زرد شدن عدسی چشم در سالمندی، تمایز رنگ‌های آبی و بنفش از یکدیگر دشوارتر می‌شود (Czaja et al., 2019). به همین دلیل بنفش‌آبی فقط به‌صورت پررنگ، با کنتراست بالا و همیشه همراه متن یا آیکن به کار می‌رود و هیچ معنایی به تمایز دو رنگ سرد وابسته نیست. این انتخاب باید در آزمون با کاربران بالای ۷۰ سال بررسی شود.</p>
+
+<h3 id="h65">۸-۶ تایپوگرافی، تصویر و آیکن</h3>
+<p>خانواده‌ی Vazirmatn (صابر راستی‌کردار، مجوز SIL OFL) تنها حروف برند است؛ فاصله‌گذاری حروف روی فارسی صفر و ارتفاع خط متن ۱٫۷۵ است. تصویرها مستندند: پیشکسوتان در حال انجام کار، با رضایت‌نامه، هم‌سطح چشم و در نور طبیعی؛ در کمپین‌ها با الگوی نقطه‌های تکرارشونده ترکیب می‌شوند. دست‌های چروکیده‌ی نمادین، تنهایی روی نیمکت و صحنه‌ی بیمارستان کنار گذاشته می‌شوند. آیکن‌ها از بسته‌ی رایگان <bdi>Lucide</bdi> (مجوز ISC) با ضخامت ۲ پیکسل‌اند و در منو همیشه برچسب دارند.</p>
+
+<h3 id="h66">۸-۷ کاربردها</h3>
+<table>
+<caption>جدول ۱۶-۱: جهت هر نقطه‌ی تماس</caption>
+<tbody>
+<tr><td><b>اپلیکیشن</b></td><td>زمینه‌ی روشن، کارت سفید گرد، دکمه‌ی کپسولی، کپسول کم‌رنگ برای بخش فعال منو.</td></tr>
+<tr><td><b>آیکن اپ</b></td><td>مربع بنفش‌آبی، کاسه‌ی کم‌رنگ و نقطه‌ی سفید.</td></tr>
+<tr><td><b>پوستر مترو و سرای محله</b></td><td>نشانه‌ی بزرگ، یک جمله‌ی کمپین، کد QR و شماره‌ی پشتیبانی.</td></tr>
+<tr><td><b>کارت حضور</b></td><td>نام و عنوان پیشکسوت به خط درشت و نوار رویداد.</td></tr>
+<tr><td><b>شبکه‌های اجتماعی</b></td><td>یک نقل کوتاه، نام و حرفه‌ی پیشکسوت و نوار برند.</td></tr>
+</tbody>
+</table>
+</section>
+
+<section class="chapter">
+<div class="chapter-head">
+  <span class="chapter-kicker">فصل نهم</span>
+  <span class="chapter-no">۹</span>
+  <h2 id="h67">دیزاین سیستم</h2>
+  <p class="chapter-lede">دیزاین سیستم «از نو» اصول فصل ۶ و هویت فصل ۸ را به توکن و کامپوننت تبدیل می‌کند. منبع حقیقت سه فایل است: <bdi>system/tokens.json</bdi>، <bdi>system/ds.css</bdi> و مستند زنده‌ی <bdi>system/index.html</bdi>. همین ساختار در فیگما با متغیرها، استایل‌های متن و کامپوننت‌ها بازسازی شده است.</p>
+</div>
+
+<h3 id="h68">۹-۱ معماری توکن</h3>
+<p>توکن‌ها سه لایه دارند. لایه‌ی <b>پایه</b> مقادیر خام را نگه می‌دارد (۲۰ رنگ، ۱۰ پله‌ی فاصله، ۳ گردی، ۴ اندازه‌ی لمسی). لایه‌ی <b>معنایی</b> هدف را نام می‌برد (زمینه، متن، کنش، برند، موفقیت، خطا) و دو حالت دارد: «روشن» و «کنتراست بالا». لایه‌ی <b>کامپوننت</b> فقط به لایه‌ی معنایی ارجاع می‌دهد. نتیجه این است که حالت کنتراست بالا بدون تغییر حتی یک کامپوننت فعال می‌شود و در فیگما هم با تغییر حالت مجموعه‌ی متغیرها دیده می‌شود.</p>
+<p>اندازه‌ها با rem روی پایه‌ی ۱۷ پیکسل تعریف شده‌اند و تنظیم «اندازه‌ی نوشته» در اپ فقط یک متغیر (<bdi>--text-scale</bdi>) را ۱ تا ۱٫۲۵ تغییر می‌دهد. بنچ‌مارک u3a، SeniorWeb و PUM (دفتر پژوهش، بخش ۱۰) نشان داد سایت‌های ویژه‌ی سالمندان متن پایه را ۱۷ تا ۲۰ پیکسل و دکمه را حدود ۴۴ پیکسل گذاشته‌اند. «از نو» پس از بازخورد (فصل ۸) متن را در ابتدای همین بازه و دکمه‌ی اصلی را ۴۸ پیکسل قرار داد و بزرگ‌نمایی را در اختیار کاربر گذاشت.</p>
+
+<figure><img src="../system/aznow-design-system-top.png" alt="صفحه‌ی مستند دیزاین سیستم"><figcaption>شکل ۱۰: مستند زنده‌ی دیزاین سیستم با فهرست پایه‌ها و کامپوننت‌ها.</figcaption></figure>
+
+<h3 id="h69">۹-۲ کامپوننت‌ها</h3>
+<table>
+<caption>جدول ۱۷: فهرست کامپوننت‌ها</caption>
+<thead><tr><th>گروه</th><th>کامپوننت‌ها</th><th>قاعده‌ی کلیدی</th></tr></thead>
+<tbody>
+<tr><td>کنش</td><td>دکمه (اصلی، ثانویه، قوی، متنی، خطر؛ سه اندازه)، دکمه‌ی آیکنی، دکمه‌ی کمک، دکمه‌ی بازگشت</td><td>یک دکمه‌ی اصلی در هر صفحه؛ بازگشت همیشه با متن</td></tr>
+<tr><td>ورود داده</td><td>فیلد متن، فیلد عددی چپ‌به‌راست، کد یکبارمصرف، متن بلند، فهرست کشویی</td><td>برچسب دیدنی بالای فیلد؛ خطا زیر فیلد با آیکن</td></tr>
+<tr><td>انتخاب</td><td>چیپ، کارت گزینه (تک و چند انتخابی)، کلید روشن و خاموش، کنترل بخش‌بندی‌شده، شبکه‌ی زمان آزاد، شمارنده‌ی سال</td><td>حالت انتخاب با رنگ و تیک هر دو</td></tr>
+<tr><td>ناوبری (منو)</td><td>نوار پایین پنج‌بخشی، نوار بالا، سرتیتر بخش</td><td>برچسب دائمی؛ عمق حداکثر سه سطح</td></tr>
+<tr><td>محتوا</td><td>کارت فرصت (عادی و ویژه)، ردیف فهرست، آواتار و گروه آواتار، برچسب نوع، نشان «تأییدشده»، نشان عددی، کارت توانمندی، کارت نامه‌ی تشکر</td><td>نوع فرصت همیشه با برچسب متنی</td></tr>
+<tr><td>داشبورد</td><td>آمار سه‌ستونی، کاشی کار سریع، نوار پیشرفت گروه ایده، نوار تقویم هفت‌روزه</td><td>اثر با عدد واقعی، بدون امتیاز</td></tr>
+<tr><td>بازخورد</td><td>هشدار (اطلاع، موفقیت، احتیاط، خطا)، اعلان کوتاه با «بازگرداندن»، نوار گام، حالت خالی، اسکلت بارگذاری، هشدار قطعی اینترنت</td><td>هر کار مهم قابل بازگشت</td></tr>
+<tr><td>لایه‌ها</td><td>برگه‌ی پایین (کمک)، گفت‌وگوی تأیید</td><td>بسته شدن با «بستن»، لمس بیرون و کلید Esc؛ بازگشت فوکوس</td></tr>
+<tr><td>صدا</td><td>ضبط‌کننده با موج و زمان‌سنج</td><td>همیشه گزینه‌ی نوشتن هم هست</td></tr>
+</tbody>
+</table>
+
+<h3 id="h70">۹-۳ مشخصات نمونه: دکمه</h3>
+<table>
+<caption>جدول ۱۸: حالت‌های دکمه‌ی اصلی</caption>
+<thead><tr><th>ویژگی</th><th>عادی</th><th>شناور</th><th>فشرده</th><th>غیرفعال</th><th>در حال انجام</th></tr></thead>
+<tbody>
+<tr><td>زمینه</td><td>accent-600</td><td>accent-700</td><td>accent-700</td><td>ink-100</td><td>accent-600</td></tr>
+<tr><td>متن</td><td>سفید، ۱۷ ضخیم</td><td>سفید</td><td>سفید</td><td>ink-600</td><td>سفید + چرخنده</td></tr>
+<tr><td>اندازه</td><td colspan="5">ارتفاع ۴۸ (بزرگ ۵۲، کوچک ۴۰)، فاصله‌ی افقی ۲۰، گوشه‌ی کپسولی؛ فشرده: مقیاس ۰٫۹۸ در ۱۲۰ میلی‌ثانیه</td></tr>
+<tr><td>فوکوس</td><td colspan="5">حلقه‌ی ۳ پیکسلی accent-500 با فاصله‌ی ۲</td></tr>
+</tbody>
+</table>
+
+<h3 id="h71">۹-۴ کنتراست اندازه‌گیری‌شده</h3>
+<table>
+<caption>جدول ۱۹: نسبت کنتراست جفت‌های واقعی رنگ در رابط (محاسبه با فرمول WCAG)</caption>
+<thead><tr><th>جفت</th><th class="c">نسبت</th><th class="c">نتیجه</th></tr></thead>
+<tbody>
+<tr><td>متن اصلی روی زمینه</td><td class="c">۱۷٫۰۴</td><td class="c yes">AAA</td></tr>
+<tr><td>متن ثانویه روی زمینه</td><td class="c">۵٫۹۴</td><td class="c yes">AA</td></tr>
+<tr><td>سفید روی دکمه‌ی اصلی</td><td class="c">۷٫۹۰</td><td class="c yes">AAA</td></tr>
+<tr><td>برچسب «داوطلبانه»</td><td class="c">۵٫۴۳</td><td class="c yes">AA</td></tr>
+<tr><td>برچسب «با حق‌الزحمه»</td><td class="c">۸٫۵۶</td><td class="c yes">AAA</td></tr>
+<tr><td>خطا روی سفید</td><td class="c">۶٫۵۷</td><td class="c yes">AA</td></tr>
+<tr><td>مرز ورودی روی سفید (غیرمتنی)</td><td class="c">۳٫۳۸</td><td class="c yes">بالای ۳:۱</td></tr>
+<tr><td>سفید روی کاشی رنگ برند</td><td class="c">۶٫۲۹</td><td class="c yes">AA</td></tr>
+</tbody>
+</table>
+
+<h3 id="h72">۹-۵ حرکت و میکرواینتراکشن</h3>
+<p>حرکت برای بازخورد و جهت‌یابی است: موج لمس روی کنترل‌ها، فشرده شدن کارت، ورود پلکانی محتوا و حرکت برعکس هنگام بازگشت، لغزش نشانگر تب، کلید فنری، چرخنده‌ی «من هستم» و تیک موفقیت، شمارش اعداد اثر، پر شدن نوار گروه ایده و نوار زمان اعلان. حرکت‌های عادی منحنی آرام و بازخورد لمس فنر ملایم دارند. با روشن بودن «کاهش حرکت» در دستگاه، همه خاموش می‌شوند.</p>
+
+<h3 id="h73">۹-۶ دیزاین سیستم در فیگما</h3>
+<p>فایل فیگمای پروژه شش صفحه دارد: جلد؛ پایه‌ها (نمونه‌رنگ‌های متصل به متغیر، نردبان تایپ، فاصله‌ها)؛ کامپوننت‌ها (مجموعه‌ی دکمه با ۱۰ گونه، چیپ، برچسب، فیلد، دکمه‌ی کمک، نوار پایین، نوار بالا، آمار و کارت فرصت)؛ وایرفریم‌ها؛ صفحه‌های اپ (۲۷ فریم ۳۹۰ در ۸۴۴ در چهار جریان، به‌علاوه‌ی صفحه‌ی «امروز» که کاملاً از نمونه‌های کامپوننت ساخته شده و قابل ویرایش است)؛ و برند و ماکاپ‌ها. متغیرهای پایه، ۱۷ متغیر معنایی با دو حالت و ۱۰ استایل متن Vazirmatn تعریف شده است.</p>
+</section>
+
+<section class="chapter">
+<div class="chapter-head">
+  <span class="chapter-kicker">فصل دهم</span>
+  <span class="chapter-no">۱۰</span>
+  <h2 id="h74">طراحی اپلیکیشن</h2>
+  <p class="chapter-lede">اپلیکیشن از وایرفریم کم‌جزئیات به نمونه‌ی کارای کامل رسید: ۲۷ صفحه در پنج جریان، با ذخیره‌ی وضعیت، اعتبارسنجی فرم‌ها، گفت‌وگوهای تأیید، برگه‌ی کمک و حالت قطع اینترنت. این فصل هر جریان را با دلیل‌های طراحی‌اش شرح می‌دهد.</p>
+</div>
+
+<h3 id="h75">۱۰-۱ از وایرفریم تا رابط نهایی</h3>
+<p>وایرفریم‌های کم‌جزئیات پیش از هر تصمیم رنگ، چیدمان و مسیرها را آزمودند. سه تصمیم در همین مرحله گرفته شد: انتخاب اندازه‌ی نوشته در نخستین صفحه، نمایش فقط یک پیشنهاد در صفحه‌ی «امروز» به‌جای فید، و صفحه‌ی «مرور و تأیید» پیش از هر تعهد.</p>
+<figure><img src="../wireframes/aznow-wireframes.png" alt="وایرفریم‌های کم‌جزئیات"><figcaption>شکل ۱۱: وایرفریم‌های کم‌جزئیات در پنج جریان، با یادداشت‌های شماره‌دار طراحی.</figcaption></figure>
+
+<h3 id="h76">۱۰-۲ جریان ورود و آشنایی</h3>
+<p>اپ مستقیم روی صفحه‌ی «امروز» با یک پرونده‌ی نمونه باز می‌شود تا کاربر پیش از هر پرسشی ارزش آن را ببیند. دکمه‌ی «پرونده‌ی خودم» جریان ورود و آشنایی زیر را آغاز می‌کند.</p>
+<div class="shots">
+<figure><img src="screens/01-welcome.png" alt=""><figcaption>خوشامد و اندازه‌ی نوشته</figcaption></figure>
+<figure><img src="screens/03-otp.png" alt=""><figcaption>کد یکبارمصرف با تماس صوتی جایگزین</figcaption></figure>
+<figure><img src="screens/04-ob-name.png" alt=""><figcaption>نام و شیوه‌ی خطاب</figcaption></figure>
+<figure><img src="screens/05-ob-field.png" alt=""><figcaption>حرفه و سال‌های سابقه</figcaption></figure>
+<figure><img src="screens/07-ob-time.png" alt=""><figcaption>زمان آزاد و محدوده</figcaption></figure>
+<figure><img src="screens/08-ob-done.png" alt=""><figcaption>خلاصه‌ی پرونده</figcaption></figure>
+</div>
+<p>ورود بدون رمز است: شماره‌ی همراه و یک کد ۵ رقمی با پرکردن خودکار، و اگر پیامک نرسید، یک تماس خودکار کد را می‌خواند. این طراحی مستقیم به ۲۰ درصد نظرهای «صبا» پاسخ می‌دهد که از ورود و کد شکایت داشتند، و با معیار ۳٫۳٫۸ WCAG 2.2 هم‌خوان است. ارقام فارسی و انگلیسی هر دو پذیرفته می‌شوند. آشنایی پنج گام دارد و در هر گام یک پرسش. در گام نام، پیش‌نمایش زنده نشان می‌دهد اپ کاربر را چطور صدا می‌کند («مهندس کاظمی»)؛ پاسخ به بینش ب۲ درباره‌ی هویت حرفه‌ای. هیچ اطلاعاتی دوباره پرسیده نمی‌شود (معیار ۳٫۳٫۷).</p>
+
+<h3 id="h77">۱۰-۳ امروز: داشبورد</h3>
+<div class="shots">
+<figure><img src="screens/09-home.png" alt=""><figcaption>امروز</figcaption></figure>
+<figure><img src="screens/27-notifications.png" alt=""><figcaption>اعلان‌ها</figcaption></figure>
+<figure><img src="screens/26-help.png" alt=""><figcaption>برگه‌ی کمک</figcaption></figure>
+</div>
+<p>داشبورد به‌جای فید بی‌پایان چهار بخش ثابت دارد: یک پیشنهاد شخصی‌شده بر پایه‌ی حرفه، برنامه‌ی پیش رو، اثر با سه عدد واقعی همراه با تازه‌ترین نامه‌ی تشکر، و چهار کاشی کار سریع. سلام با زمان روز و عنوان انتخابی کاربر تغییر می‌کند و تاریخ شمسی است. در آزمون، کاربر نمونه‌ای که «مهندسی و فنی» را انتخاب کرد، فرصت «بازدید ایمنی سازه برای یک خیریه» را دید و کاربری با حرفه‌ی «آموزش»، «همراهی تحصیلی». دکمه‌ی «کمک» در همه‌ی صفحه‌ها در یک جا قرار دارد و سه راه پیش می‌گذارد: تماس با انسان، خواندن صفحه با صدا، و پیام به همراه مورد اعتماد.</p>
+
+<h3 id="h78">۱۰-۴ فرصت‌ها و تعهد</h3>
+<div class="shots">
+<figure><img src="screens/10-opps.png" alt=""><figcaption>فهرست با سه فیلتر</figcaption></figure>
+<figure><img src="screens/11-opp-detail.png" alt=""><figcaption>جزئیات و قرار امن</figcaption></figure>
+<figure><img src="screens/12-opp-confirm.png" alt=""><figcaption>مرور و تأیید</figcaption></figure>
+</div>
+<p>فهرست فرصت‌ها فقط دو کنترل دارد: نوع (همه، داوطلبانه، با حق‌الزحمه) و «نزدیک من یا تلفنی». فرصت‌های نزدیک به حرفه‌ی کاربر بالاتر می‌آیند. صفحه‌ی جزئیات به چهار پرسش پاسخ می‌دهد: چه کاری، کی و کجا (با نزدیک‌ترین ایستگاه مترو)، با چه کسی، و چقدر امن. برای فرصت‌های با حق‌الزحمه، هشدار کوتاه درباره‌ی اثر احتمالی بر مستمری پیش از دکمه دیده می‌شود (فصل ۳). دکمه‌ی امضایی «من هستم» به صفحه‌ی مرور می‌رود و فقط «بله، من هستم» تعهد را ثبت می‌کند. انصراف با «نمی‌توانم بیایم» و یک گفت‌وگوی تأیید انجام می‌شود که صریحاً می‌گوید «هیچ اثر منفی ندارد»، و اعلان پس از آن دکمه‌ی «بازگرداندن» دارد.</p>
+
+<h3 id="h79">۱۰-۵ حلقه‌ها و ایده‌ها</h3>
+<div class="shots">
+<figure><img src="screens/14-circles.png" alt=""><figcaption>حلقه‌ها</figcaption></figure>
+<figure><img src="screens/16-ideas.png" alt=""><figcaption>ایده‌های محله</figcaption></figure>
+<figure><img src="screens/17-idea.png" alt=""><figcaption>صفحه‌ی ایده</figcaption></figure>
+</div>
+<p>حلقه‌ها پله‌ی اول نردبان‌اند: گروه‌های کوچک و تکرارشونده که دیدار بعدی‌شان در تقویم کاربر می‌نشیند و هر کسی می‌تواند یکی بسازد (الگوی u3a). «ایده‌ها» پله‌ی پنجم است و هم‌آفرینی ارزش را عملی می‌کند: پیشکسوت مسئله و پیشنهادش را می‌نویسد، دیگران «من هم هستم» می‌گویند و نوار پیشرفت نشان می‌دهد چند نفر دیگر لازم است. وقتی گروه کامل شد، هماهنگ‌کننده‌ی محله برای اجرا کمک می‌کند (الگوی Repair Café و نوآوری اجتماعی Manzini).</p>
+
+<h3 id="h80">۱۰-۶ من، صدا و همراه</h3>
+<div class="shots">
+<figure><img src="screens/19-me.png" alt=""><figcaption>پرونده و کارت توانمندی</figcaption></figure>
+<figure><img src="screens/20-offer.png" alt=""><figcaption>ثبت توانمندی با صدا</figcaption></figure>
+<figure><img src="screens/24-companion.png" alt=""><figcaption>همراه مورد اعتماد</figcaption></figure>
+</div>
+<p>«کارت توانمندی» به‌جای رزومه است: کاربر با صدا می‌گوید چه کاری خوب بلد است، متن را می‌بیند و اصلاح می‌کند. در نمونه، تبدیل گفتار به متن شبیه‌سازی شده است؛ نسخه‌ی تولیدی به سرویس گفتار به متن فارسی نیاز دارد. «همراه مورد اعتماد» فقط آنچه کاربر اجازه بدهد می‌بیند و دسترسی‌اش با یک کلید برداشته می‌شود؛ پاسخی به نیاز خانواده بدون گرفتن اختیار از کاربر. در تنظیمات، اندازه‌ی نوشته (سه پله)، کنتراست بالا و یادآوری پیامکی قابل تغییر است.</p>
+
+<h3 id="h81">۱۰-۷ اعتماد، خطا و قطعی</h3>
+<p>هیچ پولی در اپ جابه‌جا نمی‌شود و هیچ چت آزادی با غریبه وجود ندارد. هر صفحه‌ی فرصت دکمه‌ی «گزارش یک مشکل» دارد. پیام‌های خطا فارسی، بدون اصطلاح فنی و همراه با گام بعدی‌اند. اگر اینترنت قطع شود، هشدار «اینترنت قطع است» آخرین داده‌ها را نگه می‌دارد و می‌گوید کار کاربر ذخیره شده است. مسیر ناموجود هم صفحه‌ی «پیدا نشد» با راه بازگشت دارد.</p>
+
+<h3 id="h82">۱۰-۸ پیاده‌سازی</h3>
+<p>نمونه با HTML، CSS و جاوااسکریپت بدون فریم‌ورک و بدون مرحله‌ی ساخت نوشته شده است تا روی هر سرور ساده‌ای اجرا شود. مسیریابی با هش، وضعیت در حافظه‌ی مرورگر و همه‌ی تاریخ‌ها با تقویم شمسی مرورگر ساخته می‌شوند. آیکن‌ها از بسته‌ی Lucide بارگذاری می‌شوند و در نبودشان برچسب متنی همه‌ی کارها را قابل‌انجام نگه می‌دارد. فایل مانیفست امکان نصب به‌صورت وب‌اپ را فراهم می‌کند. برای نسخه‌ی تولیدی، میزبانی داخلی آیکن‌ها و فونت و سرویس‌های پیامک داخلی لازم است.</p>
+</section>
+
+<section class="chapter">
+<div class="chapter-head">
+  <span class="chapter-kicker">فصل یازدهم</span>
+  <span class="chapter-no">۱۱</span>
+  <h2 id="h83">ارزیابی</h2>
+  <p class="chapter-lede">ارزیابی در دو بخش آمده است: آنچه در این پروژه واقعاً اجرا و اندازه‌گیری شد (آزمون‌های خودکار و ارزیابی اکتشافی)، و آنچه برای مرحله‌ی بعد با پیشکسوتان واقعی طراحی شده است (آزمون کاربردپذیری).</p>
+</div>
+
+<h3 id="h84">۱۱-۱ آزمون‌های خودکار انجام‌شده</h3>
+<table>
+<caption>جدول ۲۰: نتیجه‌ی آزمون‌های خودکار در مرورگر (نمای موبایل ۳۷۵ پیکسل)</caption>
+<thead><tr><th>آزمون</th><th>روش</th><th>نتیجه</th></tr></thead>
+<tbody>
+<tr><td>رندر همه‌ی مسیرها</td><td>بازدید اسکریپتی از ۲۸ مسیر و بررسی وجود تیتر h1</td><td class="yes">۲۸ از ۲۸، بدون خطای اسکریپت</td></tr>
+<tr><td>آیکن‌های حل‌نشده</td><td>شمارش نشانه‌های بدون SVG</td><td class="yes">صفر</td></tr>
+<tr><td>اندازه‌ی هدف لمس</td><td>اندازه‌گیری همه‌ی دکمه‌ها و پیوندهای مستقل</td><td class="yes">کوچک‌ترین هدف ۴۰ پیکسل</td></tr>
+<tr><td>جریان تعهد</td><td>من هستم ← تأیید ← ثبت ← برنامه</td><td class="yes">موفق</td></tr>
+<tr><td>انصراف</td><td>گفت‌وگوی تأیید، فوکوس روی گفت‌وگو، اعلان با بازگرداندن</td><td class="yes">موفق</td></tr>
+<tr><td>ثبت‌نام کامل</td><td>شماره‌ی نادرست ← خطای کنار فیلد و aria-invalid؛ شماره با ارقام فارسی ← پذیرش؛ نام خالی ← خطا؛ حرفه انتخاب‌نشده ← خطا؛ پایان ← داشبورد شخصی</td><td class="yes">موفق</td></tr>
+<tr><td>حلقه، ایده، کارت توانمندی، برگه‌ی کمک</td><td>عضویت، «من هم هستم»، ضبط و ساخت کارت، بستن با Esc</td><td class="yes">موفق</td></tr>
+<tr><td>کنتراست</td><td>محاسبه‌ی فرمول WCAG برای ۱۰ جفت واقعی (فصل ۹)</td><td class="yes">همه‌ی جفت‌های جدول بالای حد</td></tr>
+</tbody>
+</table>
+
+<h3 id="h85">۱۱-۲ ارزیابی اکتشافی</h3>
+<p>رابط با ده اصل Nielsen و فهرست اختصاصی سالمندان (Kane, 2019؛ W3C) مرور شد. سه مسئله پیدا و رفع شد: کادر فوکوس روی تیتر صفحه پس از جابه‌جایی مسیر که برای کاربر لمسی گیج‌کننده بود حذف شد (تیتر عنصر تعاملی نیست)؛ عنوان صفحه در نوار مرورگر بدون فاصله نمایش داده می‌شد؛ و کلاس «برچسب» شعار صفحه‌ی خوشامد را به شکل برچسب درآورده بود. در دور دوم، جهت فلش ردیف‌های فهرست که برعکس بود اصلاح شد و مرز کنترل‌های ورودی برای رعایت کنتراست غیرمتنی پررنگ‌تر شد. دو مسئله‌ی باز ماند: آیکن‌ها از اینترنت بارگذاری می‌شوند و در نسخه‌ی تولیدی باید محلی شوند، و خواندن صفحه با صدا به صدای فارسی نصب‌شده روی دستگاه وابسته است.</p>
+
+<h3 id="h86">۱۱-۳ برنامه‌ی آزمون کاربردپذیری</h3>
+<p><b>شرکت‌کنندگان:</b> ۸ پیشکسوت تهرانی (۴ زن و ۴ مرد، دست‌کم ۳ نفر بالای ۷۰ سال و ۳ نفر با سواد دیجیتال کم)، با گوشی خودشان، در سرای محله. <b>روش:</b> بلند فکر کردن، ضبط صفحه با رضایت، یک تسهیل‌گر و یک یادداشت‌بردار، جلسه‌ی ۴۵ دقیقه‌ای.</p>
+<table>
+<caption>جدول ۲۱: سناریوهای آزمون</caption>
+<thead><tr><th>#</th><th>سناریو</th><th>معیار موفقیت</th></tr></thead>
+<tbody>
+<tr><td>۱</td><td>«دخترتان این برنامه را برایتان نصب کرده. وارد شوید و خودتان را معرفی کنید.»</td><td>تکمیل آشنایی کمتر از ۴ دقیقه بدون کمک</td></tr>
+<tr><td>۲</td><td>«یک کار داوطلبانه‌ی نزدیک خانه برای همین هفته پیدا کنید و قبول کنید.»</td><td>رسیدن به «ثبت شد»</td></tr>
+<tr><td>۳</td><td>«برنامه‌تان عوض شده. به برگزارکننده خبر دهید که نمی‌آیید.»</td><td>انصراف بدون خطا</td></tr>
+<tr><td>۴</td><td>«بگویید چه کاری خوب بلدید تا کسی پیدایتان کند.»</td><td>ساخت کارت توانمندی</td></tr>
+<tr><td>۵</td><td>«نوشته‌ها برایتان ریز است. بزرگشان کنید.»</td><td>تغییر اندازه از تنظیمات</td></tr>
+<tr><td>۶</td><td>«گیر کرده‌اید. از کسی کمک بخواهید.»</td><td>باز کردن برگه‌ی کمک</td></tr>
+</tbody>
+</table>
+<p><b>سنجه‌ها:</b> نرخ موفقیت هر کار، زمان، تعداد خطا، پرسش یک‌گویه‌ای سختی هر کار (SEQ)، مقیاس SUS نسخه‌ی فارسی پس از جلسه، و دو پرسش باز: «کجا احساس کردید با شما مثل یک پیشکسوت رفتار شد؟» و «کجا احساس ناراحتی کردید؟». <b>آستانه‌ها:</b> فصل ۶، بخش ۶-۵.</p>
+
+<h3 id="h87">۱۱-۴ پایلوت سه‌ماهه</h3>
+<p>پس از آزمون کاربردپذیری، پایلوتی در یک منطقه (پیشنهاد: منطقه‌ی ۸ به دلیل سرای محله‌ی فعال و سهم معلمان بازنشسته) با ۶۰ پیشکسوت و ۱۵ سازمان پیشنهاد می‌شود. شاخص‌ها: زمان تا نخستین مشارکت، نرخ ماندگاری ۳۰ و ۹۰ روزه، ساعت‌های مشارکت، نامه‌های تشکر، و تغییر نمره‌ی تنهایی با مقیاس سه‌گویه‌ای UCLA در آغاز و پایان. هر دو فرضیه‌ی ف۲ و ف۵ (فصل ۵) در همین پایلوت با مقایسه‌ی دو نسخه آزموده می‌شوند.</p>
+</section>
+
+<section class="chapter">
+<div class="chapter-head">
+  <span class="chapter-kicker">فصل دوازدهم</span>
+  <span class="chapter-no">۱۲</span>
+  <h2 id="h88">جمع‌بندی و گام‌های بعدی</h2>
+</div>
+
+<h3 id="h89">۱۲-۱ پاسخ به پرسش‌ها</h3>
+<p><b>پرسش ۱، موانع:</b> داده‌ها چهار مانع را نشان دادند: گسست هویت حرفه‌ای، محدودیت قانونی و اقتصادی کار پس از بازنشستگی، بی‌اعتمادی به بسترهای ناشناس، و تجربه‌ی دیجیتال فرساینده (ورود پیچیده، ناپایداری، لحن اداری). <b>پرسش ۲، کاهش بار:</b> یک کار در هر صفحه، متن پایه‌ی ۱۷ پیکسل قابل بزرگ‌شدن، دکمه‌ی ۴۸ پیکسل، صدا هم‌وزن متن و کمک همیشگی؛ و برای پرهیز از کودک‌انگاری، زبان «پیشکسوت»، خطاب با عنوان و اثر واقعی به‌جای بازی. <b>پرسش ۳، پیوند نیاز و توان:</b> «نردبان نقش‌آفرینی» با پنج پله، تطبیق بر پایه‌ی حرفه، زمان و محله، و قالب‌های ساعتی و پروژه‌ای سازگار با قانون. <b>پرسش ۴، اعتماد:</b> نشان «تأییدشده»، دیدار در مکان عمومی و آشنا، نبود جابه‌جایی پول، همراه مورد اعتماد، و شراکت با سراهای محله.</p>
+
+<h3 id="h90">۱۲-۲ سهم پروژه</h3>
+<ol class="fa">
+  <li>ترکیب نظریه‌های سالمندی، انگیزش و هم‌آفرینی در قالب جدولی که هر نظریه را به یک تصمیم طراحی می‌رساند.</li>
+  <li>نخستین تحلیل منتشرشده‌ی نظرهای کاربران اپلیکیشن‌های رسمی بازنشستگی ایران برای استخراج بینش طراحی.</li>
+  <li>دیزاین سیستمی فارسی و راست‌به‌چپ با توکن‌های سه‌لایه، تنظیم‌شده برای سالمندان، در کد و در فیگما.</li>
+  <li>نمونه‌ی کارای کامل که بی‌درنگ برای آزمون با کاربر آماده است.</li>
+</ol>
+
+<h3 id="h91">۱۲-۳ محدودیت‌ها</h3>
+<p>مهم‌ترین محدودیت، نبود پژوهش میدانی با پیشکسوتان در این مرحله است؛ پرسوناها و نقشه‌ی سفر فرضی‌اند. تحلیل نظرها بر نمونه‌ای غیرتصادفی از ۱۳۱ نظر تکیه دارد و سن نویسندگان آن‌ها قابل‌تأیید نیست. آمار تفکیکی بازنشستگان شهر تهران در دسترس نبود و داده‌ی صندوق کشوری به‌عنوان نماینده‌ی یک گروه بزرگ استفاده شد. راهنمای حقوقی حق‌الزحمه پیش از اجرا به بازبینی مشاور حقوقی نیاز دارد. محتوای اپلیکیشن نمونه است و هیچ سازمان واقعی را نمایندگی نمی‌کند.</p>
+
+<h3 id="h92">۱۲-۴ گام‌های بعدی</h3>
+<ol class="fa">
+  <li>اجرای ۱۲ مصاحبه و کارگاه نقشه‌برداری زمینه با ابزارهای پیوست.</li>
+  <li>آزمون کاربردپذیری با ۸ پیشکسوت و بازطراحی بر پایه‌ی نتیجه.</li>
+  <li>گفت‌وگو با اداره‌ی کل سلامت شهرداری تهران و یک صندوق بازنشستگی برای پایلوت.</li>
+  <li>طراحی پنل سازمان‌ها و فرایند تأیید آن‌ها.</li>
+  <li>بررسی حقوقی الگوی حق‌الزحمه و ثبت نشان تجاری «از نو».</li>
+</ol>
+<p>بازنشستگی در ایران زود شروع می‌شود و طولانی است. اگر این سال‌ها به‌جای «پایان کار» به «شروعی از نو» تبدیل شود، هم پیشکسوت سود می‌برد و هم شهری که هنوز به تجربه‌ی او نیاز دارد.</p>
+</section>
+
+<section class="chapter refs">
+<div class="chapter-head"><span class="chapter-kicker">منابع</span><h2 id="h93">منابع</h2></div>
+<h3 id="h94">منابع فارسی و داده‌های ایرانی</h3>
+<p>آفتاب‌نیوز. «جمعیت سالمندی تهران ۲ برابر میانگین کشوری». <bdi>aftabnews.ir/fa/news/599676</bdi></p>
+<p>اختبار. متن «قانون ممنوعیت به‌کارگیری بازنشستگان» (مصوب ۱۳۹۵) و «قانون اصلاح» آن (۱۳۹۷). <bdi>ekhtebar.ir</bdi></p>
+<p>انتخاب. «صندوق بازنشستگی: ۶۵ درصد حقوق‌بگیران مرد و ۳۵ درصد زن». <bdi>entekhab.ir/fa/news/899278</bdi></p>
+<p>تابناک. «میانگین سن بازنشستگی رسماً اعلام شد» (فصلنامه‌ی آماری صندوق بازنشستگی کشوری، تابستان ۱۴۰۴). <bdi>tabnak.ir/fa/news/1330568</bdi></p>
+<p>تجارت‌نیوز. گزارش‌های آماری حقوق‌بگیران صندوق بازنشستگی کشوری به تفکیک استان و دستگاه.</p>
+<p>کافه‌بازار. صفحه‌ی اپلیکیشن «نرم‌افزار جامع صبا» و «تأمین من» و نظرهای کاربران، بازدید ۸ آذر ۱۴۰۵.</p>
+<p>همشهری‌آنلاین. گزارش‌های «سرای زندگی» (منطقه‌ی ۲۱) و «سرای تجربه» (محله‌ی ارامنه، منطقه‌ی ۷).</p>
+<p>اقتصادآنلاین و شرق. گزارش‌های «بلیت منزلت» و مترو رایگان برای تهرانی‌های ۶۵ سال به بالا.</p>
+<p>زومیت و خبرگزاری مهر. گزارش‌های بیمه‌ی اجباری رانندگان تاکسی‌های اینترنتی، آبان ۱۴۰۴.</p>
+<h3 id="h95">Latin sources</h3>
+<p class="en-ref">Atchley, R. C. (1976). <i>The Sociology of Retirement</i>. Schenkman.</p>
+<p class="en-ref">Atchley, R. C. (1989). A continuity theory of normal aging. <i>The Gerontologist, 29</i>(2), 183–190.</p>
+<p class="en-ref">Butler, R. N., &amp; Gleason, H. P. (Eds.). (1985). <i>Productive Aging: Enhancing Vitality in Later Life</i>. Springer.</p>
+<p class="en-ref">Carstensen, L. L. (1992). Social and emotional patterns in adulthood: Support for socioemotional selectivity theory. <i>Psychology and Aging, 7</i>(3), 331–338.</p>
+<p class="en-ref">Chen, K., &amp; Chan, A. H. S. (2014). Gerontechnology acceptance by elderly Hong Kong Chinese: A senior technology acceptance model (STAM). <i>Ergonomics, 57</i>(5), 635–652.</p>
+<p class="en-ref">Clary, E. G., Snyder, M., Ridge, R. D., Copeland, J., Stukas, A. A., Haugen, J., &amp; Miene, P. (1998). Understanding and assessing the motivations of volunteers: A functional approach. <i>Journal of Personality and Social Psychology, 74</i>(6), 1516–1530.</p>
+<p class="en-ref">Coleman, J. S. (1988). Social capital in the creation of human capital. <i>American Journal of Sociology, 94</i>, S95–S120.</p>
+<p class="en-ref">Cumming, E., &amp; Henry, W. E. (1961). <i>Growing Old: The Process of Disengagement</i>. Basic Books.</p>
+<p class="en-ref">Czaja, S. J., Boot, W. R., Charness, N., &amp; Rogers, W. A. (2019). <i>Designing for Older Adults: Principles and Creative Human Factors Approaches</i> (3rd ed.). CRC Press.</p>
+<p class="en-ref">DataReportal. (2025). <i>Digital 2025: Iran</i>. datareportal.com/reports/digital-2025-iran</p>
+<p class="en-ref">Davis, F. D. (1989). Perceived usefulness, perceived ease of use, and user acceptance of information technology. <i>MIS Quarterly, 13</i>(3), 319–340.</p>
+<p class="en-ref">Deci, E. L., &amp; Ryan, R. M. (2000). The “what” and “why” of goal pursuits: Human needs and the self-determination of behavior. <i>Psychological Inquiry, 11</i>(4), 227–268.</p>
+<p class="en-ref">Design Council. (2005). <i>The Design Process: The ‘Double Diamond’</i>. London: Design Council.</p>
+<p class="en-ref">Desmet, P. M. A., &amp; Pohlmeyer, A. E. (2013). Positive design: An introduction to design for subjective well-being. <i>International Journal of Design, 7</i>(3), 5–19.</p>
+<p class="en-ref">Durick, J., Robertson, T., Brereton, M., Vetere, F., &amp; Nansen, B. (2013). Dispelling ageing myths in technology design. <i>Proceedings of OzCHI ’13</i>, 467–476.</p>
+<p class="en-ref">Erikson, E. H. (1963). <i>Childhood and Society</i> (2nd ed.). Norton.</p>
+<p class="en-ref">Freedom House. (2025). <i>Freedom on the Net 2025: Iran</i>.</p>
+<p class="en-ref">Havighurst, R. J. (1961). Successful aging. <i>The Gerontologist, 1</i>(1), 8–13.</p>
+<p class="en-ref">Holt-Lunstad, J., Smith, T. B., Baker, M., Harris, T., &amp; Stephenson, D. (2015). Loneliness and social isolation as risk factors for mortality: A meta-analytic review. <i>Perspectives on Psychological Science, 10</i>(2), 227–237.</p>
+<p class="en-ref">ISO. (2019). <i>ISO 9241-210:2019 Ergonomics of human-system interaction — Part 210: Human-centred design for interactive systems</i>.</p>
+<p class="en-ref">Kane, L. (2019). Usability for seniors: Challenges and changes. Nielsen Norman Group.</p>
+<p class="en-ref">Manzini, E. (2015). <i>Design, When Everybody Designs: An Introduction to Design for Social Innovation</i>. MIT Press.</p>
+<p class="en-ref">Mehri, N., Messkoub, M., &amp; Kunkel, S. (2020). Trends, determinants and the implications of population aging in Iran. <i>Ageing International, 45</i>, 327–343.</p>
+<p class="en-ref">Morrow-Howell, N., Hinterlong, J., &amp; Sherraden, M. (Eds.). (2001). <i>Productive Aging: Concepts and Challenges</i>. Johns Hopkins University Press.</p>
+<p class="en-ref">Nielsen, J. (2013). Seniors as web users. Nielsen Norman Group.</p>
+<p class="en-ref">Prahalad, C. K., &amp; Ramaswamy, V. (2004). Co-creation experiences: The next practice in value creation. <i>Journal of Interactive Marketing, 18</i>(3), 5–14.</p>
+<p class="en-ref">Putnam, R. D. (2000). <i>Bowling Alone: The Collapse and Revival of American Community</i>. Simon &amp; Schuster.</p>
+<p class="en-ref">Rowe, J. W., &amp; Kahn, R. L. (1997). Successful aging. <i>The Gerontologist, 37</i>(4), 433–440.</p>
+<p class="en-ref">Sanders, E. B.-N., &amp; Stappers, P. J. (2008). Co-creation and the new landscapes of design. <i>CoDesign, 4</i>(1), 5–18.</p>
+<p class="en-ref">Sleeswijk Visser, F., Stappers, P. J., van der Lugt, R., &amp; Sanders, E. B.-N. (2005). Contextmapping: Experiences from practice. <i>CoDesign, 1</i>(2), 119–149.</p>
+<p class="en-ref">UNFPA Iran. Population ageing in Iran. iran.unfpa.org</p>
+<p class="en-ref">van Boeijen, A., Daalhuizen, J., &amp; Zijlstra, J. (Eds.). (2020). <i>Delft Design Guide</i> (rev. ed.). BIS Publishers.</p>
+<p class="en-ref">Vargo, S. L., &amp; Lusch, R. F. (2004). Evolving to a new dominant logic for marketing. <i>Journal of Marketing, 68</i>(1), 1–17.</p>
+<p class="en-ref">Vines, J., Pritchard, G., Wright, P., Olivier, P., &amp; Brittain, K. (2015). An age-old problem: Examining the discourses of ageing in HCI and strategies for future research. <i>ACM Transactions on Computer-Human Interaction, 22</i>(1), Article 2.</p>
+<p class="en-ref">W3C. (2023). <i>Web Content Accessibility Guidelines (WCAG) 2.2</i>.</p>
+<p class="en-ref">W3C WAI. Older users and web accessibility: Meeting the needs of ageing web users.</p>
+<p class="en-ref">World Health Organization. (2002). <i>Active Ageing: A Policy Framework</i>. (2007). <i>Global Age-friendly Cities: A Guide</i>. (2015). <i>World Report on Ageing and Health</i>.</p>
+<p class="en-ref">Benchmark websites visited 9 Azar 1405: pum.nl, u3a.org.uk, seniorweb.nl, cogenerate.org, nlvoorelkaar.nl, repaircafe.org, aarp.org/experience-corps.</p>
+<p class="small">یادداشت: مشخصات کتاب‌شناختی منابع لاتین از دانش نگارنده نوشته شده است؛ پیش از تحویل رسمی، صفحه‌ها و شماره‌ها با نسخه‌ی اصلی تطبیق داده شود.</p>
+</section>
+
+<section class="chapter">
+<div class="chapter-head"><span class="chapter-kicker">پیوست‌ها</span><h2 id="h96">پیوست: ابزارهای پژوهش میدانی</h2><p class="chapter-lede">این ابزارها برای موج دوم پژوهش آماده‌اند و می‌توانند بی‌تغییر چاپ شوند.</p></div>
+
+<h3 id="h97">پیوست الف: فرم غربالگری</h3>
+<ol class="fa">
+<li>چند سال دارید؟ (۵۰ تا ۵۹ / ۶۰ تا ۶۹ / ۷۰ به بالا)</li>
+<li>از کدام صندوق مستمری می‌گیرید؟ (کشوری / تأمین اجتماعی / لشکری / سایر)</li>
+<li>پیش از بازنشستگی در چه زمینه‌ای کار می‌کردید و چند سال؟</li>
+<li>در کدام منطقه‌ی تهران زندگی می‌کنید؟ با چه کسی؟</li>
+<li>با گوشی همراه کدام کارها را خودتان انجام می‌دهید؟ (تماس / پیام صوتی / تماس تصویری / بانک همراه / نوبت‌گیری / هیچ‌کدام)</li>
+<li>در یک ماه گذشته چند بار در یک فعالیت گروهی یا داوطلبانه شرکت کرده‌اید؟</li>
+</ol>
+
+<h3 id="h98">پیوست ب: رضایت‌نامه‌ی آگاهانه</h3>
+<p>این گفت‌وگو بخشی از یک پروژه‌ی طراحی درباره‌ی تجربه‌ی بازنشستگی در تهران است. حدود ۶۰ دقیقه طول می‌کشد. اگر اجازه دهید، صدای گفت‌وگو ضبط می‌شود و فقط پژوهشگر آن را می‌شنود. نام شما در هیچ گزارشی نمی‌آید. هر وقت بخواهید می‌توانید گفت‌وگو را متوقف کنید یا به پرسشی پاسخ ندهید، بی‌آنکه توضیحی لازم باشد. با امضای این برگه می‌پذیرید که این موارد را خوانده و فهمیده‌اید.</p>
+<p>نام: ................ امضا: ................ تاریخ: ................</p>
+
+<h3 id="h99">پیوست پ: راهنمای مصاحبه‌ی نیمه‌ساختاریافته</h3>
+<h4>بخش ۱: گرم شدن (۵ دقیقه)</h4>
+<p>از یک روز معمولی‌تان برایم بگویید، از صبح تا شب.</p>
+<h4>بخش ۲: گذار بازنشستگی (۱۵ دقیقه)</h4>
+<p>آخرین روز کارتان را یادتان هست؟ ماه‌های اول چطور گذشت؟ چه چیزی را بیشتر از همه دلتنگش هستید؟ کِی برای اولین بار احساس کردید روزها شبیه هم شده‌اند؟</p>
+<h4>بخش ۳: نقش و تجربه (۱۵ دقیقه)</h4>
+<p>چه کاری را از همه بهتر بلدید؟ آخرین باری که کسی از تجربه‌تان استفاده کرد کی بود؟ چه احساسی داشتید؟ اگر کسی بخواهد از تجربه‌تان استفاده کند، دوست دارید چطور سراغتان بیاید؟ درباره‌ی کار با حق‌الزحمه چه فکر می‌کنید؟</p>
+<h4>بخش ۴: فناوری و اعتماد (۱۵ دقیقه)</h4>
+<p>گوشی‌تان را نشانم می‌دهید؟ کدام برنامه را بیشتر از همه باز می‌کنید؟ آخرین بار که با یک برنامه به مشکل خوردید چه شد؟ از چه کسی کمک گرفتید؟ چه چیزی باعث می‌شود به یک برنامه یا سازمان اعتماد کنید؟</p>
+<h4>بخش ۵: آینده (۱۰ دقیقه)</h4>
+<p>اگر یک سال دیگر از امروز به خودتان نگاه کنید، دوست دارید چه کاری کرده باشید؟ این واژه‌ها کدام را برای توصیف خودتان ترجیح می‌دهید: بازنشسته، سالمند، پیشکسوت، باتجربه؟ چرا؟</p>
+
+<h3 id="h100">پیوست ت: کتابچه‌ی حساس‌سازی هفت‌روزه</h3>
+<p>هر روز یک صفحه: روز ۱ «ساعت‌های امروز من» (دایره‌ی ۲۴ ساعته را رنگ کنید)؛ روز ۲ «آدم‌های زندگی من» (نزدیک و دور)؛ روز ۳ «کاری که خوب بلدم»؛ روز ۴ «یک روز خوب در محل کار، سال‌ها پیش»؛ روز ۵ «گوشی من» (عکس صفحه‌ی اصلی)؛ روز ۶ «محله‌ی من» (نقشه‌ی دست‌کشیده با جاهای مهم)؛ روز ۷ «نامه به خودم، یک سال بعد».</p>
+
+<h3 id="h101">پیوست ث: پرسش‌نامه‌ی کمّی (خلاصه)</h3>
+<p>بخش‌ها: ویژگی‌های جمعیتی؛ استفاده از گوشی (۸ گویه)؛ مشارکت اجتماعی در ماه گذشته (۶ گویه)؛ مقیاس سه‌گویه‌ای تنهایی UCLA؛ انگیزه‌های داوطلبی (نسخه‌ی کوتاه فهرست Clary، ۱۲ گویه)؛ ترجیح واژه (پیشکسوت، سالمند، بازنشسته)؛ و تمایل به استفاده از «از نو» پس از دیدن سه تصویر از اپ (لیکرت ۵ درجه‌ای).</p>
+
+<h3 id="h102">پیوست ج: مقیاس SUS فارسی</h3>
+<ol class="fa">
+<li>فکر می‌کنم دوست دارم از این برنامه زیاد استفاده کنم.</li>
+<li>این برنامه را بی‌دلیل پیچیده دیدم.</li>
+<li>فکر می‌کنم استفاده از این برنامه آسان بود.</li>
+<li>فکر می‌کنم برای استفاده از این برنامه به کمک یک فرد فنی نیاز دارم.</li>
+<li>بخش‌های مختلف این برنامه به خوبی با هم جور بودند.</li>
+<li>فکر می‌کنم در این برنامه ناهماهنگی زیادی بود.</li>
+<li>فکر می‌کنم بیشتر مردم استفاده از این برنامه را خیلی زود یاد می‌گیرند.</li>
+<li>استفاده از این برنامه را دست‌وپاگیر دیدم.</li>
+<li>هنگام استفاده از این برنامه احساس اطمینان داشتم.</li>
+<li>پیش از استفاده از این برنامه باید چیزهای زیادی یاد می‌گرفتم.</li>
+</ol>
+<p class="small">مقیاس پنج‌درجه‌ای از «کاملاً مخالفم» تا «کاملاً موافقم»؛ امتیازدهی طبق Brooke (1996).</p>
+
+<h3 id="h103">پیوست چ: فهرست فایل‌های پروژه</h3>
+<table><tbody>
+<tr><td><bdi>app/</bdi></td><td>اپلیکیشن کارا (index.html، app.js، data.js، app.css، manifest)</td></tr>
+<tr><td><bdi>system/</bdi></td><td>دیزاین سیستم: tokens.json، chenar.css، مستند زنده</td></tr>
+<tr><td><bdi>brand/</bdi></td><td>۱۶ فایل لوگو، برندبورد، اسکریپت ساخت لوگو</td></tr>
+<tr><td><bdi>wireframes/</bdi></td><td>وایرفریم‌های کم‌جزئیات</td></tr>
+<tr><td><bdi>mockups/</bdi></td><td>ماکاپ‌های انتشار و اسکرین‌شات فروشگاه</td></tr>
+<tr><td><bdi>deck/</bdi></td><td>فایل ارائه (HTML و PDF)</td></tr>
+<tr><td><bdi>docs/</bdi></td><td>پایان‌نامه، دفتر پژوهش، ۲۷ اسکرین‌شات</td></tr>
+<tr><td>فیگما</td><td>فایل «Chenar · «از نو» — Design System &amp; App» در فضای کاری شما</td></tr>
+</tbody></table>
+</section>
+
+</body>
+</html>

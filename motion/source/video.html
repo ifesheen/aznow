@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../system/ds.css">
+<style>
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#14161A}
+.L{position:absolute;inset:0;opacity:0;will-change:opacity,transform}
+.ink{background:var(--ink-900);color:var(--ink-50)} .paper{background:var(--ink-50);color:var(--ink-900)} .or{background:var(--accent-600);color:#fff}
+.center{display:grid;place-items:center;align-content:center;gap:28px;text-align:center}
+.h1{font-size:150px;font-weight:900;line-height:1.15}
+.h2{font-size:64px;font-weight:700;line-height:1.4}
+.phone{position:absolute;width:390px;height:844px;border-radius:58px;background:#0E0D0C;padding:14px;box-shadow:0 40px 90px rgba(20,22,26,.3)}
+.phone .scr{position:relative;width:100%;height:100%;border-radius:46px;overflow:hidden;background:#F7F8FA}
+.phone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.cap{position:absolute;right:140px;top:330px;width:900px;font-size:72px;font-weight:900;line-height:1.35}
+.cap small{display:block;font-size:34px;font-weight:500;color:var(--ink-600);margin-top:24px;line-height:1.6}
+.tap{position:absolute;width:90px;height:90px;border-radius:50%;border:6px solid var(--accent-500);opacity:0}
+.aa{font-size:200px;font-weight:900;line-height:1}
+.chips3{display:flex;gap:24px;justify-content:center}.chips3 span{font-size:34px;font-weight:700;padding:14px 32px;border:3px solid var(--ink-50);border-radius:999px}
+.chips3 span.on{background:var(--accent-500);border-color:var(--accent-500);color:#fff}
+</style></head><body>
+<div class="L paper" id="base"></div>
+<div class="L ink center" id="s1"><p class="h2" id="s1a" style="color:#A5B4FC">۵۲ سالگی.</p><p class="h1" id="s1b">بازنشسته شدید،<br>کنار نرفتید.</p></div>
+<div class="L paper center" id="s2">
+  <svg id="mark" viewBox="0 0 48 48" width="340" height="340"><path id="bowl" d="M9 20v4a15 15 0 0 0 30 0v-4" fill="none" stroke="#14161A" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100"/><circle id="dot" cx="24" cy="12" r="0" fill="#4F46E5"/></svg>
+  <p class="h1" id="s2a" style="font-size:180px;line-height:1">از نو</p><p class="h2" id="s2b" style="color:var(--accent-600)">فصل تازه، با تجربه‌ی شما.</p></div>
+<div class="L paper" id="s3">
+  <div class="cap" id="s3c">هر صبح، یک پیشنهاد<br>نزدیک به تجربه‌ی شما<small>بدون فید بی‌پایان. یک لمس: «من هستم».</small></div>
+  <div class="phone" id="p3" style="left:260px;top:118px"><div class="scr"><img src="../../docs/screens/09-home.png" id="p3a"><img src="../../docs/screens/13-opp-done.png" id="p3b" style="opacity:0"></div></div>
+  <div class="tap" id="tap"></div></div>
+<div class="L paper" id="s4">
+  <div class="phone" id="p4a" style="left:1290px;top:150px"><div class="scr"><img src="../../docs/screens/14-circles.png"></div></div>
+  <div class="phone" id="p4b" style="left:765px;top:150px"><div class="scr"><img src="../../docs/screens/16-ideas.png"></div></div>
+  <div class="phone" id="p4c" style="left:240px;top:150px"><div class="scr"><img src="../../docs/screens/20-offer.png"></div></div>
+  <p id="s4c" style="position:absolute;top:44px;right:0;left:0;text-align:center;font-size:54px;font-weight:900">حلقه‌های محله · ایده‌های محله · تجربه با صدا</p></div>
+<div class="L ink center" id="s5"><div class="aa" id="aa">آ</div><div class="chips3" style="color:var(--ink-50)"><span id="c1">عادی</span><span id="c2">بزرگ</span><span id="c3">خیلی بزرگ</span></div>
+  <p class="h2" id="s5c" style="color:var(--ink-50)">متن قابل بزرگ‌شدن · کمک در هر صفحه</p></div>
+<div class="L or center" id="s6">
+  <div style="display:flex;align-items:center;gap:40px" id="lock"><svg class="mark" viewBox="0 0 48 48" width="230" height="230"><path d="M9 20v4a15 15 0 0 0 30 0v-4" fill="none" stroke="#C7D2FE" stroke-width="8" stroke-linecap="round"/><circle cx="24" cy="12" r="6.5" fill="#FFFFFF"/></svg><span style="font-size:200px;font-weight:900;line-height:1.2">از نو</span></div>
+  <p class="h2" id="s6a">شبکه‌ی نقش‌آفرینی پیشکسوتان تهران</p><p style="font-size:40px;font-weight:700;color:#C7D2FE" id="s6b">فصل تازه، با تجربه‌ی شما.</p></div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x)=>Math.max(0,Math.min(1,x)); const ease=x=>1-Math.pow(1-cl(x),3); const io=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const seg=(t,a,b)=>cl((t-a)/(b-a));
+function vis(id,t,a,b,fi=.35,fo=.35){const o=Math.min(ease(seg(t,a,a+fi)),1-ease(seg(t,b-fo,b)));$(id).style.opacity=(t<a||t>b)?0:o;return o}
+function up(id,t,a,d=.6,dist=40){const p=ease(seg(t,a,a+d));const e=$(id);e.style.opacity=p;e.style.transform=`translateY(${(1-p)*dist}px)`}
+window.render=function(t){
+  $('base').style.opacity=(t>=3.6&&t<=14.3)?1:0;
+  vis('s1',t,0,3.2,.01,.35); up('s1a',t,.1,.5); up('s1b',t,1.0,.7,60);
+  vis('s2',t,3.2,6.4); const c=io(seg(t,3.4,4.3)); $('bowl').style.strokeDashoffset=100*(1-c); $('bowl').style.opacity=c>.01?1:0;
+  const q=seg(t,4.2,4.85); const bk=q<=0?0:1+2.7*Math.pow(q-1,3)+1.7*Math.pow(q-1,2); $('dot').setAttribute('r',Math.max(0,6.5*bk)); $('dot').setAttribute('cy',12-14*(1-ease(q)));
+  up('s2a',t,4.5,.6); up('s2b',t,5.0,.6);
+  vis('s3',t,6.4,10.8); up('s3c',t,6.6,.7); const pp=ease(seg(t,6.5,7.3)); $('p3').style.transform=`translateY(${(1-pp)*300}px)`;
+  const sc=io(seg(t,7.6,8.4)); $('p3a').style.objectPosition=`50% ${-sc*0}px`; $('p3a').style.transform=`translateY(0px)`;
+  const tp=seg(t,8.6,9.2); const tap=$('tap'); tap.style.left=(260+14+195-45)+'px'; tap.style.top=(118+14+581)+'px'; tap.style.opacity=tp>0&&tp<1?1-tp:0; tap.style.transform=`scale(${.6+tp*1.2})`;
+  $('p3b').style.opacity=ease(seg(t,9.1,9.5));
+  vis('s4',t,10.8,14.6); up('s4c',t,11.0,.6);
+  ['p4a','p4b','p4c'].forEach((p,i)=>{const q=ease(seg(t,11.0+i*.25,11.8+i*.25)); $(p).style.opacity=q; $(p).style.transform=`translateY(${(1-q)*260}px)`});
+  vis('s5',t,14.6,17.2); const k=t<15.4?0:t<16.1?1:2; const target=[1,1.25,1.5][k]; const prev=[1,1,1.25][k]; const st=[14.6,15.4,16.1][k];
+  $('aa').style.transform=`scale(${prev+(target-prev)*ease(seg(t,st,st+.35))})`; ['c1','c2','c3'].forEach((c,i)=>$(c).classList.toggle('on',i===k)); up('s5c',t,14.9,.6);
+  vis('s6',t,17.2,20.1,.4,.01); up('lock',t,17.4,.7); up('s6a',t,18.0,.6); up('s6b',t,18.4,.6);
+};
+window.ready=Promise.all([document.fonts.ready,...[...document.images].map(i=>i.complete?1:new Promise(r=>i.onload=i.onerror=r))]);
+render(0);
+</script></body></html>

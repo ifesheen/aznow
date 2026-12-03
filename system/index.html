@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دیزاین سیستم «از نو»</title>
+<link rel="icon" href="../brand/logo/favicon.svg">
+<link rel="stylesheet" href="ds.css">
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<style>
+  body { background: var(--c-bg); }
+  .ds { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+  .ds-nav { position: sticky; top: 0; height: 100vh; overflow: auto; padding: 28px 24px; border-inline-end: 2px solid var(--ink-900); background: var(--c-surface); }
+  .ds-nav a { display: block; padding: 6px 0; text-decoration: none; font-weight: 500; font-size: var(--fs-100); }
+  .ds-nav a:hover { color: var(--c-action); }
+  .ds-nav h4 { font-size: 13px; color: var(--c-text-2); margin: 18px 0 4px; font-weight: 900; }
+  .ds-main { padding: 40px 48px 120px; max-width: 1120px; }
+  .ds-sec { padding: 40px 0; border-top: 2px solid var(--ink-900); }
+  .ds-sec > h2 { font-size: var(--fs-600); font-weight: 900; margin-bottom: 8px; }
+  .ds-sec > p.lead { color: var(--c-text-2); max-width: 46em; margin-bottom: 24px; }
+  .demo { background: var(--c-surface); border: 1px solid var(--c-border); border-radius: 4px; padding: 24px; display: grid; gap: 16px; }
+  .demo-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+  .spec { width: 100%; border-collapse: collapse; font-size: var(--fs-100); margin-top: 12px; }
+  .spec th { text-align: start; border-bottom: 2px solid var(--ink-900); padding: 6px 8px; }
+  .spec td { border-bottom: 1px solid var(--c-border); padding: 6px 8px; vertical-align: top; }
+  .spec code, code { font-family: ui-monospace, Menlo, monospace; font-size: 13px; direction: ltr; unicode-bidi: isolate; background: var(--ink-100); padding: 1px 5px; border-radius: 3px; }
+  .col2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .col3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .swatchs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+  .sw i { display: block; height: 72px; border-radius: 4px; border: 1px solid var(--c-border); }
+  .sw b { display: block; font-size: 14px; margin-top: 6px; } .sw span { font-size: 12px; color: var(--c-text-2); display: block; line-height: 1.5; }
+  .scale-row { display: grid; grid-template-columns: 140px 1fr; align-items: baseline; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--c-border); }
+  .scale-row small { color: var(--c-text-2); font-size: 13px; line-height: 1.5; }
+  .space-bar { height: 16px; background: var(--c-brand); }
+  .frame { position: relative; overflow: hidden; height: 420px; border: 1px solid var(--c-border); background: var(--c-bg); border-radius: 4px; transform: translateZ(0); }
+  .frame .toast, .frame .sheet, .frame .scrim, .frame .dialog, .frame .tabbar { position: absolute; }
+  .frame .toast { bottom: 96px; }
+  .static-toast .toast { position: static; animation: none; }
+  .phone-frame { width: 390px; height: 760px; border: 10px solid var(--ink-900); border-radius: 44px; overflow: hidden; position: relative; background: var(--c-bg); }
+  .icons-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; }
+  .icons-grid div { display: grid; justify-items: center; gap: 6px; padding: 12px 4px; border: 1px solid var(--c-border); border-radius: 4px; font-size: 12px; text-align: center; background: var(--c-surface); line-height: 1.4; }
+  .grid-demo { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding: 0 20px; height: 140px; background: var(--c-surface); border: 1px solid var(--c-border); }
+  .grid-demo i { background: var(--accent-100); border-inline: 1px solid var(--accent-200); }
+  .hero-ds { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: end; padding-bottom: 40px; }
+  @media (max-width: 900px) { .ds { grid-template-columns: 1fr; } .ds-nav { position: static; height: auto; } .ds-main { padding: 24px 20px; } .col2,.col3,.hero-ds { grid-template-columns: 1fr; } .swatchs { grid-template-columns: repeat(3,1fr); } .icons-grid { grid-template-columns: repeat(4,1fr); } }
+</style>
+</head>
+<body>
+<div class="ds">
+<nav class="ds-nav" aria-label="فهرست دیزاین سیستم">
+  <a href="../index.html" style="display:flex;gap:10px;align-items:center;font-weight:900;font-size:20px"><img src="../brand/logo/aznow-mark.svg" alt="" width="36" height="36">از نو</a>
+  <h4>پایه‌ها</h4>
+  <a href="#principles">اصول</a><a href="#color">رنگ</a><a href="#type">تایپوگرافی</a><a href="#space">فاصله و شبکه</a><a href="#shape">گوشه، خط، سایه</a><a href="#icons">آیکن</a><a href="#motion">حرکت</a><a href="#a11y">دسترس‌پذیری</a>
+  <h4>کامپوننت‌ها</h4>
+  <a href="#buttons">دکمه</a><a href="#fields">فیلد و فرم</a><a href="#choice">انتخاب: چیپ، گزینه، کلید</a><a href="#nav">منو و نوار بالا</a><a href="#cards">کارت فرصت</a><a href="#dash">داشبورد: آمار و کاشی</a><a href="#lists">فهرست و آواتار</a><a href="#tags">برچسب و نشان</a><a href="#feedback">بازخورد: هشدار، اعلان، پیشرفت</a><a href="#overlays">برگه و گفت‌وگو</a><a href="#time">زمان: تقویم و زمان آزاد</a><a href="#voice">ضبط صدا</a><a href="#states">حالت‌های خالی و بارگذاری</a>
+  <h4>منابع</h4>
+  <a href="tokens.json">tokens.json</a><a href="ds.css">ds.css</a>
+</nav>
+
+<main class="ds-main">
+  <header class="hero-ds">
+    <div class="stack-3">
+      <span class="t-label t-accent">دیزاین سیستم · نسخه‌ی ۲٫۰</span>
+      <h1 class="t-display">سیستم طراحی «از نو»</h1>
+      <p class="t-body-lg t-2">مدرن و نرم بر شبکه‌ی سوئیسی، راست‌به‌چپ، برای پیشکسوتان بالای پنجاه سال. سه لایه‌ی توکن (پایه، معنایی، کامپوننت)، ۲۸ کامپوننت و قواعد دسترس‌پذیری WCAG 2.2.</p>
+    </div>
+    <div class="stats"><div class="stat"><b>۱۷</b><span>پیکسل متن پایه</span></div><div class="stat"><b>۴۸</b><span>پیکسل ارتفاع دکمه</span></div><div class="stat"><b>۴٫۵+</b><span>کنتراست متن</span></div></div>
+  </header>
+
+  <section class="ds-sec" id="principles">
+    <h2>اصول</h2>
+    <p class="lead">هفت اصل طراحی (فصل ۶ پایان‌نامه) در سیستم به قاعده‌ی عددی تبدیل شده‌اند.</p>
+    <div class="col3">
+      <div class="card stack-2"><b>یک صفحه، یک کار</b><span class="t-caption">یک دکمه‌ی اصلی پررنگ در هر صفحه. بقیه‌ی کنش‌ها ثانویه‌اند.</span></div>
+      <div class="card stack-2"><b>خوانا و نرم</b><span class="t-caption">متن پایه ۱۷ پیکسل و قابل بزرگ‌شدن؛ هدف لمس دست‌کم ۴۰ پیکسل.</span></div>
+      <div class="card stack-2"><b>برچسب همیشه</b><span class="t-caption">هیچ آیکنی بدون متن نیست؛ منوی پایین برچسب دائمی دارد.</span></div>
+      <div class="card stack-2"><b>رنگ تنها نیست</b><span class="t-caption">هر وضعیت با آیکن و متن هم بیان می‌شود.</span></div>
+      <div class="card stack-2"><b>کمک ثابت</b><span class="t-caption">دکمه‌ی «کمک» همیشه بالای صفحه و در یک جا.</span></div>
+      <div class="card stack-2"><b>بدون عجله</b><span class="t-caption">بدون محدودیت زمانی، بدون حرکت کشیدنی ضروری، با امکان بازگشت.</span></div>
+    </div>
+  </section>
+
+  <section class="ds-sec" id="color">
+    <h2>رنگ</h2>
+    <p class="lead">پالت تک‌تأکیدی: بنفش‌آبی برای برند و کنش، خاکستری خنک و سفید برای ساختار. اعداد، نسبت کنتراست روی زمینه‌ی صفحه هستند.</p>
+    <div class="swatchs">
+      <div class="sw"><i style="background:var(--accent-500)"></i><b>accent-500</b><span>برند · ۵٫۹:۱</span></div>
+      <div class="sw"><i style="background:var(--accent-600)"></i><b>accent-600</b><span>کنش · ۷٫۴:۱</span></div>
+      <div class="sw"><i style="background:var(--accent-700)"></i><b>accent-700</b><span>کنش در حالت فشرده</span></div>
+      <div class="sw"><i style="background:var(--accent-200)"></i><b>accent-200</b><span>تزئینی</span></div>
+      <div class="sw"><i style="background:var(--accent-100)"></i><b>accent-100</b><span>زمینه‌ی برچسب</span></div>
+      <div class="sw"><i style="background:var(--accent-50)"></i><b>accent-50</b><span>زمینه‌ی کم‌رنگ</span></div>
+      <div class="sw"><i style="background:var(--ink-900)"></i><b>ink-900</b><span>متن · ۱۷٫۰:۱</span></div>
+      <div class="sw"><i style="background:var(--ink-700)"></i><b>ink-700</b><span>متن قوی ثانویه · ۱۰٫۶:۱</span></div>
+      <div class="sw"><i style="background:var(--ink-600)"></i><b>ink-600</b><span>متن ثانویه · ۵٫۹:۱</span></div>
+      <div class="sw"><i style="background:var(--ink-500)"></i><b>ink-500</b><span>متن راهنما و آیکن · ۴٫۴:۱ روی سفید</span></div>
+      <div class="sw"><i style="background:var(--ink-400)"></i><b>ink-400</b><span>مرز کنترل‌ها · ۳٫۴:۱</span></div>
+      <div class="sw"><i style="background:var(--ink-200)"></i><b>ink-200</b><span>خط جداکننده</span></div>
+      <div class="sw"><i style="background:var(--ink-50)"></i><b>ink-50</b><span>زمینه‌ی صفحه</span></div>
+      <div class="sw"><i style="background:var(--leaf-700)"></i><b>leaf-700</b><span>موفقیت · ۶٫۱:۱</span></div>
+      <div class="sw"><i style="background:var(--leaf-100)"></i><b>leaf-100</b><span>زمینه‌ی موفقیت</span></div>
+      <div class="sw"><i style="background:var(--red-700)"></i><b>red-700</b><span>خطا · ۶٫۲:۱</span></div>
+      <div class="sw"><i style="background:var(--red-100)"></i><b>red-100</b><span>زمینه‌ی خطا</span></div>
+      <div class="sw"><i style="background:var(--amber-700)"></i><b>amber-700</b><span>هشدار · ۶٫۰:۱</span></div>
+      <div class="sw"><i style="background:var(--amber-100)"></i><b>amber-100</b><span>زمینه‌ی هشدار</span></div>
+    </div>
+    <table class="spec"><thead><tr><th>توکن معنایی</th><th>مقدار</th><th>کاربرد</th></tr></thead><tbody>
+      <tr><td><code>--c-bg</code></td><td>ink-50</td><td>زمینه‌ی صفحه</td></tr>
+      <tr><td><code>--c-surface</code></td><td>white</td><td>کارت، برگه، منو</td></tr>
+      <tr><td><code>--c-text / --c-text-2</code></td><td>ink-900 / ink-600</td><td>متن اصلی و ثانویه</td></tr>
+      <tr><td><code>--c-action</code></td><td>accent-600</td><td>دکمه‌ی اصلی، پیوند فعال</td></tr>
+      <tr><td><code>--c-brand / --c-focus</code></td><td>accent-500</td><td>نشانه، نوار فعال منو، حلقه‌ی فوکوس</td></tr>
+      <tr><td><code>--c-border-strong</code></td><td>ink-500</td><td>مرزهای پررنگ</td></tr>
+    </tbody></table>
+  </section>
+
+  <section class="ds-sec" id="type">
+    <h2>تایپوگرافی</h2>
+    <p class="lead">Vazirmatn با مقیاس rem روی پایه‌ی ۱۷ پیکسل. کاربر در تنظیمات می‌تواند کل مقیاس را ۱۲٫۵ یا ۲۵ درصد بزرگ کند.</p>
+    <div class="demo" style="gap:0">
+      <div class="scale-row"><small>numeral · ۵۳ / ۹۰۰</small><span class="t-numeral">۱۲</span></div>
+      <div class="scale-row"><small>display · ۳۸ / ۹۰۰</small><span class="t-display">صبح بخیر</span></div>
+      <div class="scale-row"><small>headline · ۳۰ / ۹۰۰</small><span class="t-headline">فرصت‌های امروز</span></div>
+      <div class="scale-row"><small>title · ۲۵ / ۹۰۰</small><span class="t-title">همراهی تحصیلی</span></div>
+      <div class="scale-row"><small>title-sm · ۲۱ / ۷۰۰</small><span class="t-title-sm">سرای محله‌ی نارمک</span></div>
+      <div class="scale-row"><small>body-lg · ۱۹ / ۴۰۰</small><span class="t-body-lg">فصل تازه، با تجربه‌ی شما.</span></div>
+      <div class="scale-row"><small>body · ۱۷ / ۴۰۰ · ارتفاع خط ۱٫۷۵</small><span class="t-body">هر هفته یک ساعت با دانش‌آموزان پایه‌ی ششم درس فارسی کار می‌کنید.</span></div>
+      <div class="scale-row"><small>caption · ۱۵ / ۵۰۰</small><span class="t-caption">۲ کیلومتر · ایستگاه مترو نارمک</span></div>
+    </div>
+  </section>
+
+  <section class="ds-sec" id="space">
+    <h2>فاصله و شبکه</h2>
+    <p class="lead">ماژول ۴ پیکسل. شبکه‌ی موبایل ۴ ستونی با فاصله‌ی ۱۶ و حاشیه‌ی ۲۰ پیکسل؛ بیشینه‌ی عرض محتوا ۵۶۰ پیکسل.</p>
+    <div class="col2">
+      <div class="demo" style="gap:8px">
+        <div class="split"><code>--sp-1</code><span class="space-bar" style="width:4px"></span><small>۴</small></div>
+        <div class="split"><code>--sp-2</code><span class="space-bar" style="width:8px"></span><small>۸</small></div>
+        <div class="split"><code>--sp-3</code><span class="space-bar" style="width:12px"></span><small>۱۲</small></div>
+        <div class="split"><code>--sp-4</code><span class="space-bar" style="width:16px"></span><small>۱۶</small></div>
+        <div class="split"><code>--sp-5</code><span class="space-bar" style="width:20px"></span><small>۲۰</small></div>
+        <div class="split"><code>--sp-6</code><span class="space-bar" style="width:24px"></span><small>۲۴</small></div>
+        <div class="split"><code>--sp-8</code><span class="space-bar" style="width:32px"></span><small>۳۲</small></div>
+        <div class="split"><code>--sp-12</code><span class="space-bar" style="width:48px"></span><small>۴۸</small></div>
+        <div class="split"><code>--sp-16</code><span class="space-bar" style="width:64px"></span><small>۶۴</small></div>
+      </div>
+      <div class="stack"><div class="grid-demo"><i></i><i></i><i></i><i></i></div><p class="t-caption">شبکه‌ی ۴ ستونی موبایل؛ کارت‌ها ۴ ستون، کاشی‌های داشبورد ۲ ستون.</p></div>
+    </div>
+  </section>
+
+  <section class="ds-sec" id="shape">
+    <h2>گوشه، خط، سایه</h2>
+    <table class="spec"><thead><tr><th>توکن</th><th>مقدار</th><th>کاربرد</th></tr></thead><tbody>
+      <tr><td><code>--r-sm</code></td><td>۱۲</td><td>ورودی، ردیف و کنترل‌ها</td></tr>
+      <tr><td><code>--r-md</code></td><td>۲۰</td><td>کارت، فهرست، آمار و هشدار</td></tr>
+      <tr><td><code>--r-full</code></td><td>۹۹۹</td><td>دکمه، چیپ، برچسب، آواتار و کلید</td></tr>
+      <tr><td><code>--bw-hair / control / focus</code></td><td>۱ / ۱٫۵ / ۳</td><td>جداکننده / مرز کنترل / حلقه‌ی فوکوس</td></tr>
+      <tr><td><code>--shadow-card / sheet / dialog</code></td><td>سه سطح</td><td>سایه‌ی ملایم برای کارت؛ سایه‌ی قوی‌تر برای لایه‌های شناور</td></tr>
+    </tbody></table>
+  </section>
+
+  <section class="ds-sec" id="icons">
+    <h2>آیکن</h2>
+    <p class="lead">بسته‌ی رایگان Lucide (مجوز ISC)، خطی با ضخامت ۲. اندازه‌ی ۲۴ در محتوا و ۲۶ تا ۲۸ در منو. همیشه همراه برچسب.</p>
+    <div class="icons-grid" id="iconGrid"></div>
+  </section>
+
+  <section class="ds-sec" id="motion">
+    <h2>حرکت</h2>
+    <table class="spec"><thead><tr><th>توکن</th><th>مقدار</th><th>کاربرد</th></tr></thead><tbody>
+      <tr><td><code>--t-fast</code></td><td>۱۲۰ms</td><td>فشردن دکمه، تغییر رنگ</td></tr>
+      <tr><td><code>--t-base</code></td><td>۲۰۰ms</td><td>کلید، تغییر صفحه</td></tr>
+      <tr><td><code>--t-slow</code></td><td>۳۲۰ms</td><td>ورود برگه و اعلان</td></tr>
+      <tr><td><code>--ease</code></td><td>cubic-bezier(.2,0,0,1)</td><td>حرکت‌های عادی؛ بازخورد لمس با فنر ملایم cubic-bezier(.34,1.56,.64,1)</td></tr>
+      <tr><td>میکرواینتراکشن‌ها</td><td>app/motion.js</td><td>موج لمس، ورود پلکانی، لغزش تب، تیک موفقیت، شمارش اعداد، نوار پیشرفت</td></tr>
+      <tr><td>prefers-reduced-motion</td><td>۰</td><td>همه‌ی حرکت‌ها حذف می‌شوند</td></tr>
+    </tbody></table>
+  </section>
+
+  <section class="ds-sec" id="a11y">
+    <h2>دسترس‌پذیری</h2>
+    <table class="spec"><thead><tr><th>معیار WCAG 2.2</th><th>قاعده‌ی «از نو»</th></tr></thead><tbody>
+      <tr><td>۱٫۴٫۳ کنتراست</td><td>متن ۴٫۵:۱ و بیشتر؛ متن اصلی ۱۷:۱</td></tr>
+      <tr><td>۱٫۴٫۴ و ۱٫۴٫۱۲ تغییر اندازه و فاصله</td><td>همه‌ی اندازه‌ها rem؛ بزرگ‌نمایی تا ۱۲۵٪ درون اپ و ۲۰۰٪ مرورگر بدون شکستن</td></tr>
+      <tr><td>۱٫۴٫۱۱ کنتراست غیرمتنی</td><td>مرز ورودی ink-400 با کنتراست ۳٫۴:۱</td></tr>
+      <tr><td>۲٫۴٫۷ و ۲٫۴٫۱۱ فوکوس دیدنی و پنهان‌نشده</td><td>حلقه‌ی ۳ پیکسلی رنگ برند؛ نوار بالا و پایین محتوای فوکوس‌شده را نمی‌پوشانند</td></tr>
+      <tr><td>۲٫۵٫۸ اندازه‌ی هدف</td><td>کمینه‌ی ۴۰ (معیار: ۲۴)؛ دکمه‌ی اصلی ۴۸ تا ۵۲</td></tr>
+      <tr><td>۲٫۵٫۷ حرکت کشیدنی</td><td>هیچ کاری فقط با کشیدن انجام نمی‌شود</td></tr>
+      <tr><td>۳٫۲٫۶ کمک یکسان</td><td>دکمه‌ی «کمک» در همه‌ی صفحه‌ها در یک جا</td></tr>
+      <tr><td>۳٫۳٫۷ ورود تکراری</td><td>اطلاعات آشنایی دوباره پرسیده نمی‌شود</td></tr>
+      <tr><td>۳٫۳٫۸ احراز هویت دسترس‌پذیر</td><td>بدون رمز؛ کد یکبارمصرف با پرکردن خودکار و گزینه‌ی تماس صوتی</td></tr>
+    </tbody></table>
+  </section>
+
+  <section class="ds-sec" id="buttons">
+    <h2>دکمه</h2>
+    <p class="lead">پنج گونه و سه اندازه. در هر صفحه فقط یک دکمه‌ی اصلی. متن دکمه فعل یا تعهد شخصی است.</p>
+    <div class="demo">
+      <div class="demo-row"><button class="btn">من هستم</button><button class="btn btn-secondary">ذخیره برای بعد</button><button class="btn btn-strong">ادامه</button><button class="btn btn-ghost">همه‌ی فرصت‌ها</button><button class="btn btn-danger">نمی‌توانم بیایم</button></div>
+      <div class="demo-row"><button class="btn btn-lg"><i data-lucide="phone" class="ic"></i>تماس با پشتیبان</button><button class="btn btn-sm btn-secondary"><i data-lucide="share-2" class="ic"></i>ارسال برای خانواده</button><button class="btn" disabled>غیرفعال</button><button class="btn is-loading">در حال ارسال</button></div>
+      <div class="demo-row"><button class="icon-btn" aria-label="بستن"><i data-lucide="x" class="ic"></i></button><button class="help-btn"><i data-lucide="circle-help" class="ic"></i>کمک</button><button class="back-btn"><i data-lucide="chevron-right" class="ic"></i>بازگشت</button></div>
+    </div>
+    <table class="spec"><thead><tr><th>ویژگی</th><th>اصلی</th><th>ثانویه</th><th>قوی</th><th>متنی</th><th>خطر</th></tr></thead><tbody>
+      <tr><td>زمینه</td><td>accent-600</td><td>ink-100</td><td>ink-900</td><td>شفاف</td><td>red-100</td></tr>
+      <tr><td>متن</td><td>white</td><td>ink-900</td><td>ink-50</td><td>accent-600</td><td>red-700</td></tr>
+      <tr><td>مرز</td><td colspan="5">بدون مرز</td></tr>
+      <tr><td>hover / فشرده</td><td>accent-700 / مقیاس ۰٫۹۸</td><td>ink-200</td><td>ink-700</td><td>accent-100</td><td>red-100</td></tr>
+      <tr><td>ارتفاع</td><td colspan="5">sm ۴۰ · پیش‌فرض ۴۸ · lg ۵۲؛ متن ۱۷ ضخیم؛ گوشه‌ی کپسولی</td></tr>
+    </tbody></table>
+  </section>
+
+  <section class="ds-sec" id="fields">
+    <h2>فیلد و فرم</h2>
+    <div class="col2">
+      <div class="demo">
+        <div class="field"><label class="field-label" for="f1">نام شما</label><input id="f1" class="input" value="پروین صالحی"><span class="field-hint">همان‌طور که دوست دارید صدایتان کنند.</span></div>
+        <div class="field is-error"><label class="field-label" for="f2">شماره‌ی همراه</label><input id="f2" class="input input-ltr" value="0912 345" inputmode="numeric"><span class="field-error"><i data-lucide="circle-alert" class="ic"></i>شماره باید ۱۱ رقم باشد و با ۰۹ شروع شود.</span></div>
+      </div>
+      <div class="demo">
+        <span class="field-label">کد پیامک‌شده</span>
+        <div class="otp"><input class="input" value="۴"><input class="input" value="۸"><input class="input" value="۱"><input class="input"><input class="input"></div>
+        <button class="btn btn-ghost" style="justify-self:start"><i data-lucide="phone-call" class="ic"></i>کد را با تماس صوتی بگویید</button>
+        <div class="field"><label class="field-label" for="f3">درباره‌ی تجربه‌تان</label><textarea id="f3" class="textarea" placeholder="می‌توانید بنویسید یا دکمه‌ی ضبط صدا را بزنید"></textarea></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ds-sec" id="choice">
+    <h2>انتخاب: چیپ، گزینه، کلید، تب</h2>
+    <div class="col2">
+      <div class="demo">
+        <div class="chips"><button class="chip" aria-pressed="true"><i data-lucide="check" class="ic"></i>آموزش</button><button class="chip" aria-pressed="false">مشاوره</button><button class="chip" aria-pressed="false">تعمیر</button><button class="chip" aria-pressed="false">سلامت</button></div>
+        <div class="segmented" role="tablist"><button role="tab" aria-selected="true">همه</button><button role="tab" aria-selected="false">داوطلبانه</button><button role="tab" aria-selected="false">با حق‌الزحمه</button></div>
+        <button class="switch" role="switch" aria-checked="true"><span><b>یادآوری پیامکی</b><span class="t-caption" style="display:block">یک روز و دو ساعت پیش از هر قرار</span></span><span class="switch-track"></span></button>
+        <button class="switch" role="switch" aria-checked="false"><b>کنتراست بالا</b><span class="switch-track"></span></button>
+      </div>
+      <div class="demo">
+        <button class="choice" role="radio" aria-checked="true"><span class="choice-mark"><i data-lucide="check" class="ic"></i></span><span><span class="choice-title">تجربه‌ام را به دیگران بدهم</span><span class="choice-desc">مشاوره، همراهی، آموزش</span></span><i data-lucide="hand-heart" class="ic ic-lg"></i></button>
+        <button class="choice" role="radio" aria-checked="false"><span class="choice-mark"></span><span><span class="choice-title">کار پاره‌وقت با حق‌الزحمه</span><span class="choice-desc">ساعتی و پروژه‌ای</span></span><i data-lucide="briefcase" class="ic ic-lg"></i></button>
+        <button class="choice" role="radio" aria-checked="false"><span class="choice-mark"></span><span><span class="choice-title">دوستان تازه و سرگرمی</span><span class="choice-desc">حلقه‌های محله</span></span><i data-lucide="users" class="ic ic-lg"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="ds-sec" id="nav">
+    <h2>منو و نوار بالا</h2>
+    <p class="lead">منوی اصلی نوار پایین با پنج بخش ثابت و برچسب دائمی است. نوار بالا عنوان، بازگشت با متن و دکمه‌ی کمک را دارد.</p>
+    <div class="frame" style="height:300px">
+      <div class="appbar" style="position:absolute;inset-inline:0;top:0"><button class="back-btn"><i data-lucide="chevron-right" class="ic"></i>بازگشت</button><span class="appbar-title">جزئیات فرصت</span><button class="help-btn"><i data-lucide="circle-help" class="ic"></i>کمک</button></div>
+      <nav class="tabbar" aria-label="منوی اصلی نمونه">
+        <a class="tab" href="#nav" aria-current="page"><i data-lucide="sun" class="ic"></i>امروز</a>
+        <a class="tab" href="#nav"><i data-lucide="hand-heart" class="ic"></i>فرصت‌ها<span class="dot-badge">۳</span></a>
+        <a class="tab" href="#nav"><i data-lucide="users" class="ic"></i>حلقه‌ها</a>
+        <a class="tab" href="#nav"><i data-lucide="lightbulb" class="ic"></i>ایده‌ها</a>
+        <a class="tab" href="#nav"><i data-lucide="user-round" class="ic"></i>من</a>
+      </nav>
+    </div>
+    <table class="spec"><tbody><tr><td>نوار پایین</td><td>ارتفاع ۶۸؛ خط بالای نازک؛ برچسب ۱۳ ضخیم؛ بخش فعال: رنگ کنش و کپسول کم‌رنگ پشت آیکن؛ نشان عددی برای فرصت‌های تازه.</td></tr><tr><td>نوار بالا</td><td>ارتفاع ۵۶؛ چسبان؛ «بازگشت» با متن، نه فقط پیکان؛ «کمک» همیشه در انتهای نوار.</td></tr></tbody></table>
+  </section>
+
+  <section class="ds-sec" id="cards">
+    <h2>کارت فرصت</h2>
+    <div class="col2">
+      <article class="card card-feature opp">
+        <span class="t-label t-accent">پیشنهاد امروز · نزدیک به تجربه‌ی شما</span>
+        <div class="opp-top"><span class="tag tag-volunteer"><i data-lucide="heart-handshake" class="ic"></i>داوطلبانه</span><span class="tag tag-outline">یک‌باره</span></div>
+        <h3 class="opp-title">همراهی تحصیلی دانش‌آموزان پایه‌ی ششم در درس فارسی</h3>
+        <span class="opp-org">دبستان شهید رجایی · <span class="tag tag-verified"><i data-lucide="badge-check" class="ic"></i>تأییدشده</span></span>
+        <div class="meta-row"><span class="meta"><i data-lucide="calendar" class="ic"></i>دوشنبه ۱۱ آذر</span><span class="meta"><i data-lucide="clock" class="ic"></i>۱۰ تا ۱۱ صبح</span><span class="meta"><i data-lucide="map-pin" class="ic"></i>سرای محله‌ی نارمک</span><span class="meta"><i data-lucide="train-front" class="ic"></i>مترو نارمک</span></div>
+        <div class="cluster"><button class="btn">من هستم</button><button class="btn btn-ghost">جزئیات</button></div>
+      </article>
+      <article class="card opp">
+        <div class="opp-top"><span class="tag tag-paid"><i data-lucide="wallet" class="ic"></i>با حق‌الزحمه</span><span class="tag tag-outline">۴ جلسه</span></div>
+        <h3 class="opp-title">مشاوره‌ی مالی و مالیاتی برای یک کارگاه کوچک پوشاک</h3>
+        <span class="opp-org">کارگاه نخ‌وسوزن · <span class="tag tag-verified"><i data-lucide="badge-check" class="ic"></i>تأییدشده</span></span>
+        <div class="meta-row"><span class="meta"><i data-lucide="phone" class="ic"></i>تلفنی یا حضوری</span><span class="meta"><i data-lucide="clock" class="ic"></i>هفته‌ای ۲ ساعت</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="ds-sec" id="dash">
+    <h2>داشبورد: آمار و کاشی</h2>
+    <div class="col2">
+      <div class="demo"><span class="t-title-sm">اثر من در این ماه</span><div class="stats"><div class="stat"><b>۱۲</b><span>ساعت همراهی</span></div><div class="stat"><b>۵</b><span>نفر</span></div><div class="stat"><b>۳</b><span>نامه‌ی تشکر</span></div></div></div>
+      <div class="tiles"><a class="tile tile-accent" href="#dash"><i data-lucide="mic" class="ic"></i>تجربه‌ام را بگویم</a><a class="tile" href="#dash"><i data-lucide="hand-heart" class="ic"></i>فرصت‌های نزدیک</a><a class="tile" href="#dash"><i data-lucide="users" class="ic"></i>حلقه‌های محله</a><a class="tile" href="#dash"><i data-lucide="calendar-days" class="ic"></i>برنامه‌ی من</a></div>
+    </div>
+  </section>
+
+  <section class="ds-sec" id="lists">
+    <h2>فهرست و آواتار</h2>
+    <div class="col2">
+      <div class="list">
+        <a class="row" href="#lists"><span class="row-lead"><i data-lucide="footprints" class="ic"></i></span><span><span class="row-title">پیاده‌روی صبحگاهی پارک ملت</span><span class="row-sub">شنبه‌ها ۷ صبح · ۲۴ عضو</span></span><i data-lucide="chevron-left" class="ic"></i></a>
+        <a class="row" href="#lists"><span class="row-lead"><i data-lucide="book-open" class="ic"></i></span><span><span class="row-title">کتاب‌خوانی نارمک</span><span class="row-sub">سه‌شنبه‌ها ۵ عصر · ۱۱ عضو</span></span><i data-lucide="chevron-left" class="ic"></i></a>
+        <button class="row"><span class="avatar avatar-brand">ک</span><span><span class="row-title">مهندس کاظمی</span><span class="row-sub">مشاور سازه · منطقه‌ی ۵</span></span><i data-lucide="phone" class="ic"></i></button>
+      </div>
+      <div class="demo"><div class="demo-row"><span class="avatar avatar-lg">پ</span><span class="avatar">ح</span><span class="avatar avatar-brand">م</span><span class="avatars"><span class="avatar">ب</span><span class="avatar">س</span><span class="avatar">ف</span><span class="avatar">+۸</span></span></div></div>
+    </div>
+  </section>
+
+  <section class="ds-sec" id="tags">
+    <h2>برچسب و نشان</h2>
+    <div class="demo-row"><span class="tag tag-volunteer"><i data-lucide="heart-handshake" class="ic"></i>داوطلبانه</span><span class="tag tag-paid"><i data-lucide="wallet" class="ic"></i>با حق‌الزحمه</span><span class="tag">هزینه‌ی رفت‌وآمد</span><span class="tag tag-outline">آنلاین</span><span class="tag tag-verified"><i data-lucide="badge-check" class="ic"></i>تأییدشده</span><span class="dot-badge">۳</span></div>
+  </section>
+
+  <section class="ds-sec" id="feedback">
+    <h2>بازخورد: هشدار، اعلان، پیشرفت</h2>
+    <div class="col2">
+      <div class="stack-3">
+        <div class="alert alert-success" role="status"><i data-lucide="circle-check" class="ic"></i><span><span class="alert-title">ثبت شد</span>به دبستان خبر دادیم. یک روز قبل یادآوری می‌کنیم.</span></div>
+        <div class="alert alert-warning"><i data-lucide="triangle-alert" class="ic"></i><span><span class="alert-title">پیش از پذیرش حق‌الزحمه</span>دریافت حق‌الزحمه ممکن است بر مستمری اثر داشته باشد. راهنما را بخوانید.</span></div>
+        <div class="alert alert-danger" role="alert"><i data-lucide="wifi-off" class="ic"></i><span><span class="alert-title">اینترنت قطع است</span>کارتان ذخیره شد و با وصل شدن اینترنت فرستاده می‌شود.</span></div>
+        <div class="alert alert-info"><i data-lucide="shield-check" class="ic"></i><span><span class="alert-title">قرارهای امن</span>دیدارها در سرای محله یا مکان عمومی است. هیچ‌وقت پول یا رمز نخواهید داد.</span></div>
+      </div>
+      <div class="stack-3">
+        <div class="progress"><div class="split"><b>گام ۳ از ۶</b><span class="t-caption">حرفه و سابقه</span></div><div class="progress-bar"><i style="width:50%"></i></div></div>
+        <div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+        <div class="static-toast"><div class="toast" role="status"><i data-lucide="circle-check" class="ic"></i>به برنامه‌ی شما اضافه شد<button class="btn btn-ghost">بازگرداندن</button></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ds-sec" id="overlays">
+    <h2>برگه و گفت‌وگو</h2>
+    <div class="col2">
+      <div class="frame"><div class="scrim"></div><div class="sheet"><div class="sheet-grip"></div><div class="stack"><h3 class="t-title">کمک</h3><button class="btn btn-block btn-lg"><i data-lucide="phone" class="ic"></i>تماس با پشتیبان</button><button class="btn btn-secondary btn-block"><i data-lucide="volume-2" class="ic"></i>این صفحه را برایم بخوان</button><button class="btn btn-secondary btn-block"><i data-lucide="send" class="ic"></i>پیام به همراهم</button></div></div></div>
+      <div class="frame"><div class="scrim"></div><div class="dialog" role="dialog" aria-label="تأیید"><h3 class="t-title-sm">مطمئن هستید که نمی‌توانید بیایید؟</h3><p>به دبستان خبر می‌دهیم. این کار هیچ اثر منفی روی پرونده‌ی شما ندارد.</p><button class="btn btn-danger btn-block">بله، نمی‌توانم بیایم</button><button class="btn btn-secondary btn-block">نه، می‌آیم</button></div></div>
+    </div>
+  </section>
+
+  <section class="ds-sec" id="time">
+    <h2>زمان: تقویم و زمان آزاد</h2>
+    <div class="col2">
+      <div class="demo"><div class="days">
+        <button class="day"><small>ش</small><b>۹</b></button><button class="day has" aria-pressed="true"><small>ی</small><b>۱۰</b></button><button class="day has"><small>د</small><b>۱۱</b></button><button class="day"><small>س</small><b>۱۲</b></button><button class="day has"><small>چ</small><b>۱۳</b></button><button class="day"><small>پ</small><b>۱۴</b></button><button class="day"><small>ج</small><b>۱۵</b></button>
+      </div></div>
+      <div class="demo"><div class="avail"><span></span><span class="head">صبح</span><span class="head">عصر</span>
+        <span class="lbl">شنبه</span><button class="slot" aria-pressed="true">صبح</button><button class="slot" aria-pressed="false">عصر</button>
+        <span class="lbl">یکشنبه</span><button class="slot" aria-pressed="false">صبح</button><button class="slot" aria-pressed="true">عصر</button>
+        <span class="lbl">دوشنبه</span><button class="slot" aria-pressed="true">صبح</button><button class="slot" aria-pressed="true">عصر</button>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="ds-sec" id="voice">
+    <h2>ضبط صدا و نامه‌ی تشکر</h2>
+    <div class="col2">
+      <div class="rec"><button class="rec-btn is-rec" aria-label="توقف ضبط"><i data-lucide="square" class="ic"></i></button><div class="wave" aria-hidden="true"><i style="height:30%"></i><i style="height:70%;animation-delay:.1s"></i><i style="height:100%;animation-delay:.2s"></i><i style="height:60%;animation-delay:.3s"></i><i style="height:85%;animation-delay:.4s"></i><i style="height:40%;animation-delay:.5s"></i></div><b>در حال گوش دادن… ۰:۱۲</b><span class="t-caption">آرام صحبت کنید؛ عجله‌ای نیست.</span></div>
+      <div class="note-card"><span class="t-label t-accent">نامه‌ی تشکر</span><blockquote>«بچه‌ها بعد از جلسه‌ی شما خودشان سراغ کتاب‌خانه رفتند. ممنون که آمدید.»</blockquote><span class="t-caption">خانم احمدی، مدیر دبستان شهید رجایی · ۲ آذر</span></div>
+    </div>
+  </section>
+
+  <section class="ds-sec" id="states">
+    <h2>حالت‌های خالی و بارگذاری</h2>
+    <div class="col2">
+      <div class="empty"><i data-lucide="calendar-plus" class="ic"></i><b class="t-title-sm">هنوز برنامه‌ای ندارید</b><span class="t-2">یک فرصت کوتاه نزدیک خانه‌تان پیدا کنیم؟</span><button class="btn">دیدن فرصت‌ها</button></div>
+      <div class="card stack-3"><div class="skel" style="height:28px;width:40%"></div><div class="skel" style="height:22px"></div><div class="skel" style="height:22px;width:80%"></div><div class="skel" style="height:56px"></div></div>
+    </div>
+  </section>
+</main>
+</div>
+<script>
+const icons = [["sun","امروز"],["hand-heart","فرصت‌ها"],["users","حلقه‌ها"],["lightbulb","ایده‌ها"],["user-round","من"],["circle-help","کمک"],["chevron-right","بازگشت"],["mic","ضبط صدا"],["volume-2","خواندن"],["phone","تماس"],["map-pin","محل"],["train-front","مترو"],["calendar","تاریخ"],["clock","ساعت"],["badge-check","تأییدشده"],["shield-check","امنیت"],["wallet","حق‌الزحمه"],["heart-handshake","داوطلبانه"],["book-open","آموزش"],["wrench","تعمیر"],["stethoscope","سلامت"],["calculator","مالی"],["scale","حقوقی"],["sprout","باغبانی"],["footprints","پیاده‌روی"],["palette","هنر"],["utensils","آشپزی"],["graduation-cap","منتورینگ"],["bell","اعلان"],["settings","تنظیمات"],["a-large-small","اندازه‌ی متن"],["contrast","کنتراست"]];
+document.getElementById("iconGrid").innerHTML = icons.map(([n, l]) => `<div><i data-lucide="${n}" class="ic ic-lg"></i>${l}</div>`).join("");
+try { lucide.createIcons(); } catch (e) {}
+</script>
+</body>
+</html>
