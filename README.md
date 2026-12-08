@@ -5,7 +5,7 @@
 
 ## 🔗 پیوندها / Links
 
-- **اپلیکیشن قابل آزمایش / Live app:** https://ifesheen.github.io/aznow/app/
+- **اپلیکیشن قابل آزمایش / Live app:** https://ifesheen.github.io/aznow/app/ (گوشی، تبلت و رایانه / responsive)
 - **صفحه‌ی پروژه / Project page:** https://ifesheen.github.io/aznow/
 - **کیس استادی / Case study:** [docs/aznow-thesis.pdf](docs/aznow-thesis.pdf)
 - **ارائه / Slides:** [deck/aznow-presentation.pdf](deck/aznow-presentation.pdf)

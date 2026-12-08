@@ -51,7 +51,7 @@ window.render=function(t){
   up('s2a',t,4.5,.6); up('s2b',t,5.0,.6);
   vis('s3',t,6.4,10.8); up('s3c',t,6.6,.7); const pp=ease(seg(t,6.5,7.3)); $('p3').style.transform=`translateY(${(1-pp)*300}px)`;
   const sc=io(seg(t,7.6,8.4)); $('p3a').style.objectPosition=`50% ${-sc*0}px`; $('p3a').style.transform=`translateY(0px)`;
-  const tp=seg(t,8.6,9.2); const tap=$('tap'); tap.style.left=(260+14+195-45)+'px'; tap.style.top=(118+14+581)+'px'; tap.style.opacity=tp>0&&tp<1?1-tp:0; tap.style.transform=`scale(${.6+tp*1.2})`;
+  const tp=seg(t,8.6,9.2); const tap=$('tap'); tap.style.left=(260+14+230-45)+'px'; tap.style.top=(118+14+510)+'px'; tap.style.opacity=tp>0&&tp<1?1-tp:0; tap.style.transform=`scale(${.6+tp*1.2})`;
   $('p3b').style.opacity=ease(seg(t,9.1,9.5));
   vis('s4',t,10.8,14.6); up('s4c',t,11.0,.6);
   ['p4a','p4b','p4c'].forEach((p,i)=>{const q=ease(seg(t,11.0+i*.25,11.8+i*.25)); $(p).style.opacity=q; $(p).style.transform=`translateY(${(1-q)*260}px)`});

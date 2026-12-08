@@ -131,7 +131,7 @@
 
   <section class="ds-sec" id="space">
     <h2>فاصله و شبکه</h2>
-    <p class="lead">ماژول ۴ پیکسل. شبکه‌ی موبایل ۴ ستونی با فاصله‌ی ۱۶ و حاشیه‌ی ۲۰ پیکسل؛ بیشینه‌ی عرض محتوا ۵۶۰ پیکسل.</p>
+    <p class="lead">ماژول ۴ پیکسل. شبکه‌ی موبایل ۴ ستونی با فاصله‌ی ۱۶ و حاشیه‌ی ۲۰ پیکسل. سه چیدمان: گوشی (یک ستون)، تبلت از ۷۰۰ پیکسل (دو ستون) و رایانه از ۱۰۲۴ پیکسل (منوی کناری، محتوا تا ۱۰۴۰ پیکسل).</p>
     <div class="col2">
       <div class="demo" style="gap:8px">
         <div class="split"><code>--sp-1</code><span class="space-bar" style="width:4px"></span><small>۴</small></div>
@@ -151,8 +151,10 @@
   <section class="ds-sec" id="shape">
     <h2>گوشه، خط، سایه</h2>
     <table class="spec"><thead><tr><th>توکن</th><th>مقدار</th><th>کاربرد</th></tr></thead><tbody>
+      <tr><td><code>--r-xs</code></td><td>۸</td><td>نشانه‌های کوچک و خانه‌های اسکلت بارگذاری</td></tr>
       <tr><td><code>--r-sm</code></td><td>۱۲</td><td>ورودی، ردیف و کنترل‌ها</td></tr>
       <tr><td><code>--r-md</code></td><td>۲۰</td><td>کارت، فهرست، آمار و هشدار</td></tr>
+      <tr><td><code>--r-lg</code></td><td>۲۴</td><td>برگه‌ی پایین و گفت‌وگو</td></tr>
       <tr><td><code>--r-full</code></td><td>۹۹۹</td><td>دکمه، چیپ، برچسب، آواتار و کلید</td></tr>
       <tr><td><code>--bw-hair / control / focus</code></td><td>۱ / ۱٫۵ / ۳</td><td>جداکننده / مرز کنترل / حلقه‌ی فوکوس</td></tr>
       <tr><td><code>--shadow-card / sheet / dialog</code></td><td>سه سطح</td><td>سایه‌ی ملایم برای کارت؛ سایه‌ی قوی‌تر برای لایه‌های شناور</td></tr>
@@ -244,9 +246,9 @@
 
   <section class="ds-sec" id="nav">
     <h2>منو و نوار بالا</h2>
-    <p class="lead">منوی اصلی نوار پایین با پنج بخش ثابت و برچسب دائمی است. نوار بالا عنوان، بازگشت با متن و دکمه‌ی کمک را دارد.</p>
+    <p class="lead">منوی اصلی نوار پایین با پنج بخش ثابت و برچسب دائمی است. پنج بخش اصلی سربرگ چسبان با عنوان و کمک دارند؛ زیرصفحه‌ها فقط بازگشت با متن و کمک. در رایانه منو به کنار راست می‌رود.</p>
     <div class="frame" style="height:300px">
-      <div class="appbar" style="position:absolute;inset-inline:0;top:0"><button class="back-btn"><i data-lucide="chevron-right" class="ic"></i>بازگشت</button><span class="appbar-title">جزئیات فرصت</span><button class="help-btn"><i data-lucide="circle-help" class="ic"></i>کمک</button></div>
+      <div class="appbar" style="position:absolute;inset-inline:0;top:0"><button class="back-btn"><i data-lucide="chevron-right" class="ic"></i>بازگشت</button><span style="flex:1"></span><button class="help-btn"><i data-lucide="circle-help" class="ic"></i>کمک</button></div>
       <nav class="tabbar" aria-label="منوی اصلی نمونه">
         <a class="tab" href="#nav" aria-current="page"><i data-lucide="sun" class="ic"></i>امروز</a>
         <a class="tab" href="#nav"><i data-lucide="hand-heart" class="ic"></i>فرصت‌ها<span class="dot-badge">۳</span></a>
@@ -313,8 +315,8 @@
         <div class="alert alert-info"><i data-lucide="shield-check" class="ic"></i><span><span class="alert-title">قرارهای امن</span>دیدارها در سرای محله یا مکان عمومی است. هیچ‌وقت پول یا رمز نخواهید داد.</span></div>
       </div>
       <div class="stack-3">
-        <div class="progress"><div class="split"><b>گام ۳ از ۶</b><span class="t-caption">حرفه و سابقه</span></div><div class="progress-bar"><i style="width:50%"></i></div></div>
-        <div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+        <div class="progress"><div class="split"><b>گام ۲ از ۵</b><span class="t-caption">حرفه و سابقه</span></div><div class="progress-bar"><i style="width:40%"></i></div></div>
+        <div class="steps"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
         <div class="static-toast"><div class="toast" role="status"><i data-lucide="circle-check" class="ic"></i>به برنامه‌ی شما اضافه شد<button class="btn btn-ghost">بازگرداندن</button></div></div>
       </div>
     </div>

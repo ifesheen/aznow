@@ -26,12 +26,12 @@
   const fresh = () => ({ user: null, draft: { title: "خانم", field: null, years: 20, goals: [], slots: {}, range: "district", district: 8, name: "" },
     onboarded: false, commits: [], circles: [], ideasJoined: [], myIdeas: [], myCircles: [], skills: [],
     impact: { hours: 0, people: 0, thanks: 0 }, settings: { scale: "base", contrast: false, sms: true, read: false },
-    companion: null, ui: { oppType: "all", near: false }, saved: [] });
+    companion: null, ui: { oppType: "all", near: false, time: false }, saved: [], done: [] });
   let S = fresh();
   try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(fresh(), JSON.parse(raw)); } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
   const loadDemo = () => {
-    S = fresh();
+    const keep = S.settings; S = fresh(); S.settings = keep;
     S.user = JSON.parse(JSON.stringify(D.defaultUser)); S.onboarded = true;
     S.commits = ["o6"]; S.circles = ["c2", "c3"]; S.ideasJoined = ["i2"];
     S.impact = { hours: 12, people: 5, thanks: 3 }; S.guest = true;
@@ -58,13 +58,39 @@
   const greet = () => { const h = new Date().getHours(); return h < 12 ? "صبح بخیر" : h < 17 ? "روز بخیر" : h < 21 ? "عصر بخیر" : "شب بخیر"; };
   const fieldOf = (id) => byId(D.fields, id) || D.fields[11];
 
+  /* ---------- matching: experience, free time, travel range, goals ---------- */
+  // opportunities with a fixed weekly slot get the date of its next occurrence
+  D.opportunities.forEach((o) => {
+    if (!o.slot) return;
+    const js = (D.days.indexOf(o.slot.split("-")[0]) + 6) % 7;
+    o.inDays = (js - new Date().getDay() + 7) % 7 || 7;
+  });
+  const atHome = (o) => o.distance === "تلفنی" || o.distance === "از خانه";
+  const km = (o) => parseFloat(toEn(o.distance).replace("٫", "."));
+  const hasTimes = (u) => Object.values(u.slots || {}).some(Boolean);
+  const fitsTime = (o, u) => !hasTimes(u) || !!o.flex || !!u.slots[o.slot];
+  const inRange = (o, u) => u.range === "city" || atHome(o) ||
+    (u.range === "hood" ? o.district === u.district && km(o) <= 1.5 : u.range === "district" && o.district === u.district);
+  const likes = (o, u) => ((u.goals || []).includes("paid") && o.type === "paid") || ((u.goals || []).includes("volunteer") && o.type !== "paid");
+  const score = (o, u) => (o.field === u.field ? 8 : 0) + (fitsTime(o, u) ? 4 : 0) + (inRange(o, u) ? 2 : 0) + (likes(o, u) ? 1 : 0);
+  const ranked = (u = U()) => [...D.opportunities].sort((x, y) => score(y, u) - score(x, u));
+  const open = (o) => !S.commits.includes(o.id) && !S.done.includes(o.id);
+  const why = (o, u) => {
+    const f = o.field === u.field, t = hasTimes(u) && fitsTime(o, u);
+    return f && t ? "جور با تجربه و وقت شما" : f ? `نزدیک به تجربه‌ی ${fieldOf(u.field).label}` : t ? "جور با وقت شما" : "برای آشنایی";
+  };
+
   /* ---------- UI pieces ---------- */
   const helpBtn = `<button class="help-btn" data-act="help" aria-haspopup="dialog">${icon("circle-help")}کمک</button>`;
-  const appbar = (title, back = true) => `<header class="appbar">${back ? `<button class="back-btn" data-act="back">${icon("chevron-right")}بازگشت</button>` : ""}<span class="appbar-title">${esc(title)}</span>${helpBtn}</header>`;
+  // sub screens: back + help only (the page heading is the one title)
+  const appbar = (_title, back = true) => `<header class="appbar">${back ? `<button class="back-btn" data-act="back">${icon("chevron-right")}بازگشت</button>` : ""}<span class="appbar-gap"></span>${helpBtn}</header>`;
+  // the five sections share one sticky header, so help never scrolls away
+  const topbar = (lead, extra = "") => `<header class="appbar topbar">${lead}<span class="appbar-gap"></span>${extra}${helpBtn}</header>`;
+  const heading = (t) => `<h1 class="topbar-title" tabindex="-1">${t}</h1>`;
   const TABS = [["home", "sun", "امروز"], ["opps", "hand-heart", "فرصت‌ها"], ["circles", "users", "حلقه‌ها"], ["ideas", "lightbulb", "ایده‌ها"], ["me", "user-round", "من"]];
-  const tabbar = (active) => `<nav class="tabbar" aria-label="منوی اصلی">${TABS.map(([r, ic, l]) => `<a class="tab" href="#/${r}" ${r === active ? 'aria-current="page"' : ""}>${icon(ic)}${l}${r === "opps" && newOpps() ? `<span class="dot-badge" aria-label="${fa(newOpps())} فرصت تازه">${fa(newOpps())}</span>` : ""}</a>`).join("")}</nav>`;
+  const tabbar = (active) => `<nav class="tabbar" aria-label="منوی اصلی"><span class="side-brand" aria-hidden="true">${mark("brand-mark")}${BR().name}</span>${TABS.map(([r, ic, l]) => `<a class="tab" href="#/${r}" ${r === active ? 'aria-current="page"' : ""}>${icon(ic)}${l}${r === "opps" && newOpps() ? `<span class="dot-badge" aria-label="${fa(newOpps())} فرصت تازه">${fa(newOpps())}</span>` : ""}</a>`).join("")}</nav>`;
   const offlineAlert = `<div class="alert alert-danger offline" role="status">${icon("wifi-off")}<span><span class="alert-title">اینترنت قطع است</span>آخرین اطلاعات را می‌بینید. کارهایتان ذخیره می‌شود و بعد فرستاده می‌شود.</span></div>`;
-  const newOpps = () => D.opportunities.filter((o) => !S.commits.includes(o.id) && o.field === U().field).length;
+  const newOpps = () => D.opportunities.filter((o) => open(o) && o.field === U().field).length;
 
   const typeTag = (t) => t === "paid" ? `<span class="tag tag-paid">${icon("wallet")}با حق‌الزحمه</span>`
     : t === "travel" ? `<span class="tag">${icon("bus")}هزینه‌ی رفت‌وآمد</span>`
@@ -72,7 +98,7 @@
   const verified = `<span class="tag tag-verified">${icon("badge-check")}تأییدشده</span>`;
   const oppCard = (o, feature = false) => `
     <article class="card ${feature ? "card-feature" : ""} opp">
-      ${feature ? `<span class="t-label t-accent">پیشنهاد امروز · نزدیک به تجربه‌ی ${esc(fieldOf(U().field).label)}</span>` : ""}
+      ${feature ? `<span class="t-label t-accent">پیشنهاد امروز · ${esc(why(o, U()))}</span>` : ""}
       <div class="opp-top">${typeTag(o.type)}<span class="tag tag-outline">${esc(o.commit)}</span></div>
       <h3 class="opp-title"><a href="#/opp/${o.id}" style="text-decoration:none">${esc(o.title)}</a></h3>
       <span class="opp-org">${esc(o.org)} · ${verified}</span>
@@ -80,8 +106,9 @@
         <span class="meta">${icon("calendar")}${dateLabel(o.inDays)}</span>
         <span class="meta">${icon("clock")}${esc(o.time)}</span>
         <span class="meta">${icon(o.distance === "تلفنی" ? "phone" : o.distance === "از خانه" ? "house" : "map-pin")}${esc(o.distance)}</span>
+        ${!feature && hasTimes(U()) && fitsTime(o, U()) ? `<span class="meta meta-fit">${icon("calendar-check")}با وقت شما جور است</span>` : ""}
       </div>
-      ${S.commits.includes(o.id) ? `<div class="alert alert-success" style="padding:10px 14px">${icon("circle-check")}<span>در برنامه‌ی شماست</span></div>`
+      ${S.done.includes(o.id) ? `<span class="tag tag-volunteer">${icon("check")}انجام دادید</span>` : S.commits.includes(o.id) ? `<div class="alert alert-success" style="padding:10px 14px">${icon("circle-check")}<span>در برنامه‌ی شماست</span></div>`
         : `<div class="cluster"><a class="btn ${feature ? "" : "btn-secondary"}" href="#/opp/${o.id}">${feature ? "ببینم و بگویم «من هستم»" : "جزئیات"}</a></div>`}
     </article>`;
 
@@ -101,7 +128,7 @@
     return items.sort((a, b) => a.off - b.off);
   };
   const agendaRow = (a) => `<a class="row" href="#/${a.kind === "opp" ? "opp" : "circle"}/${a.id}">
-      <span class="row-lead" style="flex-direction:column;line-height:1.1;font-weight:900">${a.off <= 1 ? `<span style="font-size:13px">${a.off ? "فردا" : "امروز"}</span>` : `<small style="font-size:12px;color:var(--c-text-2)">${dayName(a.off)}</small><span>${dayNum(a.off)}</span>`}</span>
+      <span class="row-lead row-date">${a.off <= 1 ? `<small>${a.off ? "فردا" : "امروز"}</small>` : `<small>${dayName(a.off)}</small><b>${dayNum(a.off)}</b>`}</span>
       <span><span class="row-title">${esc(a.title)}</span><span class="row-sub">${esc(a.time)} · ${esc(a.place)}</span></span>${icon("chevron-left")}</a>`;
 
   /* ---------- views ---------- */
@@ -130,7 +157,6 @@
 
   V.login = () => `${appbar("ورود")}
     <main class="screen no-tab" id="main">
-      <div class="steps" aria-hidden="true">${"<i class='on'></i>" + "<i></i>".repeat(5)}</div>
       <div class="stack-3"><h1 class="ob-q" tabindex="-1">شماره‌ی همراه‌تان چیست؟</h1><p class="ob-hint">یک کد ۵ رقمی برایتان پیامک می‌کنیم. رمز عبور لازم نیست.</p></div>
       <div class="alert alert-warning">${icon("info")}<span><span class="alert-title">نمونه‌ی نمایشی</span>چیزی فرستاده نمی‌شود. شماره‌ی واقعی وارد نکنید؛ مثلاً ۰۹۱۲۰۰۰۰۰۰۰ بنویسید.</span></div>
       <form class="field" id="f-phone" novalidate>
@@ -144,7 +170,6 @@
 
   V.otp = () => `${appbar("کد تأیید")}
     <main class="screen no-tab" id="main">
-      <div class="steps" aria-hidden="true">${"<i class='on'></i>".repeat(1) + "<i></i>".repeat(5)}</div>
       <div class="stack-3"><h1 class="ob-q" tabindex="-1">کد پیامک‌شده را وارد کنید</h1><p class="ob-hint">به شماره‌ی <span class="ltr">${esc(fa(S.draft.phone || ""))}</span> فرستادیم. اگر گوشی خودش کد را پیشنهاد داد، فقط تأیید کنید.</p></div>
       <div class="field"><label class="field-label" for="otp">کد ۵ رقمی</label>
         <input class="input input-ltr" id="otp" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="- - - - -" style="font-size:var(--fs-600);font-weight:900;text-align:center;min-height:var(--control-lg);letter-spacing:.5em">
@@ -158,7 +183,7 @@
 
   const obFrame = (step, q, hint, body, next = "ادامه", act = "ob-next") => `${appbar(`گام ${fa(step)} از ۵`)}
     <main class="screen no-tab" id="main">
-      <div class="steps" aria-hidden="true">${Array.from({ length: 6 }, (_, i) => `<i class="${i <= step ? "on" : ""}"></i>`).join("")}</div>
+      <div class="stack-2"><span class="t-caption">گام ${fa(step)} از ۵</span><div class="steps" aria-hidden="true">${Array.from({ length: 5 }, (_, i) => `<i class="${i < step ? "on" : ""}"></i>`).join("")}</div></div>
       <div class="stack-3"><h1 class="ob-q" tabindex="-1">${q}</h1>${hint ? `<p class="ob-hint">${hint}</p>` : ""}</div>
       ${body}
     </main>
@@ -179,7 +204,7 @@
       <div class="stack-2" role="group" aria-label="هدف‌ها">${D.goals.map((g) => `<button class="choice" role="checkbox" aria-checked="${S.draft.goals.includes(g.id)}" data-act="goal" data-v="${g.id}"><span class="choice-mark">${S.draft.goals.includes(g.id) ? icon("check") : ""}</span><span><span class="choice-title">${g.title}</span><span class="choice-desc">${g.desc}</span></span>${icon(g.icon, "ic ic-lg")}</button>`).join("")}</div>
       <span id="ob-err" class="field-error" hidden>${icon("circle-alert")}<span>دست‌کم یکی را انتخاب کنید.</span></span>`);
 
-  V.obTime = () => obFrame(4, "معمولاً کی وقت آزاد دارید؟", "تقریبی کافی است. فقط فرصت‌هایی را نشان می‌دهیم که با این زمان‌ها جور باشند.", `
+  V.obTime = () => obFrame(4, "معمولاً کی وقت آزاد دارید؟", "تقریبی کافی است. فرصت‌هایی که با این زمان‌ها جور باشند بالاتر می‌آیند.", `
       <div class="avail" role="group" aria-label="زمان آزاد"><span></span><span class="head">صبح</span><span class="head">عصر</span>
         ${D.days.map((d) => `<span class="lbl">${d}</span>${["صبح", "عصر"].map((p) => `<button class="slot" data-act="slot" data-v="${d}-${p}" aria-pressed="${!!S.draft.slots[`${d}-${p}`]}" aria-label="${d} ${p}">${S.draft.slots[`${d}-${p}`] ? icon("check") : ""}</button>`).join("")}`).join("")}
       </div>
@@ -191,6 +216,7 @@
     const u = S.draft;
     return `${appbar("گام ۵ از ۵")}
     <main class="screen no-tab" id="main">
+      <div class="stack-2"><span class="t-caption">گام ۵ از ۵</span><div class="steps" aria-hidden="true">${"<i class='on'></i>".repeat(5)}</div></div>
       <div class="done-hero"><div class="done-mark">${icon("check")}</div><h1 class="t-headline" tabindex="-1">${esc(address(u))}، خوش آمدید.</h1>
       <p class="t-body-lg t-2">پرونده‌ی شما آماده است. از همین امروز فرصت‌های نزدیک به تجربه‌تان را می‌بینید.</p></div>
       <div class="facts">
@@ -206,14 +232,14 @@
 
   V.home = () => {
     const u = U();
-    const feat = D.opportunities.find((o) => !S.commits.includes(o.id) && o.field === u.field) || D.opportunities.find((o) => !S.commits.includes(o.id));
+    const feat = ranked(u).find(open);
     const ag = agenda().slice(0, 3);
     const note = D.thanks[0];
     return `
-    <main class="screen" id="main">
-      <div class="home-top"><span class="brand">${mark("brand-mark")}${BR().name}</span><span class="cluster" style="gap:4px"><a class="icon-btn" href="#/notifications" aria-label="اعلان‌ها">${icon("bell")}</a>${helpBtn}</span></div>
+    ${topbar(`<span class="brand">${mark("brand-mark")}${BR().name}</span><span class="topbar-title wide-title" aria-hidden="true">امروز</span>`, `<a class="icon-btn" href="#/notifications" aria-label="اعلان‌ها">${icon("bell")}</a>`)}
+    <main class="screen home" id="main">
       ${offlineAlert}
-      ${S.guest ? `<div class="card guest"><span class="t-caption">این یک پرونده‌ی نمونه است.</span><button class="btn btn-sm" data-act="start-own">پرونده‌ی خودم</button></div>` : ""}
+      ${S.guest ? `<div class="guest"><span class="t-caption">پرونده‌ی نمونه</span><button class="btn btn-ghost btn-sm" data-act="start-own">ساختن پرونده‌ی خودم</button></div>` : ""}
       <div class="today-head"><span class="date">${fmt(new Date(), { weekday: "long", day: "numeric", month: "long" })} ${fmt(new Date(), { year: "numeric" })}</span><h1 class="t-headline" tabindex="-1">${greet()}،<br>${esc(address(u))}</h1></div>
       ${feat ? oppCard(feat, true) : ""}
       <section class="stack-3" aria-labelledby="ag-h"><div class="sec"><h2 id="ag-h">برنامه‌ی پیش رو</h2><a href="#/schedule">همه</a></div>
@@ -235,28 +261,41 @@
 
   V.opps = () => {
     const u = U();
-    let list = D.opportunities.filter((o) => S.ui.oppType === "all" || o.type === S.ui.oppType || (S.ui.oppType === "volunteer" && o.type === "travel"));
-    if (S.ui.near) list = list.filter((o) => o.district === u.district || o.distance === "تلفنی" || o.distance === "از خانه");
-    list.sort((a, b) => (b.field === u.field) - (a.field === u.field));
+    let list = ranked(u).filter((o) => S.ui.oppType === "all" || o.type === S.ui.oppType || (S.ui.oppType === "volunteer" && o.type === "travel"));
+    if (S.ui.time) list = list.filter((o) => fitsTime(o, u));
+    if (S.ui.near) list = list.filter((o) => inRange(o, u));
+    const chip = (act, on, ic, label) => `<button class="chip" aria-pressed="${!!on}" data-act="${act}">${icon(on ? "check" : ic)}${label}</button>`;
     return `
-    <main class="screen" id="main">
-      <div class="split"><h1 class="t-headline" tabindex="-1">فرصت‌ها</h1>${helpBtn}</div>
+    ${topbar(heading("فرصت‌ها"))}
+    <main class="screen cards" id="main">
       <div class="segmented" role="tablist" aria-label="نوع فرصت">${[["all", "همه"], ["volunteer", "داوطلبانه"], ["paid", "با حق‌الزحمه"]].map(([k, l]) => `<button role="tab" aria-selected="${S.ui.oppType === k}" data-act="otype" data-v="${k}">${l}</button>`).join("")}</div>
-      <div class="chips"><button class="chip" aria-pressed="${S.ui.near}" data-act="near">${icon(S.ui.near ? "check" : "map-pin")}نزدیک من یا تلفنی</button></div>
-      <p class="t-caption" aria-live="polite">${fa(list.length)} فرصت · مرتب‌شده بر اساس نزدیکی به تجربه‌ی شما</p>
+      <div class="chips">${chip("time", S.ui.time, "clock", "با وقت من")}${chip("near", S.ui.near, "map-pin", "در محدوده‌ی من")}${S.saved.length ? `<a class="chip" href="#/saved">${icon("bookmark")}ذخیره‌شده‌ها (${fa(S.saved.length)})</a>` : ""}</div>
+      <p class="t-caption" aria-live="polite">${fa(list.length)} فرصت · به ترتیب تجربه، وقت و محدوده‌ی شما</p>
       ${list.length ? list.map((o) => oppCard(o)).join("") : `<div class="empty">${icon("search-x")}<b class="t-title-sm">فرصتی با این انتخاب نیست</b><button class="btn btn-secondary" data-act="clear-filter">نشان دادن همه</button></div>`}
     </main>${tabbar("opps")}`;
   };
 
+  V.saved = () => {
+    const list = S.saved.map((id) => byId(D.opportunities, id)).filter(Boolean);
+    return `${appbar("ذخیره‌شده‌ها")}
+    <main class="screen plain cards" id="main"><h1 class="t-title" tabindex="-1">ذخیره‌شده‌ها</h1>
+      ${list.length ? list.map((o) => oppCard(o)).join("") : `<div class="empty">${icon("bookmark")}<b class="t-title-sm">چیزی ذخیره نکرده‌اید</b><span class="t-2">در صفحه‌ی هر فرصت، «ذخیره» را بزنید.</span><a class="btn" href="#/opps">دیدن فرصت‌ها</a></div>`}
+    </main>`;
+  };
+
   V.opp = (id) => {
     const o = byId(D.opportunities, id); if (!o) return V.notfound();
-    const mine = S.commits.includes(o.id);
+    const mine = S.commits.includes(o.id), finished = S.done.includes(o.id);
     return `${appbar("جزئیات فرصت")}
     <main class="screen no-tab" id="main">
       <div class="detail-hero"><div class="opp-top">${typeTag(o.type)}<span class="tag tag-outline">${esc(o.commit)}</span></div>
         <h1 class="t-title" tabindex="-1">${esc(o.title)}</h1>
         <div class="org-line"><span class="avatar">${esc(o.org[0])}</span><span><b>${esc(o.org)}</b><span class="t-caption" style="display:block">${esc(o.orgType)} · ${verified}</span></span></div>
         <button class="btn btn-ghost" data-act="read" style="justify-self:start">${icon("volume-2")}این صفحه را برایم بخوان</button></div>
+      ${mine ? `<div class="card stack-3"><b>این قرار در برنامه‌ی شماست</b>
+        <button class="btn btn-secondary btn-block" data-act="call-host" data-id="${o.id}">${icon("phone")}تماس با هماهنگ‌کننده</button>
+        <button class="btn btn-secondary btn-block" data-act="done-opp" data-id="${o.id}">${icon("check")}رفتم و انجام شد</button></div>` : ""}
+      ${finished ? `<div class="alert alert-success">${icon("circle-check")}<span>این کار را انجام داده‌اید. ممنون.</span></div>` : ""}
       <p class="t-body-lg">${esc(o.about)}</p>
       <section class="stack-3"><div class="sec"><h2>چه کاری می‌کنید</h2></div><ul class="todo">${o.todo.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></section>
       <section class="stack-3"><div class="sec"><h2>کی و کجا</h2></div>
@@ -272,8 +311,8 @@
       <div class="alert alert-info">${icon("shield-check")}<span><span class="alert-title">قرار امن</span>دیدار در مکان عمومی و آشناست. هیچ‌کس نباید از شما پول، رمز یا کد بخواهد. <a href="#/safety">بیشتر بدانید</a></span></div>
       <button class="btn btn-ghost" data-act="report" style="justify-self:start">${icon("flag")}گزارش یک مشکل</button>
     </main>
-    <div class="cta-bar two">${mine ? `<a class="btn btn-lg btn-strong" href="#/schedule">${icon("calendar-check")}در برنامه‌ی شماست</a><button class="btn btn-lg btn-danger" data-act="cancel" data-id="${o.id}">نمی‌توانم بیایم</button>`
-      : `<a class="btn btn-lg" href="#/opp/${o.id}/confirm">من هستم</a><button class="btn btn-lg btn-secondary bookmark" data-act="save" aria-pressed="${S.saved.includes(o.id)}" aria-label="ذخیره برای بعد">${icon("bookmark")}</button>`}</div>`;
+    <div class="cta-bar ${finished ? "" : "two"}">${finished ? `<a class="btn btn-lg btn-block" href="#/home">بازگشت به امروز</a>` : mine ? `<a class="btn btn-lg btn-strong" href="#/schedule">${icon("calendar-check")}برنامه‌ی من</a><button class="btn btn-lg btn-danger" data-act="cancel" data-id="${o.id}">نمی‌توانم بیایم</button>`
+      : `<a class="btn btn-lg" href="#/opp/${o.id}/confirm">من هستم</a><button class="btn btn-lg btn-secondary bookmark" data-act="save" aria-pressed="${S.saved.includes(o.id)}">${icon("bookmark")}ذخیره</button>`}</div>`;
   };
 
   V.confirm = (id) => {
@@ -301,6 +340,8 @@
         <h1 class="t-headline" tabindex="-1">ممنون، ${esc(address())}.</h1>
         <p class="t-body-lg">به ${esc(o.org)} خبر دادیم که می‌آیید. ${esc(dateLabel(o.inDays))}، ${esc(o.time)}.</p></div>
       <div class="alert alert-success">${icon("calendar-check")}<span><span class="alert-title">به برنامه‌ی شما اضافه شد</span>${S.settings.sms ? "یک روز و دو ساعت قبل پیامک یادآوری می‌فرستیم." : "یادآوری پیامکی خاموش است."}</span></div>
+      ${S.companion?.seeSchedule ? `<p class="t-2">${esc(S.companion.name)} هم این قرار را در برنامه‌ی شما می‌بیند.</p>` : ""}
+      <button class="btn btn-secondary btn-block" data-act="call-host" data-id="${o.id}">${icon("phone")}تماس با هماهنگ‌کننده</button>
       <button class="btn btn-secondary btn-block" data-act="share">${icon("send")}خبر دادن به خانواده</button>
     </main>
     <div class="cta-bar"><a class="btn btn-lg btn-block" href="#/home">بازگشت به امروز</a></div>`;
@@ -311,8 +352,8 @@
     const others = allCircles().filter((c) => !S.circles.includes(c.id));
     const row = (c) => `<a class="row" href="#/circle/${c.id}"><span class="row-lead">${icon(c.icon)}</span><span><span class="row-title">${esc(c.title)}</span><span class="row-sub">${esc(c.when)} · ${fa(c.members)} عضو</span></span>${icon("chevron-left")}</a>`;
     return `
-    <main class="screen" id="main">
-      <div class="split"><h1 class="t-headline" tabindex="-1">حلقه‌ها</h1>${helpBtn}</div>
+    ${topbar(heading("حلقه‌ها"))}
+    <main class="screen pair" id="main">
       <p class="t-2">گروه‌های کوچک محله که منظم دور هم جمع می‌شوند. هر کس می‌تواند حلقه بسازد.</p>
       <section class="stack-3"><div class="sec"><h2>حلقه‌های من</h2></div>${mine.length ? `<div class="list">${mine.map(row).join("")}</div>` : `<p class="t-2">هنوز عضو حلقه‌ای نیستید.</p>`}</section>
       <section class="stack-3"><div class="sec"><h2>در نزدیکی شما</h2></div><div class="list">${others.map(row).join("")}</div></section>
@@ -352,8 +393,8 @@
       ${S.ideasJoined.includes(i.id) ? `<span class="tag tag-volunteer">${icon("check")}شما هم هستید</span>` : `<a class="btn btn-secondary" href="#/idea/${i.id}">ببینم</a>`}</article>`; };
 
   V.ideas = () => `
-    <main class="screen" id="main">
-      <div class="split"><h1 class="t-headline" tabindex="-1">ایده‌های محله</h1>${helpBtn}</div>
+    ${topbar(heading("ایده‌ها"))}
+    <main class="screen cards" id="main">
       <p class="t-2">پیشکسوتان مشکلی را در محله می‌بینند، راهی پیشنهاد می‌کنند و دیگران می‌گویند «من هم هستم». وقتی تعداد کافی شد، هماهنگ‌کننده‌ی محله کمک می‌کند ایده اجرا شود.</p>
       <a class="btn btn-block" href="#/idea-new">${icon("lightbulb")}ایده‌ام را بگویم</a>
       ${allIdeas().map(ideaCard).join("")}
@@ -387,15 +428,16 @@
   V.me = () => {
     const u = U(), f = fieldOf(u.field);
     return `
-    <main class="screen" id="main">
-      <div class="split"><span class="t-label t-2">پرونده‌ی من</span>${helpBtn}</div>
-      <div class="profile-head"><span class="avatar avatar-lg avatar-brand">${esc((u.name || "؟").trim()[0])}</span><div><h1 class="t-title" tabindex="-1">${esc(address(u))}</h1><span class="t-2">${esc(f.label)} · ${fa(u.years)} سال تجربه · منطقه‌ی ${fa(u.district)}</span></div></div>
+    ${topbar(heading("من"))}
+    <main class="screen pair me" id="main">
+      <div class="profile-head"><span class="avatar avatar-lg avatar-brand">${esc((u.name || "؟").trim()[0])}</span><div><h2 class="t-title">${esc(address(u))}</h2><span class="t-2">${esc(f.label)} · ${fa(u.years)} سال تجربه · منطقه‌ی ${fa(u.district)}</span></div></div>
       <div class="stats"><div class="stat"><b>${fa(S.impact.hours)}</b><span>ساعت</span></div><div class="stat"><b>${fa(S.impact.people)}</b><span>نفر</span></div><div class="stat"><b>${fa(S.impact.thanks)}</b><span>تشکر</span></div></div>
       <section class="stack-3"><div class="sec"><h2>کارت‌های توانمندی</h2><a href="#/offer">افزودن</a></div>
         ${S.skills.length ? S.skills.map((k) => `<div class="skill-card"><span class="t-caption">${esc(k.format)}</span><b class="t-title-sm">${esc(k.title)}</b><p style="font-size:var(--fs-100);line-height:1.8">${esc(k.text)}</p></div>`).join("")
           : `<div class="empty">${icon("mic")}<b class="t-title-sm">هنوز کارتی نساخته‌اید</b><span class="t-2">با صدا بگویید چه کاری خوب بلدید.</span><a class="btn" href="#/offer">ساختن کارت</a></div>`}</section>
       <div class="list">
         <a class="row" href="#/schedule"><span class="row-lead">${icon("calendar-days")}</span><span><span class="row-title">برنامه‌ی من</span><span class="row-sub">${fa(agenda().length)} قرار پیش رو</span></span>${icon("chevron-left")}</a>
+        <a class="row" href="#/saved"><span class="row-lead">${icon("bookmark")}</span><span><span class="row-title">ذخیره‌شده‌ها</span><span class="row-sub">${fa(S.saved.length)} فرصت</span></span>${icon("chevron-left")}</a>
         <a class="row" href="#/thanks"><span class="row-lead">${icon("mail-open")}</span><span><span class="row-title">نامه‌های تشکر</span><span class="row-sub">${fa(S.impact.thanks)} نامه</span></span>${icon("chevron-left")}</a>
         <a class="row" href="#/companion"><span class="row-lead">${icon("shield-check")}</span><span><span class="row-title">همراه مورد اعتماد</span><span class="row-sub">${S.companion ? esc(S.companion.name) : "هنوز تعیین نشده"}</span></span>${icon("chevron-left")}</a>
         <a class="row" href="#/settings"><span class="row-lead">${icon("settings")}</span><span><span class="row-title">تنظیمات</span><span class="row-sub">اندازه‌ی نوشته، کنتراست، یادآوری</span></span>${icon("chevron-left")}</a>
@@ -417,12 +459,14 @@
 
   V.schedule = () => {
     const ag = agenda();
+    const shown = selDay === null ? ag : ag.filter((x) => x.off === selDay);
     return `${appbar("برنامه‌ی من")}
     <main class="screen no-tab" id="main">
-      <h1 class="t-title" tabindex="-1">هفت روز پیش رو</h1>
-      <div class="days">${Array.from({ length: 7 }, (_, k) => `<span class="day ${ag.some((a) => a.off === k) ? "has" : ""}" ${k === 0 ? 'aria-pressed="true"' : ""}><small>${dayName(k)}</small><b>${dayNum(k)}</b></span>`).join("")}</div>
-      ${ag.length ? `<div class="list">${ag.map(agendaRow).join("")}</div>` : `<div class="empty">${icon("calendar-plus")}<b class="t-title-sm">برنامه‌ای ندارید</b><a class="btn" href="#/opps">دیدن فرصت‌ها</a></div>`}
-      <p class="t-caption">برای «نمی‌توانم بیایم»، قرار را باز کنید.</p>
+      <h1 class="t-title" tabindex="-1">برنامه‌ی من</h1>
+      <div class="days" role="group" aria-label="هفت روز پیش رو">${Array.from({ length: 7 }, (_, k) => `<button class="day ${ag.some((x) => x.off === k) ? "has" : ""}" data-act="day" data-v="${k}" aria-pressed="${selDay === k}" aria-label="${dateLabel(k)}${ag.some((x) => x.off === k) ? "، قرار دارید" : ""}"><small aria-hidden="true">${fmt(day(k), { weekday: "narrow" })}</small><b aria-hidden="true">${dayNum(k)}</b></button>`).join("")}</div>
+      <p class="t-caption" aria-live="polite">${selDay === null ? "همه‌ی هفته · برای دیدن یک روز، آن را لمس کنید" : `${dateLabel(selDay)} · لمس دوباره، همه‌ی هفته`}</p>
+      ${shown.length ? `<div class="list">${shown.map(agendaRow).join("")}</div>` : `<div class="empty">${icon("calendar-plus")}<b class="t-title-sm">${selDay === null ? "برنامه‌ای ندارید" : "در این روز قراری ندارید"}</b><a class="btn btn-secondary" href="#/opps">دیدن فرصت‌ها</a></div>`}
+      ${S.companion?.seeSchedule ? `<p class="t-caption">${esc(S.companion.name)} هم این برنامه را می‌بیند.</p>` : ""}
     </main>
     <div class="cta-bar"><a class="btn btn-lg btn-secondary btn-block" href="#/opps">${icon("plus")}افزودن فرصت</a></div>`;
   };
@@ -453,7 +497,7 @@
       <div class="list"><a class="row" href="#/companion"><span class="row-lead">${icon("shield-check")}</span><span><span class="row-title">همراه مورد اعتماد</span><span class="row-sub">${S.companion ? esc(S.companion.name) : "تعیین نشده"}</span></span>${icon("chevron-left")}</a>
         <a class="row" href="#/safety"><span class="row-lead">${icon("lock")}</span><span><span class="row-title">حریم خصوصی</span><span class="row-sub">شماره‌ی شما به هیچ سازمانی داده نمی‌شود</span></span>${icon("chevron-left")}</a></div>
       <button class="btn btn-danger btn-block" data-act="reset">خروج و پاک کردن اطلاعات این گوشی</button>
-      <p class="demo-note">نسخه‌ی نمونه‌ی ۱٫۰ · پروژه‌ی پایان‌نامه</p>
+      <p class="demo-note">نسخه‌ی نمونه · پروژه‌ی پایان‌نامه</p>
     </main>`;
 
   V.companion = () => `${appbar("همراه مورد اعتماد")}
@@ -487,7 +531,9 @@
 
   /* ---------- router ---------- */
   const routes = [
-    [/^$|^welcome$/, () => (S.onboarded ? (location.replace("#/home"), "") : V.welcome())],
+    [/^$/, () => (S.onboarded ? (location.replace("#/home"), "") : V.welcome())],
+    [/^welcome$/, () => (S.onboarded && !S.guest ? (location.replace("#/home"), "") : V.welcome())],
+    [/^saved$/, V.saved],
     [/^login$/, V.login], [/^otp$/, V.otp], [/^ob\/name$/, V.obName], [/^ob\/field$/, V.obField], [/^ob\/goal$/, V.obGoal], [/^ob\/time$/, V.obTime], [/^ob\/done$/, V.obDone],
     [/^home$/, V.home], [/^opps$/, V.opps], [/^opp\/(\w+)$/, V.opp], [/^opp\/(\w+)\/confirm$/, V.confirm], [/^opp\/(\w+)\/done$/, V.committed],
     [/^circles$/, V.circles], [/^circle\/([\w-]+)$/, V.circle], [/^circle-new$/, V.circleNew],
@@ -495,21 +541,39 @@
     [/^me$/, V.me], [/^offer$/, V.offer], [/^schedule$/, V.schedule], [/^thanks$/, V.thanks], [/^notifications$/, V.notifications],
     [/^settings$/, V.settings], [/^companion$/, V.companion], [/^safety$/, V.safety],
   ];
-  const guarded = /^(home|opps|opp|circles|circle|ideas|idea|me|offer|schedule|thanks|notifications|settings|companion)/;
-  let lastPath = null;
+  const guarded = /^(home|saved|opps|opp|circles|circle|ideas|idea|me|offer|schedule|thanks|notifications|settings|companion)/;
+  let lastPath = null, selDay = null;
   function render() {
     const path = location.hash.replace(/^#\/?/, "");
     if (!S.onboarded && guarded.test(path)) { location.replace("#/welcome"); return; }
     let html = null;
     for (const [re, fn] of routes) { const m = path.match(re); if (m) { html = fn(m[1]); break; } }
     if (html === "") return;
+    const same = path === lastPath;
+    if (!same) { selDay = null; closeOverlay(); }
+    const had = same && $app.contains(document.activeElement) ? document.activeElement : null;
+    const again = had && (had.id ? `#${had.id}` : had.dataset.act ? `[data-act="${had.dataset.act}"]${had.dataset.v !== undefined ? `[data-v="${had.dataset.v}"]` : ""}` : null);
     $app.innerHTML = `<div class="shell">${html ?? V.notfound()}</div>`;
+    // wide screens keep the side menu on inner pages too
+    if (S.onboarded && !/^($|welcome|login|otp|ob\/)/.test(path) && !$app.querySelector(".tabbar")) {
+      const sec = /^(opp|saved)/.test(path) ? "opps" : /^circle/.test(path) ? "circles" : /^idea/.test(path) ? "ideas" : /^(notifications|schedule)/.test(path) ? "home" : "me";
+      $app.firstElementChild.insertAdjacentHTML("beforeend", tabbar(sec).replace('class="tabbar"', 'class="tabbar wide-only"'));
+    }
+    const main = $app.querySelector("main");
+    if (S.settings.read && main && !main.querySelector('[data-act="read"]')) main.insertAdjacentHTML("afterbegin", `<button class="btn btn-ghost btn-sm read-btn" data-act="read">${icon("volume-2")}این صفحه را برایم بخوان</button>`);
     try { window.lucide && lucide.createIcons(); } catch (e) {}
     if (path !== lastPath) { window.scrollTo(0, 0); const h = $app.querySelector("h1"); h && h.focus({ preventScroll: true }); const tt = h ? h.innerText.replace(/\s+/g, " ").trim() : BR().name; document.title = tt === BR().name ? tt : `${tt} · ${BR().name}`; }
     window.Motion?.enter($app, path, path !== lastPath);
+    if (again) $app.querySelector(again)?.focus({ preventScroll: true });
     lastPath = path;
   }
-  window.addEventListener("hashchange", render);
+  // number each history entry so "back" never leaves the app
+  let depth = 0;
+  if (history.state?.n === undefined) history.replaceState({ n: 0 }, ""); else depth = history.state.n;
+  window.addEventListener("hashchange", () => {
+    if (history.state?.n === undefined) history.replaceState({ n: ++depth }, ""); else depth = history.state.n;
+    render();
+  });
   const go = (p) => { location.hash = "#/" + p; };
 
   /* ---------- toast / help / dialog ---------- */
@@ -527,10 +591,10 @@
     const prev = document.activeElement;
     const w = document.createElement("div"); w.id = "ovl";
     w.innerHTML = `<div class="scrim" data-act="close"></div><div class="${cls}" role="dialog" aria-modal="true" aria-label="${label}" tabindex="-1">${cls === "sheet" ? '<div class="sheet-grip"></div>' : ""}${inner}</div>`;
-    w._prev = prev; document.body.appendChild(w); try { lucide.createIcons(); } catch (e) {}
+    w._prev = prev; document.body.appendChild(w); $app.inert = true; try { lucide.createIcons(); } catch (e) {}
     w.querySelector('[role="dialog"]').focus();
   }
-  function closeOverlay() { const w = document.getElementById("ovl"); if (w) { const p = w._prev; w.id = ""; w.classList.add("closing"); setTimeout(() => w.remove(), 220); p && p.focus && p.focus(); } }
+  function closeOverlay() { const w = document.getElementById("ovl"); if (w) { const p = w._prev; w.id = ""; w.classList.add("closing"); $app.inert = false; setTimeout(() => w.remove(), 220); p && p.focus && p.focus(); } }
   function openHelp() {
     overlay(`<div class="stack"><h2 class="t-title">چطور کمکتان کنیم؟</h2>
       <button class="btn btn-lg btn-block" data-act="demo-call">${icon("phone")}تماس با پشتیبان</button>
@@ -551,9 +615,17 @@
   let recTimer = null, recSec = 0, fmtChoice = "حضوری در محله";
   const showErr = (id, show) => { const e = document.getElementById(id); if (e) e.hidden = !show; };
   const actions = {
-    back: () => history.length > 1 ? history.back() : go("home"),
+    back: () => (history.state?.n > 0 ? history.back() : go("home")),
     help: openHelp, close: closeOverlay, read: () => { closeOverlay(); speak(); },
-    "msg-companion": () => { closeOverlay(); S.companion ? toast(`پیام کمک برای ${S.companion.name} فرستاده شد`) : go("companion"); },
+    "msg-companion": () => { closeOverlay(); if (!S.companion) return go("companion");
+      toast(S.companion.help === false ? "پیام به همراه خاموش است. از «همراه مورد اعتماد» روشنش کنید" : `نمونه‌ی نمایشی: در نسخه‌ی واقعی پیام کمک برای ${S.companion.name} می‌رود`); },
+    "call-host": (el) => { const o = byId(D.opportunities, el.dataset.id); toast(`نمونه‌ی نمایشی: در نسخه‌ی واقعی با ${o.contact} تماس می‌گیرید`); },
+    "done-opp": (el) => {
+      const o = byId(D.opportunities, el.dataset.id), before = { ...S.impact };
+      S.commits = S.commits.filter((x) => x !== o.id); S.done.push(o.id); S.impact.hours += o.hours; S.impact.people += 1; save(); render();
+      toast(`${fa(o.hours)} ساعت به اثر شما اضافه شد`, () => { S.done = S.done.filter((x) => x !== o.id); S.commits.push(o.id); S.impact = before; save(); render(); });
+    },
+    day: (el) => { const k = Number(el.dataset.v); selDay = selDay === k ? null : k; render(); },
     "demo-call": () => toast("این نمونه‌ی نمایشی است و تماسی برقرار نمی‌شود"),
     demo: () => { loadDemo(); go("home"); },
     scale: (el) => { S.settings.scale = el.dataset.v; save(); applySettings(); render(); },
@@ -567,7 +639,7 @@
       if (!ok) return inp.focus();
       S.draft.phone = v; save(); go("otp");
     },
-    "call-code": () => toast("چند ثانیه‌ی دیگر یک تماس خودکار کد را برایتان می‌خواند"),
+    "call-code": () => toast("نمونه‌ی نمایشی: در نسخه‌ی واقعی یک تماس خودکار کد را می‌خواند"),
     verify: () => { const v = toEn(document.getElementById("otp").value).replace(/\D/g, ""); const ok = v.length === 5; showErr("otp-err", !ok); if (ok) go("ob/name"); else document.getElementById("otp").focus(); },
     title: (el) => { S.draft.title = el.dataset.v; save(); render(); },
     field: (el) => { S.draft.field = el.dataset.v; save(); render(); },
@@ -582,13 +654,14 @@
       if (s === 3) { if (!S.draft.goals.length) return showErr("ob-err", true); go("ob/time"); }
       if (s === 4) { S.draft.district = Number(document.getElementById("dist").value); save(); go("ob/done"); }
     },
-    finish: () => { S.user = { ...S.draft }; S.onboarded = true; if (S.guest) { S.guest = false; S.commits = []; S.circles = []; S.ideasJoined = []; S.skills = []; S.impact = { hours: 0, people: 0, thanks: 0 }; } save(); go("home"); },
-    "start-own": () => { S.draft = fresh().draft; save(); go("login"); },
+    finish: () => { S.user = { ...S.draft }; S.onboarded = true; if (S.guest) { S.guest = false; S.commits = []; S.circles = []; S.ideasJoined = []; S.skills = []; S.saved = []; S.done = []; S.companion = null; S.impact = { hours: 0, people: 0, thanks: 0 }; } save(); go("home"); },
+    "start-own": () => { S.draft = fresh().draft; save(); go("welcome"); },
     otype: (el) => { S.ui.oppType = el.dataset.v; save(); render(); },
     near: () => { S.ui.near = !S.ui.near; save(); render(); },
-    "clear-filter": () => { S.ui = { oppType: "all", near: false }; save(); render(); },
+    time: () => { S.ui.time = !S.ui.time; save(); render(); },
+    "clear-filter": () => { S.ui = { oppType: "all", near: false, time: false }; save(); render(); },
     save: (el) => { const id = location.hash.split("/")[2]; const on = !S.saved.includes(id); S.saved = on ? S.saved.concat(id) : S.saved.filter((x) => x !== id); save(); el.setAttribute("aria-pressed", String(on)); window.Motion?.pop(el); toast(on ? "برای بعد ذخیره شد" : "از ذخیره‌ها برداشته شد"); },
-    report: () => toast("گزارش شما به هماهنگ‌کننده‌ی محله رسید. امروز تماس می‌گیرند."),
+    report: () => toast("نمونه‌ی نمایشی: در نسخه‌ی واقعی گزارش به هماهنگ‌کننده‌ی محله می‌رسد"),
     commit: (el) => { const id = el.dataset.id; if (el.classList.contains("is-loading")) return; el.classList.add("is-loading"); el.setAttribute("aria-busy", "true");
       setTimeout(() => { if (!S.commits.includes(id)) S.commits.push(id); save(); try { navigator.vibrate?.(12); } catch (e) {} go(`opp/${id}/done`); }, window.Motion?.reduce() ? 0 : 650); },
     cancel: (el) => {
