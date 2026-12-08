@@ -43,6 +43,8 @@
 
   const applySettings = () => {
     const r = document.documentElement;
+    r.dataset.scale = S.settings.scale === "base" ? "" : S.settings.scale;
+    if (S.settings.contrast) r.dataset.contrast = "high"; else delete r.dataset.contrast;
   };
   applySettings();
 
