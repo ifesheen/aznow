@@ -23,10 +23,10 @@
   const mark = (cls = "mark") => `<svg class="${cls}" viewBox="0 0 48 48" aria-hidden="true">${BR().mark}</svg>`;
 
   /* ---------- state ---------- */
-  const fresh = () => ({ user: null, draft: { title: "خانم", field: null, years: 20, goals: [], slots: {}, range: "district", district: 8, name: "" },
+  const fresh = () => ({ user: null, draft: { title: "خانم", field: null, years: 20, goals: [], formats: [], role: "", abilities: "", slots: {}, range: "district", district: 8, name: "" },
     onboarded: false, commits: [], circles: [], ideasJoined: [], myIdeas: [], myCircles: [], skills: [],
     impact: { hours: 0, people: 0, thanks: 0 }, settings: { scale: "base", contrast: false, sms: true, read: false },
-    companion: null, ui: { oppType: "all", near: false, time: false }, saved: [], done: [] });
+    companion: null, ui: { oppType: "all", mode: "all", near: false, time: false }, saved: [], done: [] });
   let S = fresh();
   try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(fresh(), JSON.parse(raw)); } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
@@ -40,6 +40,11 @@
     save();
   };
   if (!S.onboarded && !/[?&]fresh/.test(location.search)) loadDemo(); // open straight into the app; own profile is optional
+
+  // profiles saved before professional participation was added
+  if (S.user && !S.user.formats) Object.assign(S.user, S.guest ? { formats: D.defaultUser.formats.slice(), role: D.defaultUser.role, abilities: D.defaultUser.abilities } : { formats: [], role: "", abilities: "" });
+  S.draft.formats ||= [];
+  S.ui.mode ||= "all";
 
   const applySettings = () => {
     const r = document.documentElement;
@@ -58,7 +63,7 @@
   const greet = () => { const h = new Date().getHours(); return h < 12 ? "صبح بخیر" : h < 17 ? "روز بخیر" : h < 21 ? "عصر بخیر" : "شب بخیر"; };
   const fieldOf = (id) => byId(D.fields, id) || D.fields[11];
 
-  /* ---------- matching: experience, free time, travel range, goals ---------- */
+  /* ---------- matching: experience, free time, travel range, format, goals ---------- */
   // opportunities with a fixed weekly slot get the date of its next occurrence
   D.opportunities.forEach((o) => {
     if (!o.slot) return;
@@ -72,12 +77,13 @@
   const inRange = (o, u) => u.range === "city" || atHome(o) ||
     (u.range === "hood" ? o.district === u.district && km(o) <= 1.5 : u.range === "district" && o.district === u.district);
   const likes = (o, u) => ((u.goals || []).includes("paid") && o.type === "paid") || ((u.goals || []).includes("volunteer") && o.type !== "paid");
-  const score = (o, u) => (o.field === u.field ? 8 : 0) + (fitsTime(o, u) ? 4 : 0) + (inRange(o, u) ? 2 : 0) + (likes(o, u) ? 1 : 0);
+  const fitsFormat = (o, u) => (u.formats || []).includes(o.mode);
+  const score = (o, u) => (o.field === u.field ? 8 : 0) + (fitsTime(o, u) ? 4 : 0) + (inRange(o, u) ? 2 : 0) + (fitsFormat(o, u) ? 2 : 0) + (likes(o, u) ? 1 : 0);
   const ranked = (u = U()) => [...D.opportunities].sort((x, y) => score(y, u) - score(x, u));
   const open = (o) => !S.commits.includes(o.id) && !S.done.includes(o.id);
   const why = (o, u) => {
     const f = o.field === u.field, t = hasTimes(u) && fitsTime(o, u);
-    return f && t ? "جور با تجربه و وقت شما" : f ? `نزدیک به تجربه‌ی ${fieldOf(u.field).label}` : t ? "جور با وقت شما" : "برای آشنایی";
+    return f && t ? "جور با تجربه و وقت شما" : f ? `نزدیک به تجربه‌ی ${fieldOf(u.field).label}` : t ? "جور با وقت شما" : fitsFormat(o, u) ? "به شکلی که دوست دارید" : "برای آشنایی";
   };
 
   /* ---------- UI pieces ---------- */
@@ -95,11 +101,14 @@
   const typeTag = (t) => t === "paid" ? `<span class="tag tag-paid">${icon("wallet")}با حق‌الزحمه</span>`
     : t === "travel" ? `<span class="tag">${icon("bus")}هزینه‌ی رفت‌وآمد</span>`
     : `<span class="tag tag-volunteer">${icon("heart-handshake")}داوطلبانه</span>`;
+  const modeTag = (o) => { const m = byId(D.formats, o.mode); return m ? `<span class="tag tag-mode">${icon(m.icon)}${m.label}</span>` : ""; };
+  const formatNames = (u) => (u.formats || []).map((f) => byId(D.formats, f)?.label).filter(Boolean).join("، ");
+  const formatChips = (list, act) => `<div class="chips" role="group" aria-label="قالب‌های همکاری">${D.formats.map((f) => `<button class="chip" role="checkbox" aria-checked="${list.includes(f.id)}" data-act="${act}" data-v="${f.id}">${icon(f.icon)}${f.label}</button>`).join("")}</div>`;
   const verified = `<span class="tag tag-verified">${icon("badge-check")}تأییدشده</span>`;
   const oppCard = (o, feature = false) => `
     <article class="card ${feature ? "card-feature" : ""} opp">
       ${feature ? `<span class="t-label t-accent">پیشنهاد امروز · ${esc(why(o, U()))}</span>` : ""}
-      <div class="opp-top">${typeTag(o.type)}<span class="tag tag-outline">${esc(o.commit)}</span></div>
+      <div class="opp-top">${modeTag(o)}${typeTag(o.type)}<span class="tag tag-outline">${esc(o.commit)}</span></div>
       <h3 class="opp-title"><a href="#/opp/${o.id}" style="text-decoration:none">${esc(o.title)}</a></h3>
       <span class="opp-org">${esc(o.org)} · ${verified}</span>
       <div class="meta-row">
@@ -140,7 +149,7 @@
         ${mark()}
         <h1 class="word" tabindex="-1">${BR().name}</h1>
         <p class="tagline">${BR().tag}</p>
-        <p class="t-body-lg t-2">برای پیشکسوتان تهران: فرصت‌های کوتاه برای کمک، مشاوره، کار پاره‌وقت و دوستی در محله‌ی خودتان.</p>
+        <p class="t-body-lg t-2">برای پیشکسوتان تهران: تجربه‌ی کاری‌تان را در مشاوره، راهبری، آموزش و پروژه‌های کوتاه به کار بگیرید، نزدیک خانه.</p>
       </div>
       <div class="stack">
         <div class="stack-2">
@@ -202,6 +211,7 @@
 
   V.obGoal = () => obFrame(3, `از «${BR().name}» چه می‌خواهید؟`, "هر چند تا که دوست دارید انتخاب کنید.", `
       <div class="stack-2" role="group" aria-label="هدف‌ها">${D.goals.map((g) => `<button class="choice" role="checkbox" aria-checked="${S.draft.goals.includes(g.id)}" data-act="goal" data-v="${g.id}"><span class="choice-mark">${S.draft.goals.includes(g.id) ? icon("check") : ""}</span><span><span class="choice-title">${g.title}</span><span class="choice-desc">${g.desc}</span></span>${icon(g.icon, "ic ic-lg")}</button>`).join("")}</div>
+      <div class="stack-2"><b>تجربه‌تان را به چه شکلی در اختیار بگذارید؟</b><span class="t-caption">هر چند تا که می‌خواهید. بعداً هم می‌شود عوضش کرد.</span>${formatChips(S.draft.formats, "ob-format")}</div>
       <span id="ob-err" class="field-error" hidden>${icon("circle-alert")}<span>دست‌کم یکی را انتخاب کنید.</span></span>`);
 
   V.obTime = () => obFrame(4, "معمولاً کی وقت آزاد دارید؟", "تقریبی کافی است. فرصت‌هایی که با این زمان‌ها جور باشند بالاتر می‌آیند.", `
@@ -222,6 +232,7 @@
       <div class="facts">
         <div class="fact">${icon(fieldOf(u.field).icon)}<span><b>تجربه</b>${esc(fieldOf(u.field).label)} · ${fa(u.years)} سال</span></div>
         <div class="fact">${icon("target")}<span><b>هدف</b>${u.goals.map((g) => byId(D.goals, g).title).join("، ") || "—"}</span></div>
+        <div class="fact">${icon("route")}<span><b>قالب همکاری</b>${formatNames(u) || "همه‌ی قالب‌ها"}</span></div>
         <div class="fact">${icon("calendar-days")}<span><b>زمان آزاد</b>${Object.keys(u.slots).filter((k) => u.slots[k]).map((k) => k.replace("-", " ")).join("، ") || "هنوز تعیین نشده"}</span></div>
         <div class="fact">${icon("map-pin")}<span><b>محدوده</b>${byId(D.ranges, u.range).label} · منطقه‌ی ${fa(u.district)}</span></div>
       </div>
@@ -262,6 +273,7 @@
   V.opps = () => {
     const u = U();
     let list = ranked(u).filter((o) => S.ui.oppType === "all" || o.type === S.ui.oppType || (S.ui.oppType === "volunteer" && o.type === "travel"));
+    if (S.ui.mode !== "all") list = list.filter((o) => o.mode === S.ui.mode);
     if (S.ui.time) list = list.filter((o) => fitsTime(o, u));
     if (S.ui.near) list = list.filter((o) => inRange(o, u));
     const chip = (act, on, ic, label) => `<button class="chip" aria-pressed="${!!on}" data-act="${act}">${icon(on ? "check" : ic)}${label}</button>`;
@@ -269,6 +281,7 @@
     ${topbar(heading("فرصت‌ها"))}
     <main class="screen cards" id="main">
       <div class="segmented" role="tablist" aria-label="نوع فرصت">${[["all", "همه"], ["volunteer", "داوطلبانه"], ["paid", "با حق‌الزحمه"]].map(([k, l]) => `<button role="tab" aria-selected="${S.ui.oppType === k}" data-act="otype" data-v="${k}">${l}</button>`).join("")}</div>
+      <select class="select" id="mode-filter" aria-label="قالب همکاری"><option value="all">همه‌ی قالب‌های همکاری</option>${D.formats.map((f) => `<option value="${f.id}" ${S.ui.mode === f.id ? "selected" : ""}>${f.label}: ${f.desc}</option>`).join("")}</select>
       <div class="chips">${chip("time", S.ui.time, "clock", "با وقت من")}${chip("near", S.ui.near, "map-pin", "در محدوده‌ی من")}${S.saved.length ? `<a class="chip" href="#/saved">${icon("bookmark")}ذخیره‌شده‌ها (${fa(S.saved.length)})</a>` : ""}</div>
       <p class="t-caption" aria-live="polite">${fa(list.length)} فرصت · به ترتیب تجربه، وقت و محدوده‌ی شما</p>
       ${list.length ? list.map((o) => oppCard(o)).join("") : `<div class="empty">${icon("search-x")}<b class="t-title-sm">فرصتی با این انتخاب نیست</b><button class="btn btn-secondary" data-act="clear-filter">نشان دادن همه</button></div>`}
@@ -288,7 +301,7 @@
     const mine = S.commits.includes(o.id), finished = S.done.includes(o.id);
     return `${appbar("جزئیات فرصت")}
     <main class="screen no-tab" id="main">
-      <div class="detail-hero"><div class="opp-top">${typeTag(o.type)}<span class="tag tag-outline">${esc(o.commit)}</span></div>
+      <div class="detail-hero"><div class="opp-top">${modeTag(o)}${typeTag(o.type)}<span class="tag tag-outline">${esc(o.commit)}</span></div>
         <h1 class="t-title" tabindex="-1">${esc(o.title)}</h1>
         <div class="org-line"><span class="avatar">${esc(o.org[0])}</span><span><b>${esc(o.org)}</b><span class="t-caption" style="display:block">${esc(o.orgType)} · ${verified}</span></span></div>
         <button class="btn btn-ghost" data-act="read" style="justify-self:start">${icon("volume-2")}این صفحه را برایم بخوان</button></div>
@@ -430,8 +443,15 @@
     return `
     ${topbar(heading("من"))}
     <main class="screen pair me" id="main">
-      <div class="profile-head"><span class="avatar avatar-lg avatar-brand">${esc((u.name || "؟").trim()[0])}</span><div><h2 class="t-title">${esc(address(u))}</h2><span class="t-2">${esc(f.label)} · ${fa(u.years)} سال تجربه · منطقه‌ی ${fa(u.district)}</span></div></div>
+      <div class="profile-head"><span class="avatar avatar-lg avatar-brand">${esc((u.name || "؟").trim()[0])}</span><div><h2 class="t-title">${esc(address(u))}</h2><span class="t-2">${esc(f.label)} · ${fa(u.years)} سال تجربه · منطقه‌ی&nbsp;${fa(u.district)}</span></div></div>
       <div class="stats"><div class="stat"><b>${fa(S.impact.hours)}</b><span>ساعت</span></div><div class="stat"><b>${fa(S.impact.people)}</b><span>نفر</span></div><div class="stat"><b>${fa(S.impact.thanks)}</b><span>تشکر</span></div></div>
+      <section class="stack-3"><div class="sec"><h2>شناسنامه‌ی حرفه‌ای</h2><a href="#/profession">ویرایش</a></div>
+        <div class="card pro-card">
+          <b class="t-title-sm">${esc(u.role || f.label)}</b>
+          <span class="t-2">${esc(f.label)} · ${fa(u.years)} سال سابقه</span>
+          ${u.abilities ? `<div class="chips">${u.abilities.split(/[،,]/).map((x) => x.trim()).filter(Boolean).map((x) => `<span class="tag tag-outline">${esc(x)}</span>`).join("")}</div>` : `<span class="t-caption">هنوز مهارتی ننوشته‌اید.</span>`}
+          <span class="t-caption">آماده برای: ${formatNames(u) || "هنوز انتخاب نشده"}</span>
+        </div></section>
       <section class="stack-3"><div class="sec"><h2>کارت‌های توانمندی</h2><a href="#/offer">افزودن</a></div>
         ${S.skills.length ? S.skills.map((k) => `<div class="skill-card"><span class="t-caption">${esc(k.format)}</span><b class="t-title-sm">${esc(k.title)}</b><p style="font-size:var(--fs-100);line-height:1.8">${esc(k.text)}</p></div>`).join("")
           : `<div class="empty">${icon("mic")}<b class="t-title-sm">هنوز کارتی نساخته‌اید</b><span class="t-2">با صدا بگویید چه کاری خوب بلدید.</span><a class="btn" href="#/offer">ساختن کارت</a></div>`}</section>
@@ -445,6 +465,17 @@
       </div>
     </main>${tabbar("me")}`;
   };
+
+  V.profession = () => { const u = U(); return `${appbar("شناسنامه‌ی حرفه‌ای")}
+    <main class="screen no-tab" id="main">
+      <div class="stack-3"><h1 class="t-title" tabindex="-1">شناسنامه‌ی حرفه‌ای</h1><p class="t-2">سازمان‌ها پیش از دعوت از شما همین را می‌بینند. شماره‌ی تلفن در آن نیست.</p></div>
+      <div class="field"><label class="field-label" for="pr-role">آخرین سمت یا کاری که با آن شناخته می‌شدید</label><input class="input" id="pr-role" value="${esc(u.role || "")}" placeholder="مثلاً سرپرست کارگاه برق"></div>
+      <div class="field"><label class="field-label" for="pr-field">زمینه‌ی کاری</label><select class="select" id="pr-field">${D.fields.map((x) => `<option value="${x.id}" ${u.field === x.id ? "selected" : ""}>${x.label}</option>`).join("")}</select></div>
+      <div class="field"><label class="field-label" for="pr-years">سال‌های سابقه</label><select class="select" id="pr-years">${Array.from({ length: 60 }, (_, i) => `<option value="${i + 1}" ${u.years === i + 1 ? "selected" : ""}>${fa(i + 1)} سال</option>`).join("")}</select></div>
+      <div class="field"><label class="field-label" for="pr-ab">چه کارهایی را خوب بلدید؟</label><input class="input" id="pr-ab" value="${esc(u.abilities || "")}" placeholder="با ویرگول جدا کنید"></div>
+      <div class="stack-2"><b>قالب‌های همکاری</b>${formatChips(u.formats || [], "pr-format")}</div>
+    </main>
+    <div class="cta-bar"><button class="btn btn-lg btn-block" data-act="save-pro">ذخیره‌ی شناسنامه</button></div>`; };
 
   V.offer = () => `${appbar("تجربه‌ام را بگویم")}
     <main class="screen no-tab" id="main">
@@ -538,10 +569,10 @@
     [/^home$/, V.home], [/^opps$/, V.opps], [/^opp\/(\w+)$/, V.opp], [/^opp\/(\w+)\/confirm$/, V.confirm], [/^opp\/(\w+)\/done$/, V.committed],
     [/^circles$/, V.circles], [/^circle\/([\w-]+)$/, V.circle], [/^circle-new$/, V.circleNew],
     [/^ideas$/, V.ideas], [/^idea\/([\w-]+)$/, V.idea], [/^idea-new$/, V.ideaNew],
-    [/^me$/, V.me], [/^offer$/, V.offer], [/^schedule$/, V.schedule], [/^thanks$/, V.thanks], [/^notifications$/, V.notifications],
+    [/^me$/, V.me], [/^offer$/, V.offer], [/^profession$/, V.profession], [/^schedule$/, V.schedule], [/^thanks$/, V.thanks], [/^notifications$/, V.notifications],
     [/^settings$/, V.settings], [/^companion$/, V.companion], [/^safety$/, V.safety],
   ];
-  const guarded = /^(home|saved|opps|opp|circles|circle|ideas|idea|me|offer|schedule|thanks|notifications|settings|companion)/;
+  const guarded = /^(home|saved|opps|opp|circles|circle|ideas|idea|me|offer|profession|schedule|thanks|notifications|settings|companion)/;
   let lastPath = null, selDay = null;
   function render() {
     const path = location.hash.replace(/^#\/?/, "");
@@ -645,6 +676,10 @@
     field: (el) => { S.draft.field = el.dataset.v; save(); render(); },
     yrs: (el) => { S.draft.years = Math.max(1, Math.min(60, S.draft.years + Number(el.dataset.d))); save(); document.getElementById("yrs").textContent = fa(S.draft.years) + " سال"; },
     goal: (el) => { const g = el.dataset.v, a = S.draft.goals; S.draft.goals = a.includes(g) ? a.filter((x) => x !== g) : a.concat(g); save(); render(); },
+    "ob-format": (el) => { const f = el.dataset.v, a = S.draft.formats; S.draft.formats = a.includes(f) ? a.filter((x) => x !== f) : a.concat(f); save(); el.setAttribute("aria-checked", String(!a.includes(f))); },
+    "pr-format": (el) => { el.setAttribute("aria-checked", String(el.getAttribute("aria-checked") !== "true")); },
+    "save-pro": () => { Object.assign(S.user, { role: document.getElementById("pr-role").value.trim(), abilities: document.getElementById("pr-ab").value.trim(), field: document.getElementById("pr-field").value, years: Number(document.getElementById("pr-years").value),
+      formats: [...document.querySelectorAll('[data-act="pr-format"][aria-checked="true"]')].map((c) => c.dataset.v) }); save(); go("me"); toast("شناسنامه ذخیره شد. پیشنهادها با آن هماهنگ می‌شوند"); },
     slot: (el) => { const k = el.dataset.v; S.draft.slots[k] = !S.draft.slots[k]; save(); el.setAttribute("aria-pressed", String(!!S.draft.slots[k])); el.innerHTML = S.draft.slots[k] ? icon("check") : ""; try { lucide.createIcons(); } catch (e) {} },
     range: (el) => { S.draft.range = el.dataset.v; save(); render(); },
     "ob-next": (el) => {
@@ -659,11 +694,11 @@
     otype: (el) => { S.ui.oppType = el.dataset.v; save(); render(); },
     near: () => { S.ui.near = !S.ui.near; save(); render(); },
     time: () => { S.ui.time = !S.ui.time; save(); render(); },
-    "clear-filter": () => { S.ui = { oppType: "all", near: false, time: false }; save(); render(); },
+    "clear-filter": () => { S.ui = { oppType: "all", mode: "all", near: false, time: false }; save(); render(); },
     save: (el) => { const id = location.hash.split("/")[2]; const on = !S.saved.includes(id); S.saved = on ? S.saved.concat(id) : S.saved.filter((x) => x !== id); save(); el.setAttribute("aria-pressed", String(on)); window.Motion?.pop(el); toast(on ? "برای بعد ذخیره شد" : "از ذخیره‌ها برداشته شد"); },
     report: () => toast("نمونه‌ی نمایشی: در نسخه‌ی واقعی گزارش به هماهنگ‌کننده‌ی محله می‌رسد"),
     commit: (el) => { const id = el.dataset.id; if (el.classList.contains("is-loading")) return; el.classList.add("is-loading"); el.setAttribute("aria-busy", "true");
-      setTimeout(() => { if (!S.commits.includes(id)) S.commits.push(id); save(); try { navigator.vibrate?.(12); } catch (e) {} go(`opp/${id}/done`); }, window.Motion?.reduce() ? 0 : 650); },
+      setTimeout(() => { if (!S.commits.includes(id)) S.commits.push(id); save(); try { if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(12); } catch (e) {} go(`opp/${id}/done`); }, window.Motion?.reduce() ? 0 : 650); },
     cancel: (el) => {
       const id = el.dataset.id;
       overlay(`<h2 class="t-title-sm">مطمئن هستید که نمی‌توانید بیایید؟</h2><p>به سازمان خبر می‌دهیم. این کار هیچ اثر منفی روی پرونده‌ی شما ندارد.</p>
@@ -713,9 +748,30 @@
   document.addEventListener("input", (e) => {
     if (e.target.id === "nm") { S.draft.name = e.target.value; const p = document.getElementById("addr-prev"); if (p) p.textContent = e.target.value.trim() ? `در «${BR().name}» شما را «${address(S.draft)}» صدا می‌کنیم.` : "نامتان را بنویسید تا ببینید چطور صدایتان می‌کنیم."; e.target.closest(".field").classList.remove("is-error"); }
   });
+  document.addEventListener("change", (e) => {
+    if (e.target.id === "mode-filter") { S.ui.mode = e.target.value; save(); render(); document.getElementById("mode-filter")?.focus(); }
+  });
   document.addEventListener("submit", (e) => { e.preventDefault(); actions["send-code"](); });
   const net = () => document.body.classList.toggle("is-offline", !navigator.onLine);
   window.addEventListener("online", net); window.addEventListener("offline", net); net();
+
+  // when shown inside the interactive mockup: obey the guide and report the current screen
+  if (window.parent !== window) {
+    const report = () => window.parent.postMessage({ aznow: "route", hash: location.hash.replace(/^#\/?/, "") || "home" }, "*");
+    window.addEventListener("hashchange", report);
+    window.addEventListener("message", (e) => {
+      const m = e.data;
+      if (e.source !== window.parent || !m || m.aznow !== "demo") return;
+      const el = m.sel && document.querySelector(m.sel);
+      if (m.do === "go") { closeOverlay(); if (location.hash === "#/" + m.hash) render(); else go(m.hash); }
+      if (m.do === "reset") { loadDemo(); render(); }
+      if (m.do === "settings") { Object.assign(S.settings, m.settings); save(); applySettings(); render(); }
+      if (m.do === "spot") { document.querySelectorAll(".demo-spot").forEach((x) => x.classList.remove("demo-spot")); if (el) { el.classList.add("demo-spot"); el.scrollIntoView({ block: "center", behavior: "smooth" }); } }
+      if (m.do === "click" && el) el.click();
+      if (m.do === "value" && el) { el.value = m.value; el.dispatchEvent(new Event("change", { bubbles: true })); }
+    });
+    setTimeout(report, 0);
+  }
 
   render();
   if (/[?&]sheet=help/.test(location.search)) setTimeout(openHelp, 60);

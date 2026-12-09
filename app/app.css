@@ -211,3 +211,8 @@ a.chip { text-decoration: none; }
   .screen.cards { max-width: 1160px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (min-width: 700px) { .screen > .segmented { justify-self: start; width: 100%; max-width: 480px; } }
+
+/* interactive mockup: the element the guide is talking about */
+.demo-spot { outline: 3px solid var(--c-brand) !important; outline-offset: 3px; animation: demo-spot 1.4s ease-in-out infinite; }
+@keyframes demo-spot { 50% { outline-offset: 7px; } }
+@media (prefers-reduced-motion: reduce) { .demo-spot { animation: none; } }

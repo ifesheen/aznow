@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>از نو · موکاپ تعاملی</title>
+<link rel="icon" href="../brand/logo/favicon.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: V; font-weight: 400; src: url("../assets/fonts/Vazirmatn-Regular.ttf"); }
+@font-face { font-family: V; font-weight: 700; src: url("../assets/fonts/Vazirmatn-Bold.ttf"); }
+@font-face { font-family: V; font-weight: 900; src: url("../assets/fonts/Vazirmatn-Black.ttf"); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: V, Tahoma, sans-serif; background: #14161A; color: #F7F8FA; font-size: 15px; line-height: 1.8; height: 100dvh; display: grid; grid-template-columns: 360px 1fr; overflow: hidden; }
+aside { background: #1D2026; border-inline-start: 1px solid #2E323B; overflow-y: auto; padding: 22px 22px 40px; display: grid; align-content: start; gap: 20px; }
+.brand { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 900; }
+.brand svg { width: 38px; height: 38px; }
+.brand small { display: block; font-size: 12.5px; font-weight: 400; color: #9AA1AE; line-height: 1.5; }
+h2 { font-size: 13px; color: #9AA1AE; font-weight: 700; margin-bottom: 8px; }
+button { font: inherit; color: inherit; cursor: pointer; border: 1px solid #363B46; background: #262A32; border-radius: 999px; padding: 4px 14px; min-height: 40px; }
+button:hover { border-color: #6366F1; }
+button:focus-visible { outline: 3px solid #A5B4FC; outline-offset: 2px; }
+button[aria-pressed="true"] { background: #4338CA; border-color: #6366F1; font-weight: 700; }
+button:disabled { opacity: .4; cursor: default; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; }
+.flows { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.flows button { border-radius: 16px; text-align: start; padding: 8px 14px; line-height: 1.6; }
+.guide { background: #262A32; border-radius: 20px; padding: 16px 18px; display: grid; gap: 12px; }
+.guide .count { font-size: 12.5px; color: #A5B4FC; font-weight: 700; }
+.guide p { font-size: 15.5px; min-height: 84px; }
+.guide .row button { flex: 1; }
+.guide .next { background: #4338CA; border-color: #6366F1; font-weight: 700; }
+.note { border-inline-start: 3px solid #6366F1; padding-inline-start: 14px; }
+.note b { display: block; font-size: 16px; }
+.note p { color: #C5CAD3; font-size: 14px; }
+main { position: relative; min-width: 0; min-height: 0; display: grid; place-items: center; background: radial-gradient(1100px 700px at 50% 40%, #2B2A52, #14161A 70%); overflow: hidden; }
+#device { position: absolute; left: 50%; top: 50%; background: #0A0A0B; box-shadow: 0 40px 90px rgba(0,0,0,.55), 0 0 0 1px #2E323B; transform-origin: center; }
+#device.phone { padding: 12px; border-radius: 58px; } #device.phone iframe { border-radius: 46px; }
+#device.tablet { padding: 18px; border-radius: 40px; } #device.tablet iframe { border-radius: 22px; }
+#device.desktop { padding: 40px 10px 10px; border-radius: 18px; } #device.desktop iframe { border-radius: 8px; }
+#device.desktop::before { content: ""; position: absolute; top: 15px; left: 18px; width: 11px; height: 11px; border-radius: 50%; background: #FF5F57; box-shadow: 19px 0 #FEBC2E, 38px 0 #28C840; }
+iframe { display: block; border: 0; background: #F7F8FA; }
+@media (max-width: 860px) {
+  body { grid-template-columns: 1fr; grid-template-rows: auto auto; height: auto; overflow: auto; }
+  main { order: -1; height: 82dvh; }
+}
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 20v4a15 15 0 0 0 30 0v-4" fill="none" stroke="#C7D2FE" stroke-width="8" stroke-linecap="round"/><circle cx="24" cy="12" r="6.5" fill="#fff"/></svg><span>از نو<small>موکاپ تعاملی · اپ واقعی است، همه‌جایش را لمس کنید</small></span></div>
+
+  <section><h2>مسیرهای راهنما</h2><div class="flows" id="flows"></div></section>
+
+  <section class="guide" aria-live="polite">
+    <span class="count" id="count"></span>
+    <p id="text"></p>
+    <div class="row"><button id="prev">قبلی</button><button class="next" id="next">بعدی</button><button id="auto" aria-pressed="false">پخش خودکار</button></div>
+  </section>
+
+  <section class="note"><b id="n-title"></b><p id="n-text"></p></section>
+
+  <section><h2>دستگاه</h2><div class="row" id="devices"><button data-d="phone" aria-pressed="true">گوشی</button><button data-d="tablet" aria-pressed="false">تبلت</button><button data-d="desktop" aria-pressed="false">رایانه</button></div></section>
+  <section><h2>دسترس‌پذیری</h2><div class="row" id="a11y"><button data-s="base" aria-pressed="true">نوشته‌ی معمولی</button><button data-s="lg" aria-pressed="false">بزرگ</button><button data-s="xl" aria-pressed="false">خیلی بزرگ</button><button id="contrast" aria-pressed="false">کنتراست بالا</button></div></section>
+  <button id="reset">شروع دوباره‌ی نمونه</button>
+</aside>
+<main id="area"><div id="device" class="phone"><iframe id="app" title="اپلیکیشن از نو" src="../app/index.html#/home"></iframe></div></main>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const frame = $("#app");
+const send = (msg) => frame.contentWindow.postMessage({ aznow: "demo", ...msg }, "*");
+
+/* ---------- guided flows: each step shows a screen, points at one thing, and "next" does it ---------- */
+const FLOWS = [
+  { name: "معرفی تخصصم", steps: [
+    { go: "me", spot: 'a[href="#/profession"]', text: "پرونده‌ی خانم صالحی. «شناسنامه‌ی حرفه‌ای» جای رزومه را گرفته است. حالا ویرایشش می‌کنیم.", click: 'a[href="#/profession"]' },
+    { spot: "#pr-role", text: "آخرین سمت، زمینه و سال‌های سابقه. شماره‌ی تلفن در شناسنامه نیست." },
+    { spot: '[data-act="pr-format"][data-v="consult"]', text: "قالب‌های همکاری دلخواه. «مشاوره» را هم اضافه می‌کنیم.", click: '[data-act="pr-format"][data-v="consult"]' },
+    { spot: '[data-act="save-pro"]', text: "ذخیره. از این به بعد پیشنهادها با این شناسنامه هماهنگ می‌شوند.", click: '[data-act="save-pro"]' },
+    { spot: ".pro-card", text: "شناسنامه به‌روز شد." } ] },
+  { name: "پیدا کردن همکاری", steps: [
+    { go: "opps", spot: "#mode-filter", text: "هر فرصت، اول قالب همکاری‌اش را می‌گوید. فهرست را روی «مشاوره» می‌گذاریم.", value: ["#mode-filter", "consult"] },
+    { spot: ".opp-title a", text: "یک مشاوره‌ی مالی برای کارگاهی کوچک. جزئیات را ببینیم.", click: ".opp-title a" },
+    { spot: ".alert-warning", text: "برای همکاری با حق‌الزحمه، پیش از تعهد درباره‌ی اثر احتمالی بر مستمری هشدار داده می‌شود." },
+    { go: "opps", value: ["#mode-filter", "all"], text: "فیلتر به حالت «همه‌ی قالب‌ها» برمی‌گردد." } ] },
+  { name: "من هستم", steps: [
+    { go: "home", spot: ".card-feature .btn", text: "هر روز فقط یک پیشنهاد، همراه با دلیلش.", click: ".card-feature .btn" },
+    { spot: ".cta-bar a.btn", text: "چه کاری، کی، کجا و با چه کسی. دکمه‌ی امضایی: «من هستم».", click: ".cta-bar a.btn" },
+    { spot: '[data-act="commit"]', text: "مرور پیش از تعهد. هیچ چیز بدون تأیید ثبت نمی‌شود.", click: '[data-act="commit"]' },
+    { text: "ثبت شد، در برنامه است و گام بعدی روشن است." } ] },
+  { name: "تازه‌واردم", steps: [
+    { go: "welcome", spot: ".welcome-hero", text: "نخستین صفحه: اندازه‌ی نوشته پیش از هر پرسشی انتخاب می‌شود." },
+    { go: "login", spot: '[data-act="send-code"]', text: "ورود بدون رمز، با کد پیامکی یا تماس صوتی." },
+    { go: "ob/field", spot: ".field-grid", text: "سال‌ها در چه زمینه‌ای کار کرده‌اید؟" },
+    { go: "ob/goal", spot: '[data-act="ob-format"]', text: "و تجربه را به چه شکلی می‌خواهید در اختیار بگذارید." },
+    { go: "ob/time", spot: ".avail", text: "زمان آزاد و محدوده‌ی رفت‌وآمد." },
+    { go: "ob/done", spot: ".facts", text: "پرونده آماده است." } ] },
+];
+
+/* ---------- why each screen looks the way it does ---------- */
+const NOTES = [
+  [/^home/, "امروز", "یک پیشنهاد به‌جای فید بی‌پایان، برنامه‌ی پیش رو و اثر با عددهای واقعی."],
+  [/^opps/, "فرصت‌ها", "قالب همکاری، نوع، وقت و محدوده. ترتیب فهرست از تخصص شروع می‌شود."],
+  [/^opp\/.*\/confirm/, "مرور و تأیید", "پیشگیری از خطا: تعهد فقط با «بله، من هستم» ثبت می‌شود."],
+  [/^opp\/.*\/done/, "ثبت شد", "تأیید روشن، یادآوری و راه خبر دادن به خانواده."],
+  [/^opp\//, "جزئیات همکاری", "سازمان تأییدشده، مکان عمومی و نزدیک‌ترین مترو؛ اعتماد دیدنی است."],
+  [/^profession/, "شناسنامه‌ی حرفه‌ای", "هسته‌ی مشارکت حرفه‌ای: تخصص و قالب همکاری، بدون رزومه‌نویسی."],
+  [/^me/, "من", "هویت حرفه‌ای پیشین حفظ می‌شود: عنوان، سمت و تجربه."],
+  [/^offer/, "ثبت توانمندی با صدا", "گفتن به‌جای تایپ کردن."],
+  [/^circle/, "حلقه‌ها", "پله‌ی اول نردبان: آشنایی و اعتماد در محله."],
+  [/^idea/, "ایده‌ها", "پله‌ی آخر نردبان: ساختن چیزی تازه با دیگران."],
+  [/^ob\//, "آشنایی", "در هر گام یک موضوع؛ هیچ چیز دو بار پرسیده نمی‌شود."],
+  [/^(welcome|login|otp)/, "ورود", "بدون رمز و با اندازه‌ی نوشته‌ی دلخواه."],
+  [/./, "از نو", "دکمه‌ی «کمک» در همه‌ی صفحه‌ها در یک جاست."],
+];
+
+let flow = 0, step = 0, timer = null, busy = false;
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function show() {
+  const s = FLOWS[flow].steps[step];
+  document.querySelectorAll("#flows button").forEach((b, i) => b.setAttribute("aria-pressed", String(i === flow)));
+  $("#count").textContent = `${FLOWS[flow].name} · گام ${(step + 1).toLocaleString("fa-IR")} از ${FLOWS[flow].steps.length.toLocaleString("fa-IR")}`;
+  $("#text").textContent = s.text;
+  $("#prev").disabled = step === 0;
+  $("#next").textContent = step === FLOWS[flow].steps.length - 1 ? "مسیر بعدی" : "بعدی";
+  if (s.go) { send({ do: "go", hash: s.go }); await wait(450); }
+  send({ do: "spot", sel: s.spot || null });
+}
+async function next() {
+  if (busy) return; busy = true;
+  const s = FLOWS[flow].steps[step];
+  if (s.click) { send({ do: "click", sel: s.click }); await wait(s.click.includes("commit") ? 1100 : 550); }
+  if (s.value) { send({ do: "value", sel: s.value[0], value: s.value[1] }); await wait(500); }
+  if (step < FLOWS[flow].steps.length - 1) step++; else { flow = (flow + 1) % FLOWS.length; step = 0; send({ do: "reset" }); await wait(200); }
+  await show(); busy = false;
+}
+function stopAuto() { clearInterval(timer); timer = null; $("#auto").setAttribute("aria-pressed", "false"); }
+async function start(i) { stopAuto(); flow = i; step = 0; send({ do: "reset" }); await wait(200); show(); }
+
+$("#flows").innerHTML = FLOWS.map((f, i) => `<button data-f="${i}" aria-pressed="false">${f.name}</button>`).join("");
+$("#flows").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) start(Number(b.dataset.f)); });
+$("#next").addEventListener("click", () => { stopAuto(); next(); });
+$("#prev").addEventListener("click", async () => {
+  stopAuto(); if (!step) return;
+  const target = step - 1; send({ do: "reset" }); await wait(200); step = 0; await show();
+  while (step < target) await next();
+});
+$("#auto").addEventListener("click", () => {
+  if (timer) return stopAuto();
+  $("#auto").setAttribute("aria-pressed", "true"); next(); timer = setInterval(next, 3600);
+});
+$("#reset").addEventListener("click", () => start(flow));
+
+/* ---------- device and accessibility ---------- */
+const SIZES = { phone: [390, 844, 24, 24], tablet: [820, 1100, 36, 36], desktop: [1280, 800, 20, 50] };
+let device = "phone";
+function fit() {
+  const [w, h, px, py] = SIZES[device], a = $("#area");
+  const k = Math.min(1, (a.clientWidth - 48) / (w + px), (a.clientHeight - 48) / (h + py));
+  frame.style.width = w + "px"; frame.style.height = h + "px";
+  $("#device").className = device;
+  $("#device").style.transform = `translate(-50%, -50%) scale(${k})`;
+}
+$("#devices").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  device = b.dataset.d; document.querySelectorAll("#devices button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); fit();
+});
+$("#a11y").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.s) { document.querySelectorAll("#a11y [data-s]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); send({ do: "settings", settings: { scale: b.dataset.s } }); }
+  else { const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(on)); send({ do: "settings", settings: { contrast: on } }); }
+});
+window.addEventListener("message", (e) => {
+  if (e.source !== frame.contentWindow || !e.data || e.data.aznow !== "route") return;
+  const n = NOTES.find(([re]) => re.test(e.data.hash));
+  $("#n-title").textContent = n[1]; $("#n-text").textContent = n[2];
+});
+window.addEventListener("resize", fit);
+frame.addEventListener("load", () => { send({ do: "settings", settings: { scale: "base", contrast: false } }); start(0); }, { once: true });
+fit();
+</script>
+</body>
+</html>

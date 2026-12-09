@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Assemble the Az No thesis from docs/src/*.html into docs/thesis.html.
+"""Assemble the Az No thesis from docs/src/*.html into docs/thesis.html and docs/thesis.pdf.
 
-Usage:  python3 -B docs/build.py [--no-pdf]
+Usage:  python3 -B chenar/docs/build.py [--no-pdf]
 """
 import re
 import subprocess

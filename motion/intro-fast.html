@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>از نو · موشن پرانرژی</title>
+<style>
+@font-face { font-family: V; font-weight: 500; src: url("../assets/fonts/Vazirmatn-Medium.ttf"); }
+@font-face { font-family: V; font-weight: 700; src: url("../assets/fonts/Vazirmatn-Bold.ttf"); }
+@font-face { font-family: V; font-weight: 900; src: url("../assets/fonts/Vazirmatn-Black.ttf"); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #000; overflow: hidden; font-family: V, sans-serif; }
+#stage { width: 1920px; height: 1080px; position: relative; overflow: hidden; background: #14161A; transform-origin: top left; }
+.full { position: absolute; inset: 0; transform-origin: 50% 50%; }
+.sc { position: absolute; inset: 0; display: none; }
+.w { position: absolute; white-space: nowrap; line-height: 1.6; font-weight: 900; transform-origin: 50% 50%; }
+.c { left: 0; right: 0; text-align: center; }
+.paper { color: #F7F8FA; } .ink { color: #14161A; } .acc { color: #4338CA; } .soft { color: #C7D2FE; }
+#dot { position: absolute; border-radius: 50%; z-index: 30; }
+.ring { position: absolute; border-radius: 50%; border: solid; z-index: 2; opacity: 0; }
+svg.x { position: absolute; left: 0; top: 0; overflow: visible; }
+.row { position: absolute; white-space: nowrap; font-weight: 900; font-size: 150px; line-height: 1.6; opacity: .13; color: #fff; left: -900px; }
+.mini { position: absolute; width: 300px; height: 650px; border-radius: 44px; background: #0E0D0C; padding: 9px; }
+.mini img { width: 100%; height: 100%; border-radius: 36px; object-fit: cover; object-position: top; display: block; background: #F7F8FA; }
+.fmt .name { top: 560px; font-size: 230px; }
+.fmt svg { position: absolute; left: 785px; top: 140px; width: 350px; height: 350px; }
+.pip { position: absolute; top: 985px; width: 70px; height: 16px; border-radius: 9px; }
+.card { position: absolute; width: 520px; height: 250px; border-radius: 48px; background: #fff; display: grid; place-content: center; justify-items: center; gap: 4px; }
+.card svg { width: 76px; height: 76px; color: #4338CA; }
+.card b { font-size: 54px; font-weight: 900; line-height: 1.6; color: #14161A; white-space: nowrap; }
+.phone { position: absolute; width: 440px; height: 944px; border-radius: 66px; background: #0E0D0C; padding: 13px; box-shadow: 0 50px 90px rgba(0,0,0,.35); }
+.phone .scr { position: relative; width: 100%; height: 100%; border-radius: 54px; overflow: hidden; background: #F7F8FA; }
+.phone img { position: absolute; left: 0; top: 14px; width: 414px; height: 896px; }
+.phone .notch { position: absolute; top: 11px; left: 147px; width: 120px; height: 31px; border-radius: 20px; background: #0E0D0C; z-index: 3; }
+#src { position: absolute; left: 0; right: 0; bottom: 50px; text-align: center; font-size: 30px; font-weight: 700; line-height: 1.7; display: none; z-index: 5; }
+</style>
+</head>
+<body>
+<div id="stage">
+ <div class="full" id="cam">
+
+  <div class="sc" id="s1">
+    <div class="w c paper" id="h1" style="top:150px;font-size:300px">بازنشسته</div>
+    <div class="w c paper" id="h2" style="top:530px;font-size:300px">شدید؟</div>
+  </div>
+
+  <div class="sc" id="s2">
+    <div class="w ink" id="h3" style="right:170px;top:90px;font-size:400px">کنار</div>
+    <div class="w acc" id="h4" style="left:330px;top:490px;font-size:360px">نرفتید</div>
+  </div>
+
+  <div class="sc" id="s3">
+    <div class="w c paper" id="n1" style="top:-30px;font-size:600px">۰</div>
+    <div class="w c soft" id="n1s" style="top:790px;font-size:76px">میانگین سن بازنشستگی</div>
+  </div>
+
+  <div class="sc" id="s4">
+    <div class="w paper" id="n2" style="right:330px;top:-30px;font-size:600px">۰</div>
+    <div class="w paper" id="n2u" style="left:330px;top:300px;font-size:250px">سال</div>
+    <div class="w c paper" id="n2s" style="top:790px;font-size:76px">میانگین مدت دریافت مستمری</div>
+  </div>
+
+  <div class="sc" id="s5">
+    <div class="w c ink" id="q1" style="top:170px;font-size:230px">فقط یک شغل</div>
+    <div class="w c ink" id="q2" style="top:500px;font-size:300px">دوباره؟</div>
+    <svg class="x" width="1920" height="1080"><path id="strike" d="M1640 760 L280 360" stroke="#4F46E5" stroke-width="54" stroke-linecap="round" fill="none"/></svg>
+  </div>
+
+  <div class="sc" id="s6">
+    <div id="rows"></div>
+    <div id="flyers"></div>
+    <div class="w c paper" id="m1" style="top:140px;font-size:340px;text-shadow:0 14px 60px rgba(20,22,26,.55)">مشارکت</div>
+    <div class="w c paper" id="m2" style="top:530px;font-size:340px;text-shadow:0 14px 60px rgba(20,22,26,.55)">حرفه‌ای</div>
+  </div>
+
+  <div class="sc fmt" id="s7"></div>
+
+  <div class="sc" id="s8">
+    <div class="w c paper" id="g0" style="top:45px;font-size:104px">شش راه برای به کار آمدن</div>
+    <div id="grid"></div>
+  </div>
+
+  <div class="sc" id="s9" style="perspective:1800px">
+    <div class="w" id="a1" style="right:130px;top:250px;font-size:190px;line-height:1.5">تخصص<br>شما</div>
+    <div class="w" id="a2" style="right:130px;top:250px;font-size:190px;line-height:1.5">فرصت<br>نزدیک</div>
+    <div class="w" id="a3" style="right:130px;top:330px;font-size:240px">من هستم</div>
+    <div class="phone" id="pb" style="top:90px"><div class="scr"><img id="ib" src="../docs/screens/09-home.png" alt=""><div class="notch"></div></div></div>
+    <div class="phone" id="pa" style="top:68px"><div class="scr">
+      <img id="i1" src="../docs/screens/28-profession.png" alt=""><img id="i2" src="../docs/screens/10-opps.png" alt="">
+      <img id="i3" src="../docs/screens/11-opp-detail.png" alt=""><img id="i4" src="../docs/screens/13-opp-done.png" alt=""><div class="notch"></div></div></div>
+  </div>
+
+  <div class="sc" id="s10">
+    <svg class="x" width="1920" height="1080"><path id="bowl" fill="none" stroke="#C7D2FE" stroke-linecap="round"/></svg>
+    <div class="w c paper" id="f1" style="top:490px;font-size:220px">از نو</div>
+    <div class="w c paper" id="f2" style="top:800px;font-size:66px;font-weight:700">فصل تازه، با تجربه‌ی شما.</div>
+    <div class="w c soft" id="f3" style="top:925px;font-size:40px;font-weight:700">شبکه‌ی مشارکت حرفه‌ای پیشکسوتان تهران</div>
+  </div>
+
+ </div>
+ <div id="rings"></div>
+ <div id="src">منبع هر دو عدد: فصلنامه‌ی آماری صندوق بازنشستگی کشوری، ۱۴۰۴</div>
+ <div id="dot"></div>
+</div>
+
+<script src="../app/icons.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const BEAT = .4, BAR = 1.6, at = (bar, beat = 0) => bar * BAR + beat * BEAT;
+const clamp = (v) => Math.max(0, Math.min(1, v));
+const prog = (t, a, d) => clamp((t - a) / d);
+const expo = (p) => (p >= 1 ? 1 : 1 - Math.pow(2, -10 * p));
+const io = (p) => (p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+const back = (p) => 1 + 2.2 * Math.pow(p - 1, 3) + 1.2 * Math.pow(p - 1, 2);
+const mix = (a, b, p) => a + (b - a) * p;
+const fa = (n) => String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
+const INK = "#14161A", PAPER = "#F7F8FA", ACC = "#4338CA", ACC2 = "#4F46E5", SOFT = "#C7D2FE", WHITE = "#FFFFFF";
+
+/* ---------- moves: everything lands exactly on a beat ---------- */
+function slam(id, t, t0, from = 1.55, extra = "") {
+  const el = $(id), p = expo(prog(t, t0, .26));
+  el.style.opacity = t < t0 ? 0 : clamp((t - t0) / .034 + .45);
+  el.style.transform = `${extra}scale(${mix(from, 1, p) + .035 * prog(t, t0 + .26, 1.4)})`;
+  el.style.filter = p < .8 ? `blur(${(1 - p) * 9}px)` : "none";
+}
+function whip(id, t, t0, dx, dy = 0) {
+  const el = $(id), p = expo(prog(t, t0, .3)), left = 1 - p;
+  el.style.opacity = t < t0 ? 0 : 1;
+  el.style.transform = `translate(${dx * left}px, ${dy * left}px) skewX(${-dx / 90 * left}deg) scale(${1 + .03 * prog(t, t0 + .3, 1.2)})`;
+  el.style.filter = left > .08 ? `blur(${left * 16}px)` : "none";
+}
+
+/* ---------- built content ---------- */
+const icon = (name) => `<i data-lucide="${name}"></i>`;
+const FORMATS = [["مشاوره", "messages-square", PAPER, INK], ["راهبری", "route", INK, PAPER], ["آموزش", "presentation", ACC, WHITE],
+  ["کارشناسی", "clipboard-check", SOFT, INK], ["پروژه", "folder-kanban", INK, SOFT], ["ثبت تجربه", "notebook-pen", PAPER, ACC]];
+$("s7").innerHTML = FORMATS.map(([n, ic, bg, fg], i) =>
+  `<div class="full" id="fm${i}" style="background:${bg};color:${fg};display:none">${icon(ic)}<div class="w c name" id="fn${i}">${n}</div>` +
+  FORMATS.map((_, k) => `<span class="pip" style="left:${1180 - k * 96}px;background:${fg};opacity:${k <= i ? 1 : .2}"></span>`).join("") + `</div>`).join("");
+const SPOT = [[1310, 300], [700, 300], [90, 300], [1310, 640], [700, 640], [90, 640]];
+const LABEL = ["مشاوره", "راهبری", "آموزش", "کارشناسی و داوری", "همکاری پروژه‌ای", "ثبت تجربه"];
+$("grid").innerHTML = LABEL.map((n, i) => `<div class="card" id="g${i + 1}" style="left:${SPOT[i][0]}px;top:${SPOT[i][1]}px">${icon(FORMATS[i][1])}<b>${n}</b></div>`).join("");
+const WORDS = "مشاوره • راهبری • آموزش • کارشناسی • پروژه • ثبت تجربه • ".repeat(4);
+$("rows").innerHTML = [0, 1, 2, 3, 4].map((i) => `<div class="row" id="rw${i}" style="top:${-30 + i * 225}px">${WORDS}</div>`).join("");
+const FLY = ["09-home", "10-opps", "28-profession", "11-opp-detail", "14-circles", "16-ideas", "19-me", "21-schedule"];
+$("flyers").innerHTML = FLY.map((n, i) => `<div class="mini" id="fl${i}" style="left:0;top:0;opacity:.46"><img src="../docs/screens/${n}.png" alt=""></div>`).join("");
+lucide.createIcons();
+
+/* ---------- the one dot: [time, x, y, radius, colour] ---------- */
+const DOT = [
+  [0, 960, 540, 1300, ACC2], [.3, 960, 540, 55, ACC2], [.4, 960, 960, 36, ACC2], [.8, 1500, 790, 60, WHITE], [1.55, 1500, 790, 52, WHITE],
+  [1.6, 1700, 270, 40, ACC2], [2.0, 225, 800, 62, ACC2], [2.75, 225, 800, 62, ACC2], [3.19, 225, 800, 2250, INK],
+  [3.2, 1660, 950, 24, ACC2], [4.0, 290, 950, 38, ACC2], [4.79, 260, 950, 24, ACC2],
+  [4.8, 1660, 950, 24, WHITE], [5.6, 290, 950, 38, WHITE], [6.39, 260, 950, 24, WHITE],
+  [6.4, 1700, 160, 34, ACC2], [at(4, 2), 1640, 760, 52, ACC2], [at(4, 2) + .28, 280, 360, 52, ACC2], [at(4, 3), 280, 360, 52, ACC2],
+  [at(4, 3) + .17, 960, 540, 20, ACC2], [7.99, 960, 540, 70, ACC2],
+  [8.0, 960, 540, 1250, WHITE], [8.22, 1700, 200, 40, WHITE], [8.4, 220, 860, 58, WHITE], [8.8, 1700, 840, 36, WHITE], [9.2, 220, 230, 52, WHITE], [9.59, 960, 990, 24, WHITE],
+  ...FORMATS.flatMap((f, i) => [0, .31].map((d) => [at(6, i) + d, 1215 - i * 96, 993, 22, i === 2 ? WHITE : ACC2])),
+  [at(7, 2) - .01, 735, 993, 22, ACC2],
+  [at(7, 2), 960, 540, 900, ACC], [at(7, 2) + .24, 1800, 150, 34, WHITE], [at(8, 2), 120, 150, 34, WHITE], [at(9) - .01, 960, 540, 60, WHITE],
+  [at(9), 960, 540, 1250, PAPER], [at(9) + .22, 1835, 150, 28, ACC2], [at(10) - .16, 1835, 150, 28, ACC2], [at(10) + .08, 1835, 960, 32, WHITE], [at(11) - .16, 1835, 960, 32, WHITE], [at(11) + .08, 1835, 150, 28, ACC2],
+  [at(11, 1.5), 640, 1010, 60, ACC2], [at(11, 2), 536, 955, 34, ACC2], [at(11, 2) + .3, 536, 955, 0, ACC2], [at(11, 3), 536, 955, 0, WHITE],
+  [at(12) - .01, 960, 540, 30, WHITE], [at(12), 960, 540, 150, WHITE], [at(12, 1), 960, 175, 56, WHITE], [at(14), 960, 175, 56, WHITE],
+];
+const hex = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
+function dotAt(t) {
+  let i = 0; while (i < DOT.length - 2 && t >= DOT[i + 1][0]) i++;
+  const a = DOT[i], b = DOT[i + 1], p = io(prog(t, a[0], (b[0] - a[0]) || .001));
+  const ca = hex(a[4]), cb = hex(b[4]);
+  return { x: mix(a[1], b[1], p), y: mix(a[2], b[2], p), r: mix(a[3], b[3], p), c: `rgb(${ca.map((v, k) => Math.round(mix(v, cb[k], p))).join(",")})` };
+}
+
+/* ---------- camera hits: [time, strength] ---------- */
+const HITS = [[0, 1], [.4, 1], [.8, 1.2], [1.2, .5], [1.6, .9], [2.0, 1.1], [2.4, .5], [3.2, .8], [4.0, 1], [4.8, .8], [5.6, 1], [6.4, .5], [6.8, .6],
+  [at(4, 2), 2], [8.0, 2.2], [8.4, 1.4], [8.8, .6], [9.2, .6]];
+for (let b = 6; b < 12; b++) for (let i = 0; i < 4; i++) HITS.push([at(b, i), b < 7 ? .8 : .35]);
+HITS.push([at(9), 1.2], [at(10), 1.1], [at(11), 1], [at(11, 2), 1.8], [at(12), 1.8], [at(12, 2), 1.4], [at(13), .8]);
+HITS.sort((a, b) => a[0] - b[0]);
+
+const RINGS = [[0, 960, 540, ACC2], [.8, 960, 540, SOFT], [2.0, 960, 540, ACC2], [4.0, 960, 420, SOFT], [5.6, 960, 420, WHITE],
+  [at(4, 2), 960, 560, ACC2], [8.0, 960, 540, WHITE], [8.4, 960, 540, SOFT], [at(11, 2), 536, 955, ACC2], [at(11, 2) + .1, 536, 955, SOFT],
+  [at(12), 960, 175, WHITE], [at(12, 2), 960, 540, SOFT]];
+$("rings").innerHTML = RINGS.map((_, i) => `<div class="ring" id="rg${i}"></div>`).join("");
+
+const SCENES = [["s1", 0, 1.6], ["s2", 1.6, 3.2], ["s3", 3.2, 4.8], ["s4", 4.8, 6.4], ["s5", 6.4, 8.0], ["s6", 8.0, 9.6],
+  ["s7", 9.6, at(7, 2)], ["s8", at(7, 2), at(9)], ["s9", at(9), at(12)], ["s10", at(12), 99]];
+
+function background(t) {
+  if (t < .8) return INK;
+  if (t < 1.6) return ACC;
+  if (t < 3.2) return PAPER;
+  if (t < 4.8) return INK;
+  if (t < 6.4) return ACC;
+  if (t < at(4, 3)) return PAPER;
+  if (t < 8.0) return INK;
+  if (t < at(9)) return ACC;
+  if (t < at(10)) return PAPER;
+  if (t < at(11)) return ACC;
+  if (t < at(12)) return INK;
+  return ACC;
+}
+
+window.render = (t) => {
+  for (const [id, a, b] of SCENES) $(id).style.display = t >= a && t < b ? "block" : "none";
+  $("stage").style.background = background(t);
+  $("src").style.display = t >= 3.2 && t < 6.4 ? "block" : "none";
+  $("src").style.color = t < 4.8 ? "#9AA1AE" : "#E0E4FF";
+
+  /* 1 · hook */
+  slam("h1", t, .4); slam("h2", t, .8);
+  /* 2 · answer */
+  whip("h3", t, 1.6, 900); whip("h4", t, 2.0, -900);
+  /* 3 + 4 · numbers */
+  $("n1").textContent = fa(Math.round(52 * expo(prog(t, 3.2, .8))));
+  slam("n1", t, 3.2, 1.35); whip("n1s", t, 4.0, 0, 130);
+  $("n2").textContent = fa(Math.round(29 * expo(prog(t, 4.8, .8))));
+  slam("n2", t, 4.8, 1.35); whip("n2u", t, 5.2, -420); whip("n2s", t, 5.6, 0, 130);
+  /* 5 · the question, struck out */
+  whip("q1", t, 6.4, 800); slam("q2", t, 6.8);
+  const L = 1420, st = $("strike");
+  st.style.strokeDasharray = `${L} ${L}`; st.style.strokeDashoffset = L * (1 - io(prog(t, at(4, 2), .28)));
+  st.style.opacity = t < at(4, 2) ? 0 : 1;
+  if (t >= at(4, 3)) $("s5").style.display = "none";       // half a beat of nothing before the drop
+
+  /* 6 · the drop */
+  if (t >= 8 && t < 9.6) {
+    for (let i = 0; i < 5; i++) $("rw" + i).style.transform = `translateX(${(i % 2 ? -1 : 1) * (t - 8) * (330 + i * 45)}px)`;
+    FLY.forEach((_, i) => {
+      const lane = i % 4, speed = lane % 2 ? -1 : 1;
+      const y = ((((i < 4 ? 0 : 760) + lane * 170 + speed * (t - 8) * 700) % 1520) + 1520) % 1520 - 570;
+      $("fl" + i).style.transform = `translate(${90 + lane * 500}px, ${y}px) rotate(-8deg)`;
+    });
+  }
+  slam("m1", t, 8.0, 2.1); slam("m2", t, 8.4, 2.1);
+
+  /* 7 · six formats, one per beat */
+  FORMATS.forEach((_, i) => {
+    const a = at(6, i), on = t >= a && t < a + BEAT;
+    $("fm" + i).style.display = on ? "block" : "none";
+    if (!on) return;
+    whip("fn" + i, t, a, i % 2 ? -700 : 700);
+    const s = $("fm" + i).querySelector("svg"), p = back(prog(t, a, .3));
+    s.style.transform = `scale(${mix(.2, 1, p)}) rotate(${(1 - p) * (i % 2 ? 40 : -40)}deg)`;
+  });
+
+  /* 8 · all six snap into place */
+  slam("g0", t, at(7, 2), 1.4);
+  LABEL.forEach((_, i) => {
+    const el = $("g" + (i + 1)), a = at(7, 2) + i * .2, p = back(prog(t, a, .3)), out = io(prog(t, at(9) - .3 + i * .01, .28));
+    el.style.opacity = t < a ? 0 : 1;
+    const [x, y] = SPOT[i], pulse = 1 + .03 * Math.exp(-((t % BEAT)) * 12);
+    el.style.transform = `translate(${(700 - x) * out}px, ${(430 - y) * out}px) scale(${mix(.3, 1, p) * pulse * (1 - out * .9)}) rotate(${(1 - p) * 8}deg)`;
+  });
+
+  /* 9 · the app */
+  const A = t < at(10) ? 0 : t < at(11) ? 1 : 2, a0 = at(9 + A);
+  const fg = [INK, WHITE, WHITE][A];
+  ["a1", "a2", "a3"].forEach((id, i) => { $(id).style.display = i === A ? "block" : "none"; $(id).style.color = fg; });
+  if (A < 2) whip("a" + (A + 1), t, a0 + .1, 700); else slam("a3", t, at(11, 2), 2);
+  const pin = expo(prog(t, a0, .45)), drift = prog(t, a0 + .4, 1.2);
+  const pose = [[260, -900, 55, -14], [430, 900, -60, 16], [320, 0, 40, -8]][A];
+  $("pa").style.left = pose[0] + "px";
+  $("pa").style.transform = `translate(${pose[1] * (1 - pin)}px, ${A === 2 ? (1 - pin) * 800 : 0}px) rotateY(${mix(pose[2], pose[3] * (1 - drift * .7), pin)}deg) rotate(${(1 - pin) * -10}deg) scale(${1 + .045 * drift})`;
+  $("pa").style.filter = pin < .85 ? `blur(${(1 - pin) * 10}px)` : "none";
+  $("pb").style.display = A === 1 ? "block" : "none";
+  $("pb").style.left = "90px";
+  $("pb").style.transform = `translate(${(1 - expo(prog(t, a0 + .2, .45))) * -700}px, 40px) rotateY(28deg) scale(.82)`;
+  const tapped = t >= at(11, 2) + .1;
+  ["i1", "i2", "i3", "i4"].forEach((id, i) => {
+    $(id).style.display = i === (A < 2 ? A : tapped ? 3 : 2) ? "block" : "none";
+    $(id).style.transform = A === 1 ? `translateY(${-90 * io(prog(t, a0 + .7, .7))}px)` : "none";
+  });
+
+  /* 10 · the mark */
+  const s = 8.4, ox = 960 - 24 * s, oy = 175 - 12 * s, b = $("bowl");
+  b.setAttribute("d", `M${ox + 9 * s} ${oy + 20 * s}v${4 * s}a${15 * s} ${15 * s} 0 0 0 ${30 * s} 0v${-4 * s}`);
+  b.setAttribute("stroke-width", 8 * s);
+  b.style.strokeDasharray = "470 470"; b.style.strokeDashoffset = 470 * (1 - io(prog(t, at(12, 1) - .1, .45)));
+  b.style.opacity = t < at(12, 1) - .1 ? 0 : 1;
+  slam("f1", t, at(12, 2), 2); whip("f2", t, at(12, 3), 0, 90); whip("f3", t, at(13), 0, 70);
+
+  /* camera: punch and shake on every hit */
+  let h = null; for (const k of HITS) { if (k[0] <= t) h = k; else break; }
+  const dt = h ? t - h[0] : 9, e = h ? h[1] * Math.exp(-dt * 11) : 0;
+  const calm = t >= at(12, 3) ? .35 : 1;
+  $("cam").style.transform = `translate(${Math.sin(dt * 95) * 16 * e * calm}px, ${Math.cos(dt * 78) * 11 * e * calm}px) scale(${1 + .03 * e})`;
+
+  RINGS.forEach(([a, x, y, c], i) => {
+    const el = $("rg" + i), p = prog(t, a, .6), on = t >= a && p < 1;
+    el.style.opacity = on ? (1 - p) * .8 : 0;
+    if (!on) return;
+    const R = 60 + expo(p) * 900;
+    el.style.cssText += `;left:${x - R}px;top:${y - R}px;width:${2 * R}px;height:${2 * R}px;border-width:${3 + 30 * (1 - p)}px;border-color:${c}`;
+  });
+
+  const D = dotAt(t), dot = $("dot");
+  const bounce = 1 + .22 * Math.exp(-(t % BEAT) * 16);
+  const r = D.r < 90 ? D.r * bounce : D.r;
+  // while the dot is a full-frame wipe it sits behind the words
+  dot.style.cssText = `width:${2 * r}px;height:${2 * r}px;left:${D.x - r}px;top:${D.y - r}px;background:${D.c};z-index:${D.r > 200 && !(t >= 2.7 && t < 3.2) ? 0 : 30}`;
+  if (D.r > 200 && !(t >= 2.7 && t < 3.2)) $("stage").insertBefore(dot, $("cam")); else $("stage").appendChild(dot);
+};
+
+window.ready = Promise.all([document.fonts.load("500 20px V"), document.fonts.load("700 20px V"), document.fonts.load("900 20px V"),
+  ...[...document.images].map((i) => i.decode().catch(() => {}))]);
+
+// live preview: ?play, or ?t=8.5 for a still
+const q = new URLSearchParams(location.search);
+window.ready.then(() => {
+  if (q.has("t")) return render(Number(q.get("t")));
+  if (q.has("play")) {
+    const fit = () => { const k = Math.min(innerWidth / 1920, innerHeight / 1080); $("stage").style.transform = `translate(${(innerWidth - 1920 * k) / 2}px, ${(innerHeight - 1080 * k) / 2}px) scale(${k})`; };
+    addEventListener("resize", fit); fit();
+    const t0 = performance.now(); const loop = (n) => { render(((n - t0) / 1000) % 22.4); requestAnimationFrame(loop); }; requestAnimationFrame(loop);
+  } else render(0);
+});
+</script>
+</body>
+</html>

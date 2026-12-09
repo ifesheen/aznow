@@ -1,0 +1,54 @@
+<!DOCTYPE html><meta charset="utf-8"><style>body{margin:0}iframe{width:390px;height:844px;border:0}</style><iframe id="f"></iframe><div id="s"></div>
+<script>
+const q=new URLSearchParams(location.search), name=q.get('n'), u=q.get('u');
+const f=document.getElementById('f'); f.src='../../app/index.html'+u;
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+f.onload=()=>setTimeout(run,3500);
+function run(){try{
+const d=f.contentDocument,w=f.contentWindow;
+const col=c=>{const m=c&&c.match(/rgba?\(([^)]+)\)/);if(!m){const k=c&&c.match(/color\(srgb ([\d.]+) ([\d.]+) ([\d.]+)(?: \/ ([\d.]+))?/);if(!k)return null;return{h:'#'+[1,2,3].map(i=>Math.round(k[i]*255).toString(16).padStart(2,'0')).join(''),a:k[4]===undefined?1:+k[4]}}const p=m[1].split(/[, \/]+/).map(Number);return{h:'#'+p.slice(0,3).map(v=>Math.round(v).toString(16).padStart(2,'0')).join(''),a:p[3]===undefined?1:p[3]}};
+const paint=(attr,c)=>c&&c.a>0?`${attr}="${c.h}"${c.a<1?` ${attr}-opacity="${c.a.toFixed(2)}"`:''}`:`${attr}="none"`;
+const R=v=>Math.round(v*10)/10; let idn=0;
+const rect=(x,y,w_,h,rx,fill,stroke,sw,id)=>`<rect${id?` id="${id}"`:''} x="${R(x)}" y="${R(y)}" width="${R(w_)}" height="${R(h)}" rx="${R(Math.min(rx,h/2,w_/2))}" ${paint('fill',fill)}${stroke?` ${paint('stroke',stroke)} stroke-width="${sw}"`:''}/>`;
+function walk(el){
+ const cs=w.getComputedStyle(el);
+ if(cs.display==='none'||cs.visibility==='hidden'||+cs.opacity===0||el.classList.contains('sr-only')||el.classList.contains('rip'))return'';
+ const r=el.getBoundingClientRect(); if(r.top>=844&&cs.position!=='fixed')return'';
+ let out='';
+ if(el.tagName.toLowerCase()==='svg'){
+  const bg=col(cs.backgroundColor); let x=r.left,y=r.top,wd=r.width,h=r.height;
+  if(bg&&bg.a>0)out+=rect(x,y,wd,h,h/2,bg);
+  const pl=parseFloat(cs.paddingLeft)||0,pt=parseFloat(cs.paddingTop)||0; x+=pl;y+=pt;wd-=pl*2;h-=pt*2;
+  const vb=el.viewBox.baseVal; if(!vb||!wd)return out; const s=Math.min(wd/vb.width,h/vb.height), ox=x+(wd-vb.width*s)/2, oy=y+(h-vb.height*s)/2;
+  let inner=''; for(const c of el.children){const k=w.getComputedStyle(c),n=c.cloneNode(false);n.removeAttribute('style');n.removeAttribute('class');
+   n.setAttribute('fill',col(k.fill)&&k.fill!=='none'?col(k.fill).h:'none'); const st=k.stroke!=='none'&&col(k.stroke); if(st){n.setAttribute('stroke',st.h);n.setAttribute('stroke-width',parseFloat(k.strokeWidth));n.setAttribute('stroke-linecap',k.strokeLinecap);n.setAttribute('stroke-linejoin',k.strokeLinejoin)}else n.removeAttribute('stroke');
+   inner+=n.outerHTML.replace(/ xmlns="[^"]*"/g,'');}
+  return out+`<g id="icon-${(el.getAttribute('data-lucide')||'mark')}-${++idn}" transform="translate(${R(ox)} ${R(oy)}) scale(${s.toFixed(4)})">${inner}</g>`;
+ }
+ const bg=col(cs.backgroundColor), bws=['Top','Right','Bottom','Left'].map(s=>cs['border'+s+'Style']==='none'?0:parseFloat(cs['border'+s+'Width'])), rad=cs.borderTopLeftRadius.includes('%')?r.height/2:parseFloat(cs.borderTopLeftRadius)||0;
+ const grad=cs.backgroundImage.includes('linear-gradient')&&el.classList.contains('card-feature');
+ const bc=col(cs.borderTopColor), uni=bws.every(v=>v===bws[0])&&bws[0]>0;
+ if(el!==d.body&&((bg&&bg.a>0)||uni||grad)&&r.width&&r.height) out+=rect(r.left+(uni?bws[0]/2:0),r.top+(uni?bws[0]/2:0),r.width-(uni?bws[0]:0),r.height-(uni?bws[0]:0),rad,grad?col('rgb(245,246,255)'):bg,uni&&bc&&bc.a>0?bc:null,bws[0]);
+ if(!uni) bws.forEach((v,i)=>{if(!v)return;const c=col(cs['border'+['Top','Right','Bottom','Left'][i]+'Color']);if(!c||!c.a)return;const b=[[r.left,r.top,r.width,v],[r.right-v,r.top,v,r.height],[r.left,r.bottom-v,r.width,v],[r.left,r.top,v,r.height]][i];out+=rect(...b,0,c)});
+ if(el.classList.contains('switch-track')){const on=el.closest('[aria-checked="true"]');const x=on?r.left+3:r.right-31;out+=rect(x,r.top+3,28,28,14,col('rgb(255,255,255)'),null,0,'knob')}
+ if(el.matches('.todo li'))out+=rect(r.right-8,r.top+12,8,8,4,col(w.getComputedStyle(el,'::before').backgroundColor));
+ if(el.matches('input,textarea,select')){const v=el.tagName==='SELECT'?el.selectedOptions[0].text:(el.value||el.placeholder);if(v){const fs=parseFloat(cs.fontSize),c=el.value||el.tagName==='SELECT'?col(cs.color):col('rgb(90,96,108)');const cv=d.createElement('canvas').getContext('2d');cv.font=`${cs.fontWeight} ${fs}px Vazirmatn`;const tw=Math.min(cv.measureText(v).width,r.width-24);const x=el.classList.contains('otp')||cs.textAlign==='center'?r.left+(r.width-tw)/2:r.right-16-tw;const y=el.tagName==='TEXTAREA'?r.top+12+fs:r.top+r.height/2+fs*.35;out+=text(v,x,y,fs,cs.fontWeight,c)}return out}
+ for(const n of el.childNodes){
+  if(n.nodeType===1)out+=walk(n);
+  else if(n.nodeType===3&&n.textContent.trim()){
+   const rg=d.createRange(),t=n.textContent;let lines=[],cur=null;const words=t.match(/\S+\s*/g)||[];let pos=t.indexOf(words[0]);
+   for(const wd of words){const at=t.indexOf(wd.trim(),pos);rg.setStart(n,at);rg.setEnd(n,at+wd.trim().length);pos=at+wd.trim().length;const b=rg.getBoundingClientRect();if(!b.width)continue;
+    if(cur&&Math.abs(cur.top-b.top)<6){cur.s+=' '+wd.trim();cur.l=Math.min(cur.l,b.left)}else{cur={s:wd.trim(),top:b.top,h:b.height,l:b.left};lines.push(cur)}}
+   const fs=parseFloat(cs.fontSize);for(const L of lines){if(L.top<844)out+=text(L.s,L.l,L.top+L.h/2+fs*.35,fs,cs.fontWeight,col(cs.color))}
+  }
+ }
+ if(!out)return'';
+ const cls=(el.className&&typeof el.className==='string'?el.className.split(' ')[0]:'')||el.tagName.toLowerCase();
+ return el.children.length?`<g id="${cls}-${++idn}">${out}</g>`:out;
+}
+function text(s,x,y,fs,wt,c){return`<text x="${R(x)}" y="${R(y)}" font-family="Vazirmatn" font-size="${R(fs)}" font-weight="${wt}" ${paint('fill',c)}>${esc('‏'+s)}</text>`}
+const body=[...d.body.children].filter(e=>!['SCRIPT','A'].includes(e.tagName)).map(walk).join('');
+const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844"><rect id="background" width="390" height="844" fill="#F7F8FA"/>${body}</svg>`;
+fetch('/__export/'+name+'.svg',{method:'POST',body:svg}).then(()=>document.getElementById('s').textContent='OK '+svg.length);
+}catch(e){document.getElementById('s').textContent='ERR '+e.stack}}
+</script>

@@ -50,8 +50,8 @@ def main():
         x0b = min(x0, -gap - w)
         g = f'<g transform="translate({-gap:.2f} {y:.2f}) scale({scale})"><path d="{line["d"]}" fill="{fill}"/></g>'
         write(name, (x0b - pad, T - pad, x1 - x0b + 2 * pad, y + 8 - T + 2 * pad), lock(bowl, dot, text) + g, bg, title)
-    under("aznow-logo-descriptor.svg", desc, .1, "#373B44", INK, ACC, INK, title="از نو، شبکه‌ی نقش‌آفرینی پیشکسوتان تهران")
-    under("aznow-logo-descriptor-reversed.svg", desc, .1, SOFT, SOFT, WHITE, WHITE, ACC_D, "از نو، شبکه‌ی نقش‌آفرینی پیشکسوتان تهران")
+    under("aznow-logo-descriptor.svg", desc, .1, "#373B44", INK, ACC, INK, title="از نو، شبکه‌ی مشارکت حرفه‌ای پیشکسوتان تهران")
+    under("aznow-logo-descriptor-reversed.svg", desc, .1, SOFT, SOFT, WHITE, WHITE, ACC_D, "از نو، شبکه‌ی مشارکت حرفه‌ای پیشکسوتان تهران")
     under("aznow-logo-tagline.svg", tag, .15, ACC_D, INK, ACC, INK, title="از نو، فصل تازه، با تجربه‌ی شما")
     # stacked
     ms = 2.4; cx = -W / 2; top = T - 22 - 37.5 * ms

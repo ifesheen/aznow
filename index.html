@@ -1,81 +1,30 @@
 <!DOCTYPE html>
 <html dir="rtl" lang="fa">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>از نو · کیس استادی و اپلیکیشن</title>
-<meta name="description" content="از نو: طراحی اپلیکیشن نقش‌آفرینی اجتماعی بازنشستگان تهران. اپ قابل آزمایش، کیس استادی، داده‌ها، موشن و ماکاپ.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>از نو · پروژه</title>
 <link rel="icon" href="brand/logo/favicon.svg">
 <link rel="stylesheet" href="system/ds.css">
 <style>
-body{overflow-x:hidden}
-.wrap{max-width:1040px;margin:0 auto;padding:32px 20px 80px;display:grid;gap:56px}
-.hero{display:grid;gap:18px;justify-items:start}
-.hero img{height:96px;width:auto}
-.hero p{max-width:34em}
-.actions{display:flex;flex-wrap:wrap;gap:12px}
-h2{font-size:var(--fs-600);font-weight:900;line-height:1.4}
-section{display:grid;gap:18px;min-width:0}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px}
-.cards a{text-decoration:none;display:grid;gap:6px;align-content:start}
-video,.shot{width:100%;height:auto;border-radius:20px;border:1px solid var(--c-border);background:#fff;display:block}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;align-items:start}
-.stores{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-footer{border-top:1px solid var(--c-border);padding-top:20px}
-</style>
-</head>
-<body>
-<main class="wrap">
-  <header class="hero">
-    <img src="brand/logo/aznow-logo-horizontal.svg" alt="از نو">
-    <h1 class="t-headline">فصل تازه، با تجربه‌ی شما.</h1>
-    <p class="t-body-lg t-2">طراحی اپلیکیشنی برای مشارکت حرفه‌ای و نقش‌آفرینی اجتماعی بازنشستگان تهران، با رویکرد طراحی کاربرمحور. پروژه‌ی پایان‌نامه‌ی طراحی، <bdi>Feshi Shahrabi</bdi>.</p>
-    <div class="actions">
-      <a class="btn btn-lg" href="app/index.html">اجرای اپلیکیشن</a>
-      <a class="btn btn-lg btn-secondary" href="docs/aznow-thesis.pdf">خواندن کیس استادی (PDF)</a>
-    </div>
-    <div class="alert alert-info"><span>این یک نمونه‌ی پژوهشی است، نه سرویس واقعی. سازمان‌ها، افراد و فرصت‌های داخل اپ ساختگی‌اند و چیزی فرستاده یا ذخیره‌ی سروری نمی‌شود. پرسوناها فرضی‌اند و پژوهش میدانی هنوز انجام نشده است.</span></div>
-  </header>
-
-  <section>
-    <h2>کیس استادی و داده‌ها</h2>
-    <div class="cards">
-      <a class="card card-link" href="docs/aznow-thesis.pdf"><b class="t-title-sm">پایان‌نامه</b><span class="t-2">۱۲ فصل: مسئله، مبانی، زمینه‌ی تهران، رقبا، پژوهش کاربر، مفهوم، برند، سیستم، اپ و ارزیابی.</span></a>
-      <a class="card card-link" href="deck/aznow-presentation.pdf"><b class="t-title-sm">فایل ارائه</b><span class="t-2">۲۲ اسلاید خلاصه‌ی پروژه.</span></a>
-      <a class="card card-link" href="https://github.com/ifesheen/aznow/blob/main/docs/research-log.md"><b class="t-title-sm">دفتر پژوهش</b><span class="t-2">همه‌ی عددها با منبع و تحلیل نظرهای کاربران.</span></a>
-      <a class="card card-link" href="https://github.com/ifesheen/aznow/tree/main/data"><b class="t-title-sm">داده‌ها (CSV)</b><span class="t-2">کدگذاری نظرها و جدول‌های پایان‌نامه.</span></a>
-      <a class="card card-link" href="wireframes/index.html"><b class="t-title-sm">وایرفریم‌ها</b><span class="t-2">طرح‌های کم‌جزئیات پنج جریان اصلی.</span></a>
-      <a class="card card-link" href="system/index.html"><b class="t-title-sm">دیزاین سیستم</b><span class="t-2">توکن‌ها و کامپوننت‌ها.</span></a>
-    </div>
-  </section>
-
-  <section>
-    <h2>موشن</h2>
-    <video controls preload="metadata" playsinline poster="motion/poster.jpg" src="motion/aznow-launch-video.mp4"></video>
-  </section>
-
-  <section>
-    <h2>هویت و ماکاپ‌ها</h2>
-    <img class="shot" src="brand/aznow-brand-board.png" alt="برندبورد از نو" loading="lazy">
-    <img class="shot" src="mockups/aznow-hero.png" alt="دو صفحه‌ی اپ در کنار شعار" loading="lazy">
-    <img class="shot" src="mockups/aznow-trio.png" alt="چهار صفحه‌ی اپ روی زمینه‌ی تیره" loading="lazy">
-    <div class="two">
-      <img class="shot" src="mockups/aznow-poster.png" alt="پوستر مترو" loading="lazy">
-      <img class="shot" src="mockups/aznow-social.png" alt="پست شبکه‌ی اجتماعی" loading="lazy">
-    </div>
-    <div class="stores">
-      <img class="shot" src="mockups/aznow-store1.png" alt="تصویر فروشگاه: پیشنهاد هر صبح" loading="lazy">
-      <img class="shot" src="mockups/aznow-store2.png" alt="تصویر فروشگاه: من هستم" loading="lazy">
-      <img class="shot" src="mockups/aznow-store3.png" alt="تصویر فروشگاه: ثبت با صدا" loading="lazy">
-      <img class="shot" src="mockups/aznow-store4.png" alt="تصویر فروشگاه: حلقه‌های محله" loading="lazy">
-      <img class="shot" src="mockups/aznow-store5.png" alt="تصویر فروشگاه: دکمه‌ی کمک" loading="lazy">
-    </div>
-  </section>
-
-  <footer class="stack-2 t-caption">
-    <a href="https://github.com/ifesheen/aznow">کد و فایل‌ها در GitHub</a>
-    <span>فونت وزیرمتن (SIL OFL) · آیکن‌های <bdi>Lucide</bdi> (ISC). © <bdi>Feshi Shahrabi</bdi></span>
-  </footer>
-</main>
-</body>
-</html>
+body{max-width:1100px;margin:0 auto;padding:48px 20px 80px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.grid a{text-decoration:none;background:#fff;border:1px solid var(--c-border);padding:20px;display:grid;gap:6px;border-radius:20px}
+.grid a:hover{border-color:var(--ink-500)} .grid b{font-size:var(--fs-400)}
+</style></head>
+<body class="stack-8">
+<header class="stack-3"><img src="brand/logo/aznow-logo-descriptor.svg" alt="از نو، شبکه‌ی مشارکت حرفه‌ای پیشکسوتان تهران" style="height:120px;width:auto"><p class="t-title-sm t-accent">فصل تازه، با تجربه‌ی شما.</p><p class="t-2">طراحی اپلیکیشن تسهیل مشارکت حرفه‌ای بازنشستگان و بهره‌مندی از توانمندی‌ها و تجارب آنان، با رویکرد طراحی کاربرمحور.</p></header>
+<nav class="grid" aria-label="بخش‌های پروژه">
+<a href="mockups/interactive.html"><b>موکاپ تعاملی</b><span class="t-2">اپ واقعی در گوشی، تبلت و رایانه با چهار مسیر راهنما.</span></a>
+<a href="app/index.html"><b>اپلیکیشن</b><span class="t-2">فارسی و راست‌به‌چپ؛ شناسنامه‌ی حرفه‌ای و شش قالب همکاری.</span></a>
+<a href="motion/aznow-intro.mp4"><b>موشن معرفی</b><span class="t-2">۳۲ ثانیه، ۱۹۲۰ در ۱۰۸۰، با موسیقی اختصاصی.</span></a>
+<a href="docs/aznow-thesis.pdf"><b>کیس استادی (پایان‌نامه)</b><span class="t-2">۷۳ صفحه: پژوهش، تعریف مسئله، مفهوم، طراحی و ارزیابی.</span></a>
+<a href="deck/aznow-presentation.pdf"><b>فایل ارائه</b><span class="t-2">۲۶ اسلاید ۱۶ در ۹.</span></a>
+<a href="brand/aznow-brand-book.pdf"><b>کتاب برند</b><span class="t-2">۲۲ صفحه: نشانه، رنگ، خط، لحن و کاربردها.</span></a>
+<a href="brand/aznow-brand-board.png"><b>برندبورد</b><span class="t-2">هویت در یک نگاه؛ فایل‌های لوگو در brand/logo و brand/png.</span></a>
+<a href="system/index.html"><b>دیزاین سیستم</b><span class="t-2">توکن‌های سه‌لایه و کامپوننت‌ها.</span></a>
+<a href="wireframes/index.html"><b>وایرفریم‌ها</b><span class="t-2">۲۲ صفحه‌ی کم‌جزئیات.</span></a>
+<a href="mockups/index.html?s=hero"><b>ماکاپ‌های انتشار</b><span class="t-2">نمای اصلی، فروشگاه اپ، پوستر مترو، پست اجتماعی.</span></a>
+<a href="docs/research-log.md"><b>دفتر پژوهش</b><span class="t-2">داده‌ها و منابع با پیوند.</span></a>
+</nav>
+<p class="t-caption">سازمان‌ها، افراد و فرصت‌های داخل اپ نمونه‌اند. پرسوناها فرضی‌اند و پژوهش میدانی مرحله‌ی بعد است.</p>
+</body></html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>از نو · موشن معرفی</title>
+<style>
+@font-face { font-family: V; font-weight: 500; src: url("../assets/fonts/Vazirmatn-Medium.ttf"); }
+@font-face { font-family: V; font-weight: 700; src: url("../assets/fonts/Vazirmatn-Bold.ttf"); }
+@font-face { font-family: V; font-weight: 900; src: url("../assets/fonts/Vazirmatn-Black.ttf"); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #000; overflow: hidden; font-family: V, sans-serif; }
+#stage { width: 1920px; height: 1080px; position: relative; overflow: hidden; background: #14161A; transform-origin: top left; }
+.layer { position: absolute; inset: 0; transform-origin: 50% 50%; }
+.w { position: absolute; white-space: nowrap; line-height: 1.7; will-change: transform, opacity; opacity: 0; }
+.c { left: 0; right: 0; text-align: center; }
+.ink { color: #14161A; } .paper { color: #F7F8FA; } .acc { color: #4338CA; } .soft { color: #C7D2FE; } .mute { color: #5A606C; } .mute-d { color: #9AA1AE; }
+#dot, #flood { position: absolute; left: 0; top: 0; border-radius: 50%; }
+svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.card { position: absolute; width: 420px; height: 190px; border-radius: 36px; background: #fff; border: 2px solid #E4E7EC; padding: 26px 34px; opacity: 0; }
+.card b { display: block; white-space: nowrap; font-size: 41px; font-weight: 900; line-height: 1.6; color: #14161A; }
+.card span { display: block; font-size: 25px; font-weight: 500; color: #5A606C; line-height: 1.7; }
+.card i { position: absolute; top: 30px; left: 30px; width: 22px; height: 22px; border-radius: 50%; background: #4F46E5; }
+#phone { position: absolute; left: 330px; top: 60px; width: 446px; height: 958px; border-radius: 68px; background: #0E0D0C; padding: 13px; opacity: 0; }
+#screen { position: relative; width: 420px; height: 932px; border-radius: 56px; overflow: hidden; background: #F7F8FA; }
+#screen img { position: absolute; top: 14px; left: 0; width: 420px; height: 909px; opacity: 0; }
+#notch { position: absolute; top: 24px; left: 163px; width: 120px; height: 32px; border-radius: 20px; background: #0E0D0C; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="flood"></div>
+  <div class="layer" id="cam">
+    <!-- 1 · the full stop -->
+    <div class="w paper" id="a1" style="right:620px;top:390px;font-size:170px;font-weight:900">بازنشستگی</div>
+    <div class="w c mute-d" id="a2" style="top:660px;font-size:56px;font-weight:700">نقطه‌ی پایان نیست.</div>
+
+    <!-- 2 · the numbers -->
+    <svg id="line" width="1920" height="1080"><path id="lp" d="M1660 640 L260 640" stroke="#4A4F5C" stroke-width="6" stroke-linecap="round" fill="none"/></svg>
+    <div class="w paper" id="b1" style="right:170px;top:340px;font-size:150px;font-weight:900">۵۲</div>
+    <div class="w mute-d" id="b1s" style="right:175px;top:680px;font-size:36px;font-weight:700">میانگین سن بازنشستگی</div>
+    <div class="w paper" id="b2" style="left:230px;top:340px;font-size:150px;font-weight:900">۲۹ سال</div>
+    <div class="w mute-d" id="b2s" style="left:235px;top:680px;font-size:36px;font-weight:700">میانگین مدت دریافت مستمری</div>
+    <div class="w c mute-d" id="b3" style="top:880px;font-size:24px;font-weight:500">منبع هر دو عدد: فصلنامه‌ی آماری صندوق بازنشستگی کشوری، ۱۴۰۴</div>
+
+    <!-- 3 · the shift -->
+    <div class="w c mute" id="c1" style="top:260px;font-size:76px;font-weight:700"><span style="position:relative">فقط شغل دوباره؟<i id="strike" style="position:absolute;right:0;top:56%;height:9px;width:0;border-radius:9px;background:#14161A"></i></span></div>
+    <div class="w c ink" id="c2" style="top:440px;font-size:156px;font-weight:900">مشارکت حرفه‌ای</div>
+    <div class="w c mute" id="c3" style="top:720px;font-size:46px;font-weight:500">تخصص خودتان، ساعتی یا پروژه‌ای، بدون استخدام</div>
+
+    <!-- 4 · six formats -->
+    <div class="w c ink" id="d0" style="top:472px;font-size:54px;font-weight:900">شش راه برای<br>به کار آمدن</div>
+    <div id="cards"></div>
+
+    <!-- 5 · the app -->
+    <div id="phone"><div id="screen">
+      <img id="s1" src="../docs/screens/28-profession.png" alt="">
+      <img id="s2" src="../docs/screens/10-opps.png" alt="">
+      <img id="s3" src="../docs/screens/11-opp-detail.png" alt="">
+      <img id="s4" src="../docs/screens/13-opp-done.png" alt="">
+      <div id="notch"></div>
+    </div></div>
+    <div class="w ink" id="e1" style="right:170px;top:360px;font-size:84px;font-weight:900">تخصص‌تان را<br>معرفی کنید</div>
+    <div class="w mute" id="e1s" style="right:174px;top:660px;font-size:38px;font-weight:500">شناسنامه‌ی حرفه‌ای، به‌جای رزومه</div>
+    <div class="w ink" id="e2" style="right:170px;top:360px;font-size:84px;font-weight:900">همکاری نزدیک<br>خانه پیدا کنید</div>
+    <div class="w mute" id="e2s" style="right:174px;top:660px;font-size:38px;font-weight:500">بر پایه‌ی تخصص، وقت و محله‌ی شما</div>
+    <div class="w ink" id="e3" style="right:170px;top:360px;font-size:84px;font-weight:900">و با یک لمس:<br><span class="acc">من هستم</span></div>
+    <div class="w mute" id="e3s" style="right:174px;top:660px;font-size:38px;font-weight:500">سازمان تأییدشده، دیدار در مکان امن</div>
+
+    <!-- 6 · the mark -->
+    <svg id="mark" width="1920" height="1080"><path id="bowl" d="" fill="none" stroke="#C7D2FE" stroke-linecap="round"/></svg>
+    <div class="w c paper" id="f1" style="top:520px;font-size:160px;font-weight:900">از نو</div>
+    <div class="w c paper" id="f2" style="top:770px;font-size:58px;font-weight:700">فصل تازه، با تجربه‌ی شما.</div>
+    <div class="w c soft" id="f3" style="top:900px;font-size:34px;font-weight:500">شبکه‌ی مشارکت حرفه‌ای پیشکسوتان تهران</div>
+  </div>
+  <div id="dot"></div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const clamp = (v) => Math.max(0, Math.min(1, v));
+const prog = (t, a, d) => clamp((t - a) / d);
+const out = (p) => 1 - Math.pow(1 - p, 4);
+const inn = (p) => p * p * p;
+const io = (p) => (p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+const mix = (a, b, p) => a + (b - a) * p;
+
+// enter from below, leave upwards (70% of the way in a third of the time)
+function word(id, t, a, b, rise = 70) {
+  const el = $(id), i = out(prog(t, a, .65)), o = inn(prog(t, b, .28));
+  el.style.opacity = t < a || t > b + .28 ? 0 : Math.min(1, prog(t, a, .3)) * (1 - o);
+  el.style.transform = `translateY(${(1 - i) * rise - o * rise * .7}px)`;
+}
+
+const FORMATS = [["مشاوره", "حل یک مسئله‌ی مشخص"], ["راهبری", "همراهی یک جوان‌تر"], ["آموزش", "یاد دادن به یک گروه"],
+  ["کارشناسی و داوری", "بازدید، بررسی و نظر"], ["پروژه", "کاری با خروجی مشخص"], ["ثبت تجربه", "گفتن دانسته‌ها"]];
+// three on the right, three on the left, read right to left
+const SPOTS = [[1310, 150], [1390, 445], [1310, 740], [190, 150], [110, 445], [190, 740]];
+$("cards").innerHTML = FORMATS.map(([a, b], i) => `<div class="card" id="k${i}"><i></i><b>${a}</b><span>${b}</span></div>`).join("");
+
+// the one dot: [time, x, y, radius, colour] — it is the full stop, the marker, the touch and the logo dot
+const W = "#4F46E5", WH = "#FFFFFF";
+const DOT = [
+  [0.0, 960, 540, 0, W], [0.45, 960, 540, 34, W], [0.9, 960, 540, 34, W], [1.5, 478, 598, 27, W],
+  [2.6, 478, 598, 27, W], [3.1, 478, 300, 38, W], [4.0, 1660, 640, 26, W], [4.9, 1660, 640, 26, W],
+  [7.2, 260, 640, 26, W], [7.6, 260, 640, 26, W],
+  // 8 s: floods the frame to paper
+  [8.0, 960, 640, 26, W], [8.9, 960, 640, 14, W], [9.9, 960, 665, 18, W], [11.6, 960, 665, 18, W],
+  [12.2, 960, 540, 128, W], [13.0, 960, 540, 128, "#EBEDFF"], [17.4, 960, 540, 128, "#EBEDFF"],
+  [17.9, 960, 540, 46, W], [18.7, 553, 300, 22, W], [19.3, 862, 860, 0, W],
+  // taps
+  [21.2, 862, 860, 0, W], [21.45, 553, 985, 30, W], [21.8, 553, 985, 0, W],
+  [23.5, 553, 600, 0, W], [23.8, 553, 430, 30, W], [24.15, 553, 430, 0, W],
+  [25.3, 640, 900, 0, W], [25.65, 656, 972, 34, W], [26.05, 656, 972, 0, W], [26.75, 656, 972, 0, W], [27.0, 656, 972, 26, W],
+  [27.55, 960, 560, 30, W], [27.95, 960, 540, 30, WH], [28.4, 960, 190, 52, WH], [32, 960, 190, 52, WH],
+];
+const hex = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
+function dotAt(t) {
+  let i = 0; while (i < DOT.length - 2 && t >= DOT[i + 1][0]) i++;
+  const a = DOT[i], b = DOT[i + 1], p = io(prog(t, a[0], b[0] - a[0] || 1));
+  const ca = hex(a[4]), cb = hex(b[4]);
+  return { x: mix(a[1], b[1], p), y: mix(a[2], b[2], p), r: mix(a[3], b[3], p), c: `rgb(${ca.map((v, k) => Math.round(mix(v, cb[k], p))).join(",")})` };
+}
+
+function flood(t) {
+  // background changes are always the dot growing, never a cross-fade
+  const f = $("flood"), s = $("stage");
+  let R = 0, x = 0, y = 0, col = "";
+  if (t >= 7.6 && t < 8.5) { R = out(prog(t, 7.6, .9)) * 2100; x = 260; y = 640; col = "#F7F8FA"; }
+  if (t >= 27.0 && t < 27.9) { R = io(prog(t, 27.0, .9)) * 2100; x = 656; y = 972; col = "#4338CA"; }
+  f.style.cssText = `width:${2 * R}px;height:${2 * R}px;left:${x - R}px;top:${y - R}px;background:${col}`;
+  s.style.background = t < 8.5 ? "#14161A" : t < 27.9 ? "#F7F8FA" : "#4338CA";
+}
+
+window.render = (t) => {
+  flood(t);
+  // camera only breathes, it never freezes
+  const marks = [0, 4, 8, 12, 18, 20, 27.9, 32];
+  let k = 0; while (k < marks.length - 2 && t >= marks[k + 1]) k++;
+  $("cam").style.transform = `scale(${1 + .035 * prog(t, marks[k], marks[k + 1] - marks[k])})`;
+
+  word("a1", t, .9, 3.6); word("a2", t, 2.0, 3.6);
+  const lp = $("lp"), L = 1400, lo = inn(prog(t, 7.45, .3));
+  lp.style.strokeDasharray = L; lp.style.strokeDashoffset = L * (1 - io(prog(t, 3.8, 1.2)));
+  $("line").style.opacity = t < 3.8 || t > 7.75 ? 0 : 1 - lo;
+  word("b1", t, 4.1, 7.35); word("b1s", t, 4.35, 7.35); word("b2", t, 5.5, 7.35); word("b2s", t, 5.8, 7.35); word("b3", t, 6.0, 7.35, 30);
+
+  word("c1", t, 8.4, 11.7); word("c2", t, 9.5, 11.7, 110); word("c3", t, 10.2, 11.7);
+  $("strike").style.width = (out(prog(t, 9.25, .45)) * 100) + "%";
+
+  word("d0", t, 12.7, 17.4, 30);
+  FORMATS.forEach((_, i) => {
+    const el = $("k" + i), a = 13.0 + i * .5, i1 = out(prog(t, a, .6)), back = io(prog(t, 17.3 + (5 - i) * .04, .55));
+    const [x, y] = SPOTS[i], cx = 750, cy = 445;
+    const px = mix(mix(cx, x, i1), cx, back), py = mix(mix(cy, y, i1), cy, back);
+    el.style.left = px + "px"; el.style.top = py + "px";
+    el.style.opacity = t < a || back > .92 ? 0 : Math.min(1, prog(t, a, .18)) * (1 - prog(back, .55, .35));
+    el.style.transform = `scale(${mix(mix(.35, 1, i1), .2, back)})`;
+  });
+
+  // phone rises where the dot lands; screens change on bar lines by sliding, right to left
+  const ph = $("phone"), pin = out(prog(t, 18.6, .8)), pout = inn(prog(t, 26.95, .45));
+  ph.style.opacity = t < 18.6 || t > 27.45 ? 0 : 1 - pout;
+  ph.style.transform = `translateY(${(1 - pin) * 520 + pout * 200}px) rotate(${(1 - pin) * -5}deg) scale(${1 + .03 * prog(t, 19, 7)})`;
+  const T = [18.6, 21.75, 24.1, 25.85];
+  T.forEach((a, i) => {
+    const el = $("s" + (i + 1)), next = T[i + 1] ?? 99;
+    const enter = i ? out(prog(t, a, .5)) : 1, leave = out(prog(t, next, .5));
+    el.style.opacity = t >= a && t < next + .5 ? 1 : 0;
+    el.style.transform = `translateX(${-(1 - enter) * 420 + leave * 140}px)`;
+    el.style.zIndex = i + 1;
+  });
+  $("notch").style.zIndex = 9;
+  word("e1", t, 19.0, 21.6); word("e1s", t, 19.25, 21.6);
+  word("e2", t, 21.95, 23.95); word("e2s", t, 22.2, 23.95);
+  word("e3", t, 24.3, 26.9); word("e3s", t, 24.55, 26.9);
+
+  // the bowl is drawn under the dot: the mark is completed, never faded in
+  const b = $("bowl"), s = 8.0, ox = 960 - 24 * s, oy = 190 - 12 * s;
+  b.setAttribute("d", `M${ox + 9 * s} ${oy + 20 * s}v${4 * s}a${15 * s} ${15 * s} 0 0 0 ${30 * s} 0v${-4 * s}`);
+  b.setAttribute("stroke-width", 8 * s);
+  const len = 440, d = io(prog(t, 28.4, .9));
+  b.style.strokeDasharray = `${len} ${len}`; b.style.strokeDashoffset = len * (1 - d);
+  $("mark").style.opacity = t < 28.4 ? 0 : 1;
+  word("f1", t, 29.1, 99, 60); word("f2", t, 29.8, 99, 40); word("f3", t, 30.3, 99, 30);
+
+  const D = dotAt(t), dot = $("dot");
+  const squash = t > 3.1 && t < 4.0 ? 1 + .12 * Math.sin(prog(t, 3.1, .9) * Math.PI) : 1;
+  dot.style.cssText = `width:${2 * D.r}px;height:${2 * D.r}px;left:${D.x - D.r}px;top:${D.y - D.r}px;background:${D.c};transform:scaleY(${squash});` +
+    (t >= 12.1 && t < 17.9 ? "z-index:-0;" : "z-index:20;") + (t > 21.2 && t < 26.1 ? "opacity:.78;" : "");
+  // the large halo sits behind the words while the six cards are out
+  if (t >= 12.1 && t < 17.9) $("stage").insertBefore(dot, $("cam")); else $("stage").appendChild(dot);
+};
+
+window.ready = Promise.all([document.fonts.load("500 20px V"), document.fonts.load("700 20px V"), document.fonts.load("900 20px V"),
+  ...[...document.images].map((i) => i.decode().catch(() => {}))]);
+
+// live preview in a browser: ?play, or ?t=12.5 for a still
+const q = new URLSearchParams(location.search);
+window.ready.then(() => {
+  if (q.has("t")) return render(Number(q.get("t")));
+  if (q.has("play")) {
+    const fit = () => { const k = Math.min(innerWidth / 1920, innerHeight / 1080); $("stage").style.transform = `translate(${(innerWidth - 1920 * k) / 2}px, ${(innerHeight - 1080 * k) / 2}px) scale(${k})`; };
+    addEventListener("resize", fit); fit();
+    const t0 = performance.now(); const loop = (n) => { render(((n - t0) / 1000) % 33); requestAnimationFrame(loop); }; requestAnimationFrame(loop);
+  } else render(0);
+});
+</script>
+</body>
+</html>

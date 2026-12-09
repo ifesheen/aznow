@@ -192,6 +192,8 @@ a { color: inherit; }
 .tag-volunteer { background: var(--c-success-tint); color: var(--c-success); }
 .tag-verified { background: transparent; padding: 0; color: var(--c-success); }
 .tag-outline { background: var(--c-surface-muted); }
+.tag-mode { background: var(--c-text); color: var(--c-surface); }
+.pro-card { display: grid; gap: var(--sp-2); }
 .dot-badge { min-width: 22px; height: 22px; padding: 0 6px; border-radius: var(--r-full); background: var(--c-action); color: var(--white); font-size: var(--fs-50); font-weight: 900; display: inline-grid; place-items: center; line-height: 1; }
 
 /* List / row */

@@ -153,3 +153,14 @@
 ## ۱۱. بازنگری پس از بازخورد (آذر ۱۴۰۵)
 
 متن پایه به ۱۷ پیکسل و دکمه‌ی اصلی به ۴۸ پیکسل تغییر کرد (جایگزین عددهای بخش ۱۰). نام و هویت «از نو» با نشانه‌ی «نقطه‌ی نو» تثبیت شد.
+
+## ۱۲. از مشارکت شغلی تا مشارکت حرفه‌ای (۱۷ آذر ۱۴۰۵)
+
+عنوان پروژه از «مشارکت شغلی» به «مشارکت حرفه‌ای» تغییر کرد. تعریف کاری: به کار گرفتن تخصص و تجربه‌ی خود فرد برای یک نیاز واقعی، با حق‌الزحمه یا داوطلبانه، بدون رابطه‌ی استخدامی.
+
+| منبع | نکته‌ی به‌کاررفته | وضعیت تطبیق |
+|---|---|---|
+| Kim & Feldman (2000), *AMJ* 43(6), 1195–1210 | «اشتغال پل‌گونه» و پیوند آن با کیفیت زندگی بازنشستگی | مشخصات در جست‌وجوی وب دیده شد ([رکورد](https://worlddatabaseofhappiness.eur.nl/publications/working-in-retirement-the-antecedents-of-bridge-employment-and-its-consequences-for-quality-of-life-in-retirement-8549)) |
+| Zhan, Wang, Liu & Shultz (2009), *JOHP* 14(4), 374–389 | ۱۲٬۱۸۹ بازنشسته؛ سلامت روان بهتر فقط در کار مرتبط با تخصص قبلی (همبستگی) | مشخصات در جست‌وجوی وب دیده شد ([APA](https://www.apa.org/news/press/releases/2009/10/working-retirees)، [HRS](https://hrs.isr.umich.edu/bibcite/reference/12180)) |
+| DeLong (2004), *Lost Knowledge* | دانش نانوشته‌ای که با بازنشستگی از دست می‌رود | مفهوم دیده شد ([Deloitte](https://www.deloitte.com/us/en/insights/focus/technology-and-the-future-of-work/redesigning-work-for-our-aging-workforce.html))؛ مشخصات نشر تطبیق داده نشده |
+| Freedman (2007), *Encore* | کار معنادار در نیمه‌ی دوم زندگی | مشخصات نشر تطبیق داده نشده |
